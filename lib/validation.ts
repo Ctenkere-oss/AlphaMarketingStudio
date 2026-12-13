@@ -19,7 +19,7 @@ export const contactSchema = z.object({
   courriel: z
     .string()
     .trim()
-    .min(1, "J'ai besoin d'une adresse courriel pour vous répondre.")
+    .min(1, "Nous avons besoin d'une adresse courriel pour vous répondre.")
     .email("Cette adresse ne semble pas valide. Vérifiez le @ et le point.")
     .max(160)
     .transform((valeur) => valeur.toLowerCase()),

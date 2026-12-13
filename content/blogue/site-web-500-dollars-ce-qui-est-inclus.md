@@ -67,7 +67,7 @@ Ce n'est pas la qualité du code. C'est la structure.
 
 **Le processus est standardisé.** Nous ne redessinons pas un système de mise en page à chaque projet. La structure est éprouvée, ce qui change, c'est votre contenu, vos photos, vos couleurs et vos services. Une agence facture souvent la conception comme si chaque site était le premier.
 
-**Il n'y a pas de chaîne à financer.** Pas de directeur de comptes, pas de chargé de projet, pas de réunion de coordination interne à trois personnes. Vous parlez à celui qui monte le site. Dans une soumission d'agence, une part importante du montant paie cette coordination.
+**Il n'y a pas de chaîne à financer.** Pas de directeur de comptes, pas de chargé de projet, pas de réunion de coordination interne à trois personnes. Vous parlez directement au studio qui monte le site. Dans une soumission d'agence, une part importante du montant paie cette coordination.
 
 **Le champ est délimité.** Le devis ne prévoit pas d'imprévu parce que l'imprévu est exclu d'avance, par écrit. C'est précisément à quoi sert la liste « ce qui n'est pas inclus » plus haut.
 
@@ -89,7 +89,7 @@ Le forfait tient en cinq jours parce que la préparation est légère, mais elle
 - **Votre logo** dans le meilleur format que vous ayez. Un fichier vectoriel si vous l'avez, sinon la plus grande image disponible.
 - **Vos accès au nom de domaine**, si vous en possédez déjà un. C'est le point qui bloque le plus souvent, alors cherchez-le avant.
 
-Si l'un de ces éléments manque, on trouve une solution — mais chaque élément absent est une journée qui risque de glisser. La contrainte de cinq jours vous protège autant qu'elle m'engage.
+Si l'un de ces éléments manque, on trouve une solution — mais chaque élément absent est une journée qui risque de glisser. La contrainte de cinq jours vous protège autant qu'elle nous engage.
 
 ## Comment savoir si c'est pour vous
 

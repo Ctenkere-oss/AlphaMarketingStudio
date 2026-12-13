@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   // des titres tronqués par Google dès que la page en contient déjà une.
   title: "Publicités Meta pour PME à Montréal | Alpha Marketing",
   description:
-    "Studio d'acquisition numérique à Montréal : publicités Meta pour PME, sites web, réseaux sociaux, SEO local et agents IA sur mesure. Un seul interlocuteur.",
+    "Studio d'acquisition numérique à Montréal : publicités Meta pour PME, sites web, réseaux sociaux, SEO local et agents IA sur mesure. Sans intermédiaire.",
   applicationName: site.name,
   authors: [{ name: site.founder.name }],
   creator: site.founder.name,

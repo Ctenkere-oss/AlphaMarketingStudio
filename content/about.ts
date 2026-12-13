@@ -6,7 +6,7 @@ export const about = {
     "Ibrahima Sory Barry, fondateur d'Alpha Marketing Studio à Montréal. Certifié Meta, étudiant à HEC Montréal, responsable marketing chez Barry Avocat.",
   h1: "Nous montons vos campagnes nous-mêmes",
   lead:
-    "Alpha Marketing Studio est un studio d'une seule personne, à Montréal. Vous parlez à celui qui exécute, du premier appel jusqu'au rapport mensuel.",
+    "Alpha Marketing Studio est un studio d'acquisition numérique à Montréal. Vous parlez directement au studio qui exécute, du premier appel jusqu'au rapport mensuel.",
 
   story: {
     heading: "Pourquoi ce studio existe",
@@ -22,7 +22,7 @@ export const about = {
     heading: "Ce qu'une grosse agence fait autrement",
     paragraphs: [
       "Dans une agence, le budget d'une PME de 1 500 $ par mois n'arrive pas sur le bureau du meilleur stratège. Il arrive chez un gestionnaire de compte, qui relaie vos questions à un exécutant que vous ne rencontrerez jamais. Une partie de ce que vous payez sert à faire tourner cette chaîne.",
-      "Ici, il n'y a pas de chaîne. La personne qui monte votre compte publicitaire est celle qui écrit vos créas, qui tourne vos vidéos, qui répond à vos courriels et qui vous explique votre rapport. Quand quelque chose ne fonctionne pas, vous le savez le jour où nous le voyons.",
+      "Ici, il n'y a pas de chaîne. Le studio qui monte votre compte publicitaire est aussi celui qui écrit vos créas, qui tourne vos vidéos, qui répond à vos courriels et qui vous explique votre rapport. Quand quelque chose ne fonctionne pas, vous le savez le jour où nous le voyons.",
       "La contrepartie honnête : nous prenons un nombre limité de mandats à la fois, et il nous arrive de refuser du travail. Une agence de trente personnes ne vous dira jamais non.",
     ],
   },

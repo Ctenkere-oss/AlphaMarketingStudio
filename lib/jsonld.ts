@@ -5,7 +5,7 @@ const PERSON_ID = `${site.url}/#fondateur`;
 
 /**
  * `Organization` et `LocalBusiness` fusionnés en une seule entité :
- * un studio d'une personne n'a pas deux identités. Le `@id` stable
+ * le studio n'a pas deux identités. Le `@id` stable
  * permet aux autres blocs d'y faire référence sans se répéter.
  */
 export function organizationSchema() {

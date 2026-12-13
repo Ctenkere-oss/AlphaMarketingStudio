@@ -10,7 +10,7 @@ export const booking = {
     title: "Ce qu'on fait pendant l'appel",
     items: [
       "Vous nous décrivez ce que vous vendez, à qui, et ce que vous avez déjà essayé.",
-      "J'ouvre votre compte publicitaire, votre site, votre fiche Google ou vos outils actuels pendant qu'on se parle.",
+      "Nous ouvrons votre compte publicitaire, votre site, votre fiche Google ou vos outils actuels pendant qu'on se parle.",
       "Nous vous disons ce qui coûte de l'argent pour rien, et par quoi nous commencerions.",
       "Si nous ne sommes pas le bon studio pour votre besoin, nous vous le disons à ce moment-là.",
     ],

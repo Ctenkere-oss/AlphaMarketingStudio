@@ -73,7 +73,7 @@ export const services: Service[] = [
     ],
     sections: [
       {
-        heading: "Ce qui ne va pas dans la plupart des comptes que j'ouvre",
+        heading: "Ce qui ne va pas dans la plupart des comptes que nous ouvrons",
         paragraphs: [
           "Quand un propriétaire de PME nous donne accès à son gestionnaire d'entreprise, nous retrouvons presque toujours les mêmes quatre choses. Un objectif de campagne réglé sur l'engagement ou le trafic, parce que c'est ce que la plateforme propose par défaut quand on clique sur « Booster ». Le pixel installé mais aucun événement de conversion configuré, donc l'algorithme n'a aucune idée de ce qui compte comme un succès. Huit ensembles de publicités qui se partagent 600 $ par mois, ce qui empêche chacun d'accumuler assez de données pour sortir de la phase d'apprentissage. Et une seule créa, en ligne depuis quatre mois, qui a épuisé son audience.",
           "Aucun de ces problèmes ne demande plus d'argent pour être réglé. Ils demandent que quelqu'un ouvre le compte et remette les choses dans le bon ordre.",

@@ -196,7 +196,7 @@ export const alfa = {
   accueilIntro: "Après l'inscription, une demi-heure suffit pour tout régler.",
   accueil: [
     "On définit vos secteurs cibles, vos villes et votre offre.",
-    "J'écris votre modèle de courriel, et vous l'approuvez : rien ne part sans votre accord.",
+    "Nous écrivons votre modèle de courriel, et vous l'approuvez : rien ne part sans votre accord.",
     "Nous connectons votre boîte professionnelle, de façon sécurisée.",
     "Nous vérifions l'authentification de votre domaine (SPF, DKIM, DMARC), pour que vos courriels arrivent en boîte de réception.",
     "Nous vous rappelons l'inscription à la LNNTE avant la prospection téléphonique.",

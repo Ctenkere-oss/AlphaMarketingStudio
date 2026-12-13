@@ -39,10 +39,10 @@ export const faqs: Faq[] = [
     ],
   },
   {
-    question: "Pourquoi travailler avec une personne plutôt qu'avec une agence ?",
+    question: "Pourquoi travailler avec un studio plutôt qu'avec une grande agence ?",
     answer: [
       "Parce que dans une agence, le budget d'une PME arrive rarement sur le bureau du meilleur stratège. Vous parlez à un gestionnaire de compte, qui relaie à un exécutant que vous ne rencontrerez jamais, et une partie de vos honoraires paie cette chaîne.",
-      "Ici, la personne qui monte votre compte publicitaire est celle qui écrit vos créas, qui répond à vos courriels et qui vous explique votre rapport. La contrepartie honnête : nous prenons un nombre limité de mandats à la fois, et il nous arrive de devoir refuser.",
+      "Ici, il n'y a pas d'intermédiaire : le studio qui monte votre compte publicitaire est aussi celui qui écrit vos créas, qui répond à vos courriels et qui vous explique votre rapport. La contrepartie honnête : nous prenons un nombre limité de mandats à la fois, et il nous arrive de devoir refuser.",
     ],
   },
 ];

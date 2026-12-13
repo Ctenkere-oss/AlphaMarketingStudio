@@ -1,5 +1,3 @@
-import { site } from "./site";
-
 export const hero = {
   h1: "Des clients qui vous trouvent avant de trouver votre concurrent.",
   lead:
@@ -45,7 +43,7 @@ export const credibility = {
 } as const;
 
 export const problem = {
-  title: "Trois phrases que j'entends chaque semaine",
+  title: "Trois phrases que nous entendons chaque semaine",
   intro:
     "Ce ne sont pas des problèmes de marketing. Ce sont des problèmes d'argent qui sort sans revenir.",
   items: [
@@ -82,7 +80,7 @@ export const method = {
       name: "Stratégie",
       duration: "Semaine 1 à 2",
       body:
-        "On choisit un objectif mesurable et un seul : appels, soumissions, réservations, ventes. J'en déduis le budget minimum viable, les audiences à tester et les angles de créas. Vous approuvez avant qu'un dollar soit dépensé.",
+        "On choisit un objectif mesurable et un seul : appels, soumissions, réservations, ventes. Nous en déduisons le budget minimum viable, les audiences à tester et les angles de créas. Vous approuvez avant qu'un dollar soit dépensé.",
     },
     {
       name: "Exécution",
@@ -115,7 +113,7 @@ export const caseStudy = {
   adsLink:
     "Ce mandat est un mandat de contenu, pas de publicité. Il est ici parce qu'il montre d'où viennent les créas : les publications qui fonctionnent en organique deviennent les publicités qui coûtent le moins cher.",
   outcomeIntro:
-    "Les résultats chiffrés de ce mandat appartiennent au client. Ils seront affichés ici une fois qu'il aura donné son accord et que j'aurai extrait les données exactes des comptes.",
+    "Les résultats chiffrés de ce mandat appartiennent au client. Ils seront affichés ici une fois qu'il aura donné son accord et que nous aurons extrait les données exactes des comptes.",
   results: [
     {
       label: "Croissance de l'audience",
@@ -139,9 +137,9 @@ export const caseStudy = {
 } as const;
 
 export const aboutShort = {
-  title: `Vous parlez à ${site.founder.firstName}. Toujours.`,
+  title: "Pas d'intermédiaire. Jamais.",
   body: [
-    "Alpha Marketing Studio, c'est une personne. Celle qui monte votre compte publicitaire est celle qui écrit vos créas, qui répond à vos courriels et qui vous explique votre rapport mensuel.",
+    "Chez Alpha Marketing Studio, votre compte publicitaire, vos créas, les réponses à vos courriels et votre rapport mensuel sont faits au même endroit, par le studio qui connaît votre dossier.",
     "Pas de gestionnaire de compte qui relaie vos questions à quelqu'un d'autre. Pas de junior à qui on refile votre budget parce que vous êtes un petit client.",
   ],
   cta: { href: "/a-propos", label: "Lire la suite" },
@@ -151,7 +149,7 @@ export const guide = {
   title: "Les 7 erreurs qui font brûler un budget Meta Ads",
   subtitle: "Et comment les corriger cette semaine.",
   body:
-    "Un guide court, écrit à partir des comptes publicitaires que j'ouvre chaque mois. Les mêmes sept erreurs reviennent presque toujours, et six d'entre elles se corrigent en moins d'une heure sans budget supplémentaire.",
+    "Un guide court, écrit à partir des comptes publicitaires que nous ouvrons chaque mois. Les mêmes sept erreurs reviennent presque toujours, et six d'entre elles se corrigent en moins d'une heure sans budget supplémentaire.",
   bullets: [
     "Pourquoi votre objectif de campagne travaille probablement contre vous",
     "Le nombre d'ensembles de publicités à ne pas dépasser sous 1 000 $ par mois",
