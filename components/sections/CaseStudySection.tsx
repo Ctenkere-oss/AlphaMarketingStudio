@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Marked } from "@/components/ui/Marked";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonLink, TextLink } from "@/components/ui/Button";
+import { barryAvocat } from "@/content/realisations";
 import { caseStudy } from "@/content/home";
 
 /**
@@ -31,6 +32,14 @@ export function CaseStudySection() {
             </p>
             <h2 className="mt-6 text-display-2 text-bone">{caseStudy.title}</h2>
             <p className="mt-6 font-display text-display-3 text-link">{caseStudy.client}</p>
+            <p className="mt-3 text-small text-mist">
+              <TextLink href={barryAvocat.url}>
+                {barryAvocat.domaine}
+                <span aria-hidden="true">&nbsp;↗</span>
+                <span className="sr-only"> (s&apos;ouvre dans un nouvel onglet)</span>
+              </TextLink>{" "}
+              — site conçu et mis en ligne par le studio.
+            </p>
             <p className="mt-6 max-w-read text-mist">{caseStudy.context}</p>
             <p className="mt-6 max-w-read border-l-2 border-line-strong pl-5 text-small text-mute">
               {caseStudy.adsLink}

@@ -12,6 +12,8 @@ import { site } from "@/content/site";
 import { slugify } from "@/lib/slug";
 import { WebOffer } from "@/components/sections/WebOffer";
 import { siteWeb } from "@/content/site-web";
+import { barryAvocat } from "@/content/realisations";
+import { TextLink } from "@/components/ui/Button";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -108,6 +110,29 @@ export default async function ServiceChildPage({ params }: Props) {
               </section>
             ))}
           </div>
+
+          {offreSiteWeb ? (
+            <section
+              aria-labelledby="realisation"
+              className="relative mt-12 overflow-hidden rounded-frame border border-indigo/40 bg-ink-raised p-6 sm:p-8"
+            >
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-accent" />
+              <p className="text-micro text-mute">Une réalisation</p>
+              <h2 id="realisation" className="mt-2 font-display text-title font-bold text-bone">
+                {barryAvocat.client}
+              </h2>
+              <p className="mt-2 text-small text-mist">
+                {barryAvocat.secteur}. Site conçu, rédigé et mis en ligne par Alpha Marketing Studio.
+              </p>
+              <p className="mt-4">
+                <TextLink href={barryAvocat.url} standalone>
+                  Voir {barryAvocat.domaine}
+                  <span aria-hidden="true">&nbsp;↗</span>
+                  <span className="sr-only"> (s&apos;ouvre dans un nouvel onglet)</span>
+                </TextLink>
+              </p>
+            </section>
+          ) : null}
 
           <div className="mt-12 rounded-frame border border-line bg-ink-raised p-6 sm:p-8">
             <p className="max-w-xl text-lead text-bone">{service.closing}</p>
