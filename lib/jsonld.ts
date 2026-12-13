@@ -15,7 +15,7 @@ export function organizationSchema() {
     name: site.name,
     url: site.url,
     email: site.email,
-    ...(site.phone ? { telephone: site.phone } : {}),
+    ...(site.phone ? { telephone: site.phoneTel } : {}),
     description:
       "Studio d'acquisition numérique à Montréal spécialisé en publicités Meta pour PME. Gestion de contenu social, création de sites web et SEO local en appui.",
     founder: { "@id": PERSON_ID },
@@ -65,6 +65,9 @@ export function personSchema() {
       "Instagram Ads",
       "Marketing de contenu",
       "SEO local",
+      "Agents d'intelligence artificielle",
+      "Automatisation du service à la clientèle",
+      "Prospection B2B",
     ],
     ...(sameAsFor("fondateur").length ? { sameAs: sameAsFor("fondateur") } : {}),
   };

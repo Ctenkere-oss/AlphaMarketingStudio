@@ -104,12 +104,12 @@ export const services: Service[] = [
         heading: "Le budget minimum pour que ça vaille la peine",
         paragraphs: [
           "En dessous d'environ 750 $ par mois de budget média au Québec, une campagne met tellement de temps à accumuler des conversions que les décisions se prennent sur du bruit statistique. Ce n'est pas une règle absolue — un panier moyen élevé change tout — mais c'est le seuil en dessous duquel je vous dirai franchement d'investir ailleurs d'abord : dans votre site, ou dans votre fiche Google.",
-          "C'est exactement le genre de conclusion que l'audit gratuit sert à établir avant que vous engagiez quoi que ce soit.",
+          "C'est exactement le genre de conclusion que la consultation gratuite sert à établir avant que vous engagiez quoi que ce soit.",
         ],
       },
     ],
     closing:
-      "Envoyez-moi les accès en lecture à votre compte publicitaire. Je vous dis ce que j'y trouve, sans engagement.",
+      "Réservez une consultation gratuite : on ouvre votre compte publicitaire ensemble, et je vous dis ce que j'y vois, sans engagement.",
   },
   {
     slug: "creation-site-web",
@@ -272,7 +272,7 @@ export const services: Service[] = [
       "Entreprises avec une clientèle géographique : celles dont les clients écrivent le nom d'une ville ou d'un quartier dans leur recherche.",
     deliverables: [
       "Fiche Google Entreprise complète : catégories, services, zone, photos, questions",
-      "Audit technique du site : vitesse, structure des titres, données structurées, mobile",
+      "Analyse technique du site : vitesse, structure des titres, données structurées, mobile",
       "Une page par service et par zone principale, écrite pour la recherche réelle",
       "Cohérence du nom, de l'adresse et du téléphone sur les annuaires qui comptent",
       "Suivi des positions sur les expressions qui amènent des clients",
@@ -304,7 +304,7 @@ export const services: Service[] = [
         heading: "Les fondations techniques",
         paragraphs: [
           "Google sert en priorité les pages qui s'affichent vite sur un téléphone en réseau cellulaire. Un site lourd, mal découpé ou sans structure de titres cohérente part avec un handicap que le contenu ne rattrape pas complètement.",
-          "L'audit technique couvre la vitesse de chargement et la stabilité de l'affichage, la hiérarchie des titres, les données structurées qui décrivent votre entreprise et vos services, les balises de titre et de description propres à chaque page, et l'absence de pages orphelines ou dupliquées.",
+          "L'analyse technique couvre la vitesse de chargement et la stabilité de l'affichage, la hiérarchie des titres, les données structurées qui décrivent votre entreprise et vos services, les balises de titre et de description propres à chaque page, et l'absence de pages orphelines ou dupliquées.",
         ],
       },
       {

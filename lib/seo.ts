@@ -43,7 +43,8 @@ export function buildMetadata({
         "fr-CA": url,
       },
     },
-    robots: noIndex ? { index: false, follow: false } : undefined,
+    // Pendant une phase de test (adresse provisoire), aucune page ne s'indexe.
+    robots: noIndex || site.horsProduction ? { index: false, follow: false } : undefined,
     openGraph: {
       type,
       url,

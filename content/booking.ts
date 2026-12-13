@@ -1,16 +1,16 @@
 export const booking = {
-  metaTitle: "Réserver un appel — Alpha Marketing Studio, Montréal",
+  metaTitle: "Consultation gratuite — Alpha Marketing Studio, Montréal",
   metaDescription:
-    "Réservez un appel avec Alpha Marketing Studio. On regarde vos campagnes Meta, votre site et votre fiche Google, et vous repartez avec quelque chose à corriger.",
-  h1: "Réserver un appel",
+    "Réservez une consultation gratuite : publicité Meta, site web, réseaux sociaux ou agent IA. On regarde votre situation ensemble et vous repartez avec une piste.",
+  h1: "Réserver une consultation gratuite",
   lead:
-    "Choisissez le moment qui vous convient dans le calendrier. On regarde votre situation ensemble, et vous repartez avec au moins une chose à corriger — que l'on travaille ensemble ensuite ou non.",
+    "Choisissez le moment qui vous convient dans le calendrier. On regarde votre situation ensemble — publicité, site, réseaux sociaux ou automatisation de votre service à la clientèle — et vous repartez avec au moins une chose à corriger, que l'on travaille ensemble ensuite ou non.",
 
   during: {
     title: "Ce qu'on fait pendant l'appel",
     items: [
       "Vous me décrivez ce que vous vendez, à qui, et ce que vous avez déjà essayé.",
-      "J'ouvre votre compte publicitaire, votre site et votre fiche Google pendant qu'on se parle.",
+      "J'ouvre votre compte publicitaire, votre site, votre fiche Google ou vos outils actuels pendant qu'on se parle.",
       "Je vous dis ce qui coûte de l'argent pour rien, et par quoi je commencerais.",
       "Si je ne suis pas la bonne personne pour votre besoin, je vous le dis à ce moment-là.",
     ],

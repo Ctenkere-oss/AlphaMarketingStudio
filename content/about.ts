@@ -65,6 +65,6 @@ export const about = {
   cta: {
     heading: "On se parle ?",
     body:
-      "L'audit gratuit est la façon la plus simple de voir si on travaille bien ensemble. Vous m'envoyez vos accès en lecture, je vous renvoie ce que je trouve, et vous décidez ensuite.",
+      "Une consultation gratuite est la façon la plus simple de voir si on travaille bien ensemble. On regarde votre situation, je vous dis ce que je ferais à votre place, et vous décidez ensuite.",
   },
 } as const;

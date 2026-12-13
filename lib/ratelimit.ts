@@ -3,7 +3,7 @@
  *
  * Suffisant pour arrêter un robot qui martèle le formulaire depuis une
  * seule adresse, et pour un site à ce volume. La mémoire n'est pas
- * partagée entre les instances sans état de Vercel : si le trafic
+ * partagée entre les instances de fonctions de Netlify : si le trafic
  * augmente au point que ça devienne un problème, remplacer le `Map`
  * par Upstash Redis — l'interface `hit()` ne change pas.
  */
@@ -35,8 +35,13 @@ export function hit(key: string, limit: number, windowMs: number): RateLimitResu
   return { allowed: true, retryAfterSeconds: 0 };
 }
 
-/** IP du client derrière le proxy de Vercel. */
+/**
+ * IP du client. Netlify fournit la sienne dans `x-nf-client-connection-ip` ;
+ * les en-têtes standards servent de repli, en local comme ailleurs.
+ */
 export function clientIp(request: Request): string {
+  const netlify = request.headers.get("x-nf-client-connection-ip");
+  if (netlify) return netlify.trim();
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0].trim();
   return request.headers.get("x-real-ip") ?? "inconnue";

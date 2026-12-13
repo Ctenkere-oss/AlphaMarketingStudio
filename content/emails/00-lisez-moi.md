@@ -8,7 +8,7 @@ L'infolettre passe par Microsoft 365 (voir `README.md` § Infolettre). Il n'y a 
 | `01-livraison-guide.md` | Le site, automatiquement | Dès que l'inscription est confirmée. Modifiez ce fichier : le site le lit à chaque envoi. |
 | `02-erreur-la-plus-couteuse.md` | Vous, depuis Outlook | Au choix : en première infolettre, ou à chaque nouvelle personne confirmée. |
 | `03-etude-de-cas.md` | Vous, depuis Outlook | Idem. |
-| `04-audit-gratuit.md` | Vous, depuis Outlook | Idem. |
+| `04-consultation-gratuite.md` | Vous, depuis Outlook | Idem. |
 
 Les courriels 2 à 4 formaient une séquence automatique de bienvenue (J+2, J+5, J+8). Sans outil d'automatisation, ils deviennent de la matière prête pour vos premières infolettres.
 

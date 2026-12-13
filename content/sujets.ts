@@ -26,13 +26,38 @@ export const sujets = {
     message:
       "Bonjour, je souhaite démarrer avec le forfait ALFA Croissance. Nos secteurs et villes cibles : ",
   },
-  flair: {
-    libelle: "FLAIR — réceptionniste IA",
-    titre: "Réserver une démo de FLAIR",
+  "flair-essentiel": {
+    libelle: "Pilote FLAIR Essentiel",
+    titre: "Démarrer mon pilote FLAIR Essentiel",
     intro:
-      "Dites-moi en quelques mots comment vos clients vous joignent aujourd'hui : je vous réponds sous 48 h pour fixer la démo.",
+      "Laissez vos coordonnées : je vous réponds sous 48 h pour fixer la consultation et l'analyse de vos besoins, première étape du pilote.",
     message:
-      "Bonjour, j'aimerais une démo de FLAIR. Les canaux par lesquels nos clients nous joignent : ",
+      "Bonjour, je souhaite démarrer un pilote FLAIR Essentiel. Notre entreprise et les canaux qui nous intéressent : ",
+  },
+  "flair-professionnel": {
+    libelle: "Pilote FLAIR Professionnel",
+    titre: "Démarrer mon pilote FLAIR Professionnel",
+    intro:
+      "Laissez vos coordonnées : je vous réponds sous 48 h pour fixer la consultation et l'analyse de vos besoins, première étape du pilote.",
+    message:
+      "Bonjour, je souhaite démarrer un pilote FLAIR Professionnel. Notre entreprise et les canaux qui nous intéressent : ",
+  },
+  "flair-premium": {
+    libelle: "Pilote FLAIR Premium",
+    titre: "Démarrer mon pilote FLAIR Premium",
+    intro:
+      "Laissez vos coordonnées : je vous réponds sous 48 h pour fixer la consultation et l'analyse de vos besoins, première étape du pilote.",
+    message:
+      "Bonjour, je souhaite démarrer un pilote FLAIR Premium. Notre entreprise et les canaux qui nous intéressent : ",
+  },
+  /** Ancien lien de démo : on le garde pour les adresses déjà partagées. */
+  flair: {
+    libelle: "FLAIR — assistant IA",
+    titre: "Parler de FLAIR",
+    intro:
+      "Dites-moi en quelques mots comment vos clients vous joignent aujourd'hui : je vous réponds sous 48 h ouvrables.",
+    message:
+      "Bonjour, j'aimerais en savoir plus sur FLAIR. Les canaux par lesquels nos clients nous joignent : ",
   },
 } as const;
 

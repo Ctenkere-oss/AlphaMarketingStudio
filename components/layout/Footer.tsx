@@ -1,27 +1,21 @@
 import Link from "next/link";
 import { footerNav } from "@/content/nav";
-import { finalCta } from "@/content/home";
 import { site } from "@/content/site";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { Container } from "@/components/ui/Container";
-import { ButtonLink, TextLink } from "@/components/ui/Button";
+import { TextLink } from "@/components/ui/Button";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
-import { DeclarationFinale } from "@/components/layout/DeclarationFinale";
-import { agentsApercu } from "@/content/agents";
 
 /**
- * Pied de page traité comme la déclaration finale du site (§2.9).
+ * Pied de page : infolettre, navigation, coordonnées.
  *
- * Le bloc d'appel à l'action qui vivait en section séparée est remonté
- * ici : son titre prend le plus grand corps de la page. Aucun mot ne
- * change, et la section autonome disparaît des pages qui l'affichaient
- * pour éviter de le dire deux fois.
+ * Il portait aussi une « déclaration finale » sur l'audit gratuit,
+ * retirée en décembre 2026 avec la formule d'audit. Chaque page porte
+ * désormais son propre appel à l'action, et l'en-tête garde le bouton
+ * « Prendre un rendez-vous » sur tout le site.
  *
  * Seuls les liens sociaux renseignés dans content/site.ts sont affichés :
  * aujourd'hui Instagram, Facebook et LinkedIn ; TikTok reste vide.
- *
- * Les pages des agents IA ont leur propre appel final : la déclaration y
- * est masquée (voir DeclarationFinale).
  */
 export function Footer() {
   const year = new Date().getFullYear();
@@ -36,34 +30,6 @@ export function Footer() {
       />
 
       <Container className="py-section">
-        {/* La déclaration finale. */}
-        <DeclarationFinale masquerSur={agentsApercu.agents.map((a) => `/services/${a.slug}`)}>
-          <div className="grid-12">
-            <h2 data-reveal className="col-span-12 text-display-1 text-bone lg:col-span-10">
-              {finalCta.title}
-            </h2>
-            <p
-              data-reveal
-              className="col-span-12 mt-shelf max-w-read text-lead text-mist lg:col-span-6 lg:col-start-2"
-            >
-              {finalCta.body}
-            </p>
-            <div
-              data-reveal
-              className="col-span-12 mt-10 flex flex-col gap-4 sm:flex-row sm:items-center lg:col-start-2"
-            >
-              <ButtonLink href={finalCta.cta.href} size="lg">
-                {finalCta.cta.label}
-              </ButtonLink>
-              <TextLink href={finalCta.secondary.href} standalone>
-                {finalCta.secondary.label}
-              </TextLink>
-            </div>
-          </div>
-
-          <hr className="rule-gradient mt-shelf mb-shelf" />
-        </DeclarationFinale>
-
         <div className="grid-12 gap-y-shelf">
           <div className="col-span-12 max-w-read lg:col-span-4">
             <p className="font-display text-display-3 text-bone">
@@ -116,7 +82,7 @@ export function Footer() {
                 <>
                   {" — "}
                   <TextLink
-                    href={`tel:${site.phone.replace(/\s/g, "")}`}
+                    href={`tel:${site.phoneTel}`}
                     standalone
                     className="text-mute hover:text-mist"
                   >

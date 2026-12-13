@@ -7,7 +7,7 @@ export const faqs: Faq[] = [
     question: "Combien dois-je investir en publicité pour commencer ?",
     answer: [
       "Comptez environ 750 $ à 1 500 $ par mois de budget média pour une PME du Grand Montréal, payés directement à Meta depuis votre carte. En dessous de ce seuil, les campagnes accumulent trop peu de conversions pour que les décisions reposent sur autre chose que du hasard.",
-      "Ce montant est distinct de mes honoraires de gestion. Si votre budget ne permet pas encore ce niveau, je vous le dirai lors de l'audit et je vous orienterai plutôt vers votre site ou votre fiche Google, qui coûtent moins cher à corriger.",
+      "Ce montant est distinct de mes honoraires de gestion. Si votre budget ne permet pas encore ce niveau, je vous le dirai dès notre premier appel et je vous orienterai plutôt vers votre site ou votre fiche Google, qui coûtent moins cher à corriger.",
     ],
   },
   {

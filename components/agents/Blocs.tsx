@@ -19,6 +19,7 @@ type Lien = { href: string; label: string; variant?: "primary" | "secondary" };
 export function AgentHero({
   trail,
   nom,
+  etiquette = "Agent IA",
   acronyme,
   acronymeFr,
   titre,
@@ -27,6 +28,8 @@ export function AgentHero({
 }: {
   trail: { name: string; path: string }[];
   nom: string;
+  /** Petite ligne au-dessus du titre, avant le nom. */
+  etiquette?: string;
   acronyme: string;
   acronymeFr: string;
   titre: string;
@@ -40,7 +43,7 @@ export function AgentHero({
         <Breadcrumbs trail={trail} />
         <p className="flex items-center gap-3 text-small text-mute">
           <span aria-hidden="true" className="h-px w-8 bg-accent" />
-          Agent IA · {nom}
+          {etiquette} · {nom}
         </p>
         <h1 className="mt-5 max-w-4xl text-display-2 text-bone">{titre}</h1>
         <p className="mt-6 max-w-2xl text-lead text-mist">{promesse}</p>
@@ -118,9 +121,18 @@ export function Cartes({
 }
 
 /** Liste à puces dans le style du site. */
-export function Puces({ items, className }: { items: readonly string[]; className?: string }) {
+export function Puces({
+  items,
+  className,
+  colonnes,
+}: {
+  items: readonly string[];
+  className?: string;
+  /** Deux colonnes à partir de la largeur `sm`. */
+  colonnes?: boolean;
+}) {
   return (
-    <ul className={cn("space-y-3", className)}>
+    <ul className={cn(colonnes ? "grid gap-x-8 gap-y-3 sm:grid-cols-2" : "space-y-3", className)}>
       {items.map((item) => (
         <li key={item} className="relative pl-6 text-small text-mist">
           <span
@@ -245,11 +257,13 @@ export function FinAgent({
   titre,
   texte,
   bouton,
+  secondaire,
   construitAvec,
 }: {
   titre: string;
   texte: string;
   bouton: Lien;
+  secondaire?: Lien;
   construitAvec: string;
 }) {
   return (
@@ -264,14 +278,21 @@ export function FinAgent({
           className="pointer-events-none absolute -bottom-40 -left-24 h-[26rem] w-[26rem] rounded-full
                      bg-[radial-gradient(circle,var(--color-indigo)_0%,transparent_65%)] opacity-20"
         />
-        <div className="relative max-w-2xl">
-          <h2 className="text-display-2 text-bone">{titre}</h2>
-          <p className="mt-6 text-lead text-mist">{texte}</p>
-          <ButtonLink href={bouton.href} size="lg" className="mt-8">
-            {bouton.label}
-          </ButtonLink>
+        <div className="relative">
+          <h2 className="max-w-4xl text-display-2 text-bone">{titre}</h2>
+          <p className="mt-6 max-w-2xl text-lead text-mist">{texte}</p>
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+            <ButtonLink href={bouton.href} size="lg">
+              {bouton.label}
+            </ButtonLink>
+            {secondaire ? (
+              <ButtonLink href={secondaire.href} size="lg" variant="secondary">
+                {secondaire.label}
+              </ButtonLink>
+            ) : null}
+          </div>
           <ContactAgents className="mt-8" />
-          <p className="mt-6 border-t border-line pt-5 text-micro text-mute">{construitAvec}</p>
+          <p className="mt-6 max-w-2xl border-t border-line pt-5 text-micro text-mute">{construitAvec}</p>
         </div>
       </div>
     </Container>

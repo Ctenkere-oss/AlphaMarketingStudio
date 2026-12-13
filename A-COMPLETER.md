@@ -88,11 +88,9 @@ Votre profil Instagram a une story à la une « TIKTOK » : l'identifiant est pr
 
 Au déploiement, faites de `alphamarketingstudio.ca` le domaine principal et redirigez `www.alphamarketingstudio.ca` vers lui (voir `README.md`).
 
-### 6. Téléphone
+### 6. Coordonnées — réglé le 13 décembre
 
-`content/site.ts` → `phone`
-
-Vide, donc **aucun numéro n'est affiché** et aucun lien `tel:` n'est généré. Remplissez le champ pour l'activer partout d'un coup. Pour une PME locale, un numéro cliquable sur mobile augmente sensiblement les appels — à considérer.
+`content/site.ts` → `email` et `phone` : **info@alphamarketingstudio.ca** et **514 887-8038**, partout sur le site (pied de page, contact, pages des agents, politique de confidentialité, données structurées). Les demandes du formulaire de contact arrivent à info@ (sauf si `CONTACT_TO_EMAIL` dit autre chose) : vérifiez que cette boîte existe dans Microsoft 365.
 
 ### 7. Clés d'environnement
 
@@ -119,11 +117,9 @@ L'infolettre passe par Microsoft 365 depuis le 13 décembre. Le site envoie seul
 
 Vides aujourd'hui : les boutons « Commencer » mènent au formulaire de contact, forfait pré-rempli (`/contact?plan=alfa-essentiel`). Collez le lien Stripe Checkout de chaque forfait dans son champ : le bouton y mène aussitôt, sans autre changement. FLAIR n'a pas de paiement en ligne : ses boutons mènent toujours à `/contact?service=flair`.
 
-### Trois choses à confirmer sur les pages
+### FLAIR — nouvelle offre
 
-1. **FAQ de FLAIR — « Puis-je garder mon numéro actuel ? »** Votre description ne répondait pas à cette question. J'ai écrit que les appels peuvent être acheminés vers FLAIR depuis le numéro actuel, la façon de faire étant choisie avec le fournisseur pendant l'appel de découverte. Vérifiez que c'est bien ce que vous offrez (`content/agents.ts` → `flair.faq`).
-2. **Badge du forfait ALFA Croissance** : j'ai écrit « Recommandé » plutôt que « Le plus populaire ». Sans client encore, « populaire » serait une affirmation fausse. Remplacez le champ `badge` quand ce sera vrai.
-3. **Coordonnées.** Les pages des agents affichent info@alphamarketingstudio.ca et 514 887-8038. Le reste du site affiche encore alphamarketingstudio@outlook.com et aucun téléphone (`content/site.ts` → `email` et `phone`). Dites-moi si l'un doit remplacer l'autre partout.
+Les trois forfaits (Essentiel, Professionnel, Premium), le pilote de 30 jours, la remise de l'assistant après paiement complet et la maintenance facultative sont en place. **Tous les prix vivent à un seul endroit** : `content/agents.ts` → `forfaitsFlair`. Les cartes, le tableau comparatif, la section maintenance, les données structurées et le formulaire de contact s'en servent. Les boutons « Démarrer mon pilote » mènent au formulaire de contact, forfait pré-rempli (`/contact?plan=flair-professionnel`, par exemple).
 
 ---
 
@@ -145,7 +141,10 @@ Vides aujourd'hui : les boutons « Commencer » mènent au formulaire de contact
 `content/legal.ts` ligne **150** — indiquez si vous êtes inscrit, et si oui, ajoutez vos numéros.
 
 ### 12. Clause de limitation de responsabilité
-`content/legal.ts` ligne **186** — **à faire relire par un avocat.** Une limitation de responsabilité mal rédigée n'est pas opposable, et c'est précisément la clause qui sert le jour où vous en avez besoin.
+`content/legal.ts` — **à faire relire par un avocat.** Une limitation de responsabilité mal rédigée n'est pas opposable, et c'est précisément la clause qui sert le jour où vous en avez besoin.
+
+### 12 b. Conditions des agents IA
+`content/legal.ts` → « Tarifs affichés ». Les conditions d'ALFA (engagement de 3 mois) et surtout de FLAIR (deux versements de 50 %, premier versement acquis si le client ne poursuit pas, remise de l'assistant et des workflows après paiement complet, frais de tiers distincts) y sont écrites telles que présentées sur la page. **Faites-les relire avec votre modèle de contrat** : la page renvoie « aux modalités du contrat », il faut que ce contrat existe et dise la même chose.
 
 ### 13. NEQ
 `content/site.ts` → `neq`
@@ -185,7 +184,10 @@ npm run start        # puis, dans un autre terminal :
 npm run check:seo    # titres, descriptions, h1, canoniques, JSON-LD
 ```
 
-Puis, une fois le site déployé :
+Puis, une fois le site déployé (voir `README.md` § Déploiement sur Netlify) :
+
+- [ ] Phase de test : `NEXT_PUBLIC_SITE_URL` = l'adresse netlify.app. **À retirer** dès que le domaine est branché, sinon le site reste en `noindex`.
+- [ ] Netlify → Functions : `menage-infolettre` porte le badge *Scheduled*, et **Run now** affiche `HTTP 200`.
 
 - [ ] Testez le formulaire de contact de bout en bout — vous devez **recevoir le courriel** et atterrir sur `/merci`.
 - [ ] Testez l'inscription à l'infolettre — vous devez **recevoir le courriel de confirmation**, puis le guide.

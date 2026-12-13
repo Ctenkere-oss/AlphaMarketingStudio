@@ -1,0 +1,13 @@
+# Déploiement sur Netlify.
+#
+# Netlify détecte Next.js et applique son adaptateur officiel (OpenNext)
+# sans autre configuration : rendu serveur, routes d'API, images et cache.
+# Netlify recommande de ne pas figer la version de cet adaptateur, pour
+# qu'il suive les mises à jour de Next.js : il n'est donc pas listé ici.
+
+[build]
+  command = "npm run build"
+
+[build.environment]
+  # La version utilisée pour développer et tester le site.
+  NODE_VERSION = "22"

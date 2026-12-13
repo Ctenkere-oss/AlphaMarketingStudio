@@ -3,7 +3,7 @@
 Site vitrine d'Alpha Marketing Studio, studio d'acquisition numérique à Montréal, spécialisé en **publicités Meta pour PME**. La création de sites web, la gestion des réseaux sociaux et le SEO local y sont présentés comme des services en appui.
 
 Le site ne contient qu'**une seule image** : le portrait du fondateur, sur la page À propos et sur l'accueil. Tout le reste est typographique, y compris le héros et l'étude de cas. Les cartes de partage Open Graph et le favicon sont générés par le code.
-Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · déploiement Vercel.
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · déploiement Netlify.
 
 - **Conception et raisons des choix** → [`DESIGN.md`](./DESIGN.md)
 - **Ce qu'il reste à compléter avant la mise en ligne** → [`A-COMPLETER.md`](./A-COMPLETER.md)
@@ -36,7 +36,7 @@ Le site fonctionne **sans aucune clé** en développement : les inscriptions à 
 
 ## Variables d'environnement
 
-Toutes documentées dans [`.env.example`](./.env.example). En production, saisissez-les dans **Vercel → Project → Settings → Environment Variables**.
+Toutes documentées dans [`.env.example`](./.env.example). En production, saisissez-les dans **Netlify → Site configuration → Environment variables**.
 
 | Variable | Obligatoire | Pour quoi |
 |---|---|---|
@@ -48,6 +48,7 @@ Toutes documentées dans [`.env.example`](./.env.example). En production, saisis
 | `MS_NEWSLETTER_SENDER` | Infolettre | Boîte de l'infolettre : elle expédie et garde la liste |
 | `NEWSLETTER_SECRET` | Infolettre | Clé qui signe les liens de confirmation et de désabonnement |
 | `CRON_SECRET` | Infolettre | Protège le ménage quotidien de la liste |
+| `NEXT_PUBLIC_SITE_URL` | Phase de test | Adresse provisoire (netlify.app) tant que le domaine n'est pas branché. **À retirer ensuite.** |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Recommandé | Clé publique Cloudflare Turnstile |
 | `TURNSTILE_SECRET_KEY` | Recommandé | Clé secrète Turnstile |
 | `NEXT_PUBLIC_GA_ID` | Facultatif | Google Analytics 4 |
@@ -73,7 +74,7 @@ Le formulaire de contact et l'infolettre passent par **Microsoft Graph**, l'API 
 3. **L'application, dans Entra.** [entra.microsoft.com](https://entra.microsoft.com) → **Entra ID → Inscriptions d'application → Nouvelle inscription**.
    - Nom : « Site web Alpha Marketing Studio ». Types de comptes pris en charge : **Locataire unique uniquement**. Pas d'URI de redirection. → **Inscrire**.
    - Page **Vue d'ensemble** : *ID d'application (client)* → `MS_CLIENT_ID`, *ID de l'annuaire (locataire)* → `MS_TENANT_ID`.
-   - **Certificats et secrets → Secrets client → Nouveau secret client**. Expiration : **12 mois** (Microsoft recommande moins de 12 mois ; 24 au plus). Copiez la colonne **Valeur**, pas *ID de secret* : elle ne s'affichera plus jamais → `MS_CLIENT_SECRET`. **Mettez l'expiration à votre agenda** : ce jour-là, le formulaire et l'infolettre cessent d'envoyer, et le journal du serveur affiche `AADSTS7000222`. Il suffira de créer un nouveau secret et de le recopier dans Vercel.
+   - **Certificats et secrets → Secrets client → Nouveau secret client**. Expiration : **12 mois** (Microsoft recommande moins de 12 mois ; 24 au plus). Copiez la colonne **Valeur**, pas *ID de secret* : elle ne s'affichera plus jamais → `MS_CLIENT_SECRET`. **Mettez l'expiration à votre agenda** : ce jour-là, le formulaire et l'infolettre cessent d'envoyer, et le journal du serveur affiche `AADSTS7000222`. Il suffira de créer un nouveau secret et de le recopier dans Netlify, puis de relancer un déploiement.
    - **Autorisations d'API : n'ajoutez rien.** Microsoft y met d'office `User.Read`, de type *Délégué* : elle ne sert qu'à un utilisateur connecté, l'application ne s'en sert pas, vous pouvez la laisser ou la retirer. Mais il ne doit y avoir **aucune** permission de type *Application* — surtout pas `Mail.Send` ni `Contacts.ReadWrite`. Accordées ici, elles vaudraient pour **toutes** les boîtes de votre compte, la vôtre comprise, et Microsoft précise qu'elles s'**additionnent** à la restriction de l'étape 4 : elles l'annuleraient.
 
 4. **Restreindre l'application aux deux boîtes du site** (Exchange Online PowerShell).
@@ -109,33 +110,38 @@ Le formulaire de contact et l'infolettre passent par **Microsoft Graph**, l'API 
 
 6. **Les deux clés aléatoires.** Générez-les, chacune une fois, par exemple avec `openssl rand -base64 48`, puis gardez-les secrètes. → `NEWSLETTER_SECRET` (32 caractères au moins) et `CRON_SECRET`.
 
-7. Saisissez toutes ces variables dans Vercel, plus `CONTACT_TO_EMAIL` si les demandes doivent arriver ailleurs qu'à l'adresse publique du site.
+7. Saisissez toutes ces variables dans Netlify, plus `CONTACT_TO_EMAIL` si les demandes doivent arriver ailleurs qu'à l'adresse publique du site.
 
 ---
 
-## Déploiement sur Vercel
+## Déploiement sur Netlify
 
-1. Poussez le dépôt sur GitHub.
-2. Sur [vercel.com](https://vercel.com) → **Add New → Project** → importez le dépôt.
-   Vercel détecte Next.js tout seul : ne changez ni la commande de build, ni le dossier de sortie.
-3. **Settings → Environment Variables** : collez les clés du tableau ci-dessus, pour *Production* et *Preview*.
-4. **Deploy.**
+Netlify détecte Next.js et applique son adaptateur officiel sans configuration : rendu serveur, routes d'API, images optimisées. `netlify.toml` ne fixe que la commande de build et la version de Node (22).
 
-### Brancher le nom de domaine
+### Phase de test
 
-1. Achetez le domaine (Namecheap, OVH, Google Domains — peu importe).
-2. Vercel → **Settings → Domains → Add** → saisissez `alphamarketingstudio.ca`.
-3. Chez votre registraire, créez les enregistrements que Vercel affiche :
+1. Sur [app.netlify.com](https://app.netlify.com) → **Add new project → Import an existing project** → GitHub → ce dépôt, branche `claude/ibrahima-sory-barry-website-1vkk4m` (ou `main` une fois fusionnée). Ne changez pas les réglages de build proposés.
+2. **Site configuration → Environment variables** : ajoutez les variables du tableau ci-dessus dont vous disposez déjà, et **`NEXT_PUBLIC_SITE_URL`** = l'adresse netlify.app que Netlify vient d'attribuer (par exemple `https://alpha-marketing-studio.netlify.app`).
+   Tant que cette variable est présente, le site se met en `noindex` (Google ne l'indexe pas) et les liens des courriels mènent à l'adresse de test.
+3. **Deploys → Trigger deploy** : une variable `NEXT_PUBLIC_…` n'est prise en compte qu'au build suivant.
+4. Si vous utilisez Cloudflare Turnstile, ajoutez l'adresse netlify.app aux domaines autorisés du widget, sinon le formulaire de contact refusera les envois.
 
-   | Type | Nom | Valeur |
-   |---|---|---|
-   | `A` | `@` | `76.76.21.21` |
-   | `CNAME` | `www` | `cname.vercel-dns.com` |
+Ce qui fonctionne sans aucune clé : toutes les pages, le mouvement, le calendrier Square. Ce qui demande les clés Microsoft 365 : l'envoi du formulaire de contact et l'infolettre.
 
-   *(Vercel affiche les valeurs exactes à jour dans l'écran Domains — utilisez celles-là.)*
-4. La propagation DNS prend de quelques minutes à 48 h. Le certificat HTTPS est émis automatiquement ensuite.
-5. Le site est déjà configuré pour `https://alphamarketingstudio.ca` (champ `url` de [`content/site.ts`](./content/site.ts)), **sans `www`** : c'est l'adresse qui sert aux URL canoniques, au sitemap et aux images Open Graph.
-6. Dans Vercel, faites donc de `alphamarketingstudio.ca` le domaine principal et laissez `www.alphamarketingstudio.ca` rediriger vers lui. Si vous préférez l'inverse, changez aussi `url` dans `content/site.ts` : les deux doivent toujours concorder.
+### Mise en production : brancher le domaine
+
+1. **Domain management → Add a domain** → `alphamarketingstudio.ca`. Faites-en le **domaine principal** et laissez Netlify rediriger `www.alphamarketingstudio.ca` vers lui : le site est construit pour l'adresse sans `www`.
+2. Chez votre registraire, créez les enregistrements que Netlify affiche à cette étape.
+
+   > **Attention à vos courriels.** Votre domaine porte aussi votre messagerie Microsoft 365 (enregistrements MX, SPF, DKIM, DMARC, autodiscover). Si Netlify vous propose de déléguer tout le domaine à **Netlify DNS**, recopiez d'abord *tous* ces enregistrements dans Netlify DNS — sinon vos courriels cessent d'arriver. Le plus simple : garder le DNS chez votre registraire et n'y ajouter que les enregistrements du site.
+3. La propagation prend de quelques minutes à 48 h ; le certificat HTTPS est émis automatiquement.
+4. **Retirez `NEXT_PUBLIC_SITE_URL`** des variables, puis relancez un déploiement. Le site reprend son adresse définitive, redevient indexable et publie son sitemap.
+5. Remplacez l'adresse netlify.app par `alphamarketingstudio.ca` dans les domaines autorisés de Turnstile.
+
+### Après le premier déploiement publié
+
+- **Functions** → `menage-infolettre` doit porter le badge *Scheduled* et afficher sa prochaine exécution (tous les jours à 9 h UTC). Le bouton **Run now** la lance à la main ; son journal doit afficher `HTTP 200`.
+- Refaites une mesure Lighthouse sur le domaine réel.
 
 ---
 
@@ -199,7 +205,7 @@ Les liens des courriels ouvrent une page avec un bouton ; c'est le bouton qui ag
 
 **Désabonnement.** Par le lien des courriels automatiques, ou en saisissant son adresse sur `/infolettre/desabonnement` (c'est le lien du pied de page de vos infolettres). Le contact passe à *Infolettre — désabonné*. Une demande reçue par courriel se traite à la main : changez la catégorie du contact.
 
-**Ménage automatique.** Chaque jour (`vercel.json`), le site supprime les contacts désabonnés depuis onze mois et les inscriptions jamais confirmées depuis trente jours, comme le promet la politique de confidentialité. Les contacts sans catégorie d'infolettre, ceux que vous ajoutez à la main par exemple, ne sont jamais touchés.
+**Ménage automatique.** Chaque jour (fonction planifiée `netlify/functions/menage-infolettre.mjs`), le site supprime les contacts désabonnés depuis onze mois et les inscriptions jamais confirmées depuis trente jours, comme le promet la politique de confidentialité. Les contacts sans catégorie d'infolettre, ceux que vous ajoutez à la main par exemple, ne sont jamais touchés.
 
 **Changer d'outil.** Tout le site appelle `subscribe(email, source)` dans [`lib/newsletter.ts`](./lib/newsletter.ts). Un autre fournisseur s'y branche sans toucher aux composants ni aux formulaires.
 

@@ -70,13 +70,13 @@ export const problem = {
 export const method = {
   title: "Comment ça se passe, concrètement",
   intro:
-    "Quatre étapes. La première est gratuite et vous repartez avec le document même si on ne travaille pas ensemble.",
+    "Quatre étapes. La première est une consultation gratuite : vous repartez avec au moins une piste concrète, même si on ne travaille pas ensemble.",
   steps: [
     {
-      name: "Audit",
+      name: "Consultation",
       duration: "Semaine 1",
       body:
-        "Je regarde ce qui existe déjà : compte publicitaire, site, fiche Google, réseaux sociaux. Vous recevez un document qui nomme ce qui coûte de l'argent pour rien et ce qui est récupérable. C'est gratuit, et il est à vous.",
+        "On regarde ensemble ce qui existe déjà : compte publicitaire, site, fiche Google, réseaux sociaux. Je vous dis ce qui coûte de l'argent pour rien et ce qui est récupérable. C'est gratuit, et sans engagement.",
     },
     {
       name: "Stratégie",
@@ -158,12 +158,4 @@ export const guide = {
     "Ce qu'il faut regarder à la place du coût par clic",
   ],
   cta: "Recevoir le guide",
-} as const;
-
-export const finalCta = {
-  title: "L'audit est gratuit et vous le gardez",
-  body:
-    "Envoyez-moi l'adresse de votre site et le nom de votre entreprise. Je regarde votre compte publicitaire, votre fiche Google et vos réseaux, puis je vous renvoie ce que je trouve. Si vous décidez de tout faire vous-même avec ce document, il est à vous.",
-  cta: { href: "/reservation", label: "Prendre rendez-vous maintenant" },
-  secondary: { href: `mailto:${site.email}`, label: "Ou écrivez-moi directement" },
 } as const;

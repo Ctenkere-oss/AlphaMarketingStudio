@@ -89,4 +89,4 @@ Pour une PME du Grand Montréal qui démarre sérieusement en publicité Meta, c
 
 Et surtout : un coût par résultat mesuré, comparé à ce que vous pouvez vraiment payer pour un client. Tout le reste est de la décoration.
 
-Si vous voulez que je regarde vos chiffres réels avant que vous engagiez quoi que ce soit, l'audit est gratuit et le document vous appartient.
+Si vous voulez que je regarde vos chiffres réels avant que vous engagiez quoi que ce soit, [réservez une consultation gratuite](/reservation) : on les regarde ensemble, sans engagement.

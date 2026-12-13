@@ -3,6 +3,8 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/Section";
 import { mainService, servicesPage, supportServices } from "@/content/services";
 import { site } from "@/content/site";
+import { agentsApercu } from "@/content/agents";
+import { CarteAgent } from "@/components/agents/Blocs";
 
 /**
  * Services.
@@ -138,6 +140,18 @@ export function ServicesSection() {
           </li>
         ))}
       </ul>
+
+      {/* Les agents IA : une gamme à part, conçue et installée par le studio. */}
+      <p className="mt-shelf flex items-center gap-3 text-small text-mute lg:mt-[calc(var(--spacing-shelf)+2.5rem)]">
+        <span aria-hidden="true" className="h-px w-8 bg-accent" />
+        {agentsApercu.label}
+      </p>
+      <p className="mt-4 max-w-read text-mist">{agentsApercu.intro}</p>
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        {agentsApercu.agents.map((agent) => (
+          <CarteAgent key={agent.slug} agent={agent} />
+        ))}
+      </div>
     </Container>
   );
 }

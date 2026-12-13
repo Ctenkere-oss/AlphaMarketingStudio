@@ -2,25 +2,28 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/jsonld";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
+import { AgentFaq, AgentHero, Cartes, ContactAgents, FinAgent } from "@/components/agents/Blocs";
 import {
-  AgentFaq,
-  AgentHero,
-  Cartes,
-  ContactAgents,
-  Etapes,
-  FinAgent,
-} from "@/components/agents/Blocs";
-import { flair } from "@/content/agents";
+  Avantages,
+  CarteForfaitFlair,
+  ConditionsTechniques,
+  MaintenanceOptions,
+  PiloteFrise,
+  Propriete,
+  TableauForfaits,
+  Transparence,
+} from "@/components/agents/Flair";
+import { dollars, flair, forfaitsFlair } from "@/content/agents";
 
 const PATH = `/services/${flair.slug}`;
-const DEMO = "/contact?service=flair";
 const TRAIL = [
   { name: "Accueil", path: "/" },
   { name: "Services", path: "/services" },
   { name: flair.nom, path: PATH },
 ];
+const CONSULTATION = { href: "/reservation", label: flair.boutonConsultation };
+const FORFAITS = { href: "#forfaits", label: flair.boutonForfaits, variant: "secondary" as const };
 
 export const metadata: Metadata = buildMetadata({
   title: flair.metaTitle,
@@ -37,20 +40,12 @@ export default function FlairPage() {
             name: `${flair.nom} — ${flair.acronyme}`,
             description: flair.carte,
             path: PATH,
-            offers: [
-              {
-                name: "Mise en place",
-                price: 2950,
-                currency: "CAD",
-                description: "Une fois, taxes en sus : configuration, rédaction et approbation des réponses, tests et lancement.",
-              },
-              {
-                name: "Gestion et maintenance",
-                price: 650,
-                currency: "CAD",
-                description: "Par mois, taxes en sus. Utilisation des plateformes facturée en sus, au coût réel.",
-              },
-            ],
+            offers: forfaitsFlair.map((f) => ({
+              name: `FLAIR ${f.nom}`,
+              price: f.installation,
+              currency: "CAD",
+              description: `Installation à partir de ${dollars(f.installation)}, paiement unique en deux versements de 50 %. Maintenance facultative : ${dollars(f.maintenance)} par mois. Taxes en sus.`,
+            })),
           }),
           breadcrumbSchema(TRAIL),
           faqSchema(flair.faq.map((qa) => ({ question: qa.question, plainAnswer: qa.reponse.join(" ") }))),
@@ -60,28 +55,36 @@ export default function FlairPage() {
       <AgentHero
         trail={TRAIL}
         nom={flair.nom}
+        etiquette={flair.etiquette}
         acronyme={flair.acronyme}
         acronymeFr={flair.acronymeFr}
         titre={flair.h1}
         promesse={flair.promesse}
-        actions={[{ href: DEMO, label: flair.boutonDemo }]}
+        actions={[CONSULTATION, FORFAITS]}
       />
 
       <Section className="pt-6 lg:pt-10">
+        <SectionHeading label="Avantages" title={flair.avantagesTitre} intro={flair.avantagesIntro} />
+        <div className="mt-shelf">
+          <Avantages items={flair.avantages} />
+        </div>
+      </Section>
+
+      <Section tone="sunken">
         <SectionHeading label="Les canaux" title={flair.canauxTitre} intro={flair.canauxIntro} />
         <div className="mt-shelf">
           <Cartes cartes={flair.canaux} colonnes={2} />
         </div>
       </Section>
 
-      <Section tone="sunken">
+      <Section>
         <SectionHeading label="Sécurité" title={flair.securiteTitre} intro={flair.securiteIntro} />
         <div className="mt-shelf">
           <Cartes cartes={flair.securite} />
         </div>
       </Section>
 
-      <Section>
+      <Section tone="sunken">
         <div className="grid-12 gap-y-shelf">
           <div className="col-span-12 lg:col-span-5">
             <SectionHeading label="Étude de cas" title={flair.casTitre} />
@@ -108,44 +111,50 @@ export default function FlairPage() {
         </div>
       </Section>
 
-      <Section id="prix" tone="sunken">
-        <SectionHeading label="Prix" title={flair.prixTitre} intro={flair.prixIntro} />
-        <div className="mt-shelf grid gap-6 lg:grid-cols-2">
-          {flair.prix.map((bloc) => (
-            <article
-              key={bloc.titre}
-              data-reveal
-              className="relative overflow-hidden rounded-frame border border-line bg-ink-raised p-7 sm:p-9"
+      <Section id="forfaits">
+        <SectionHeading label="Forfaits" title={flair.forfaitsTitre} intro={flair.forfaitsIntro} />
+        <ul data-reveal className="mt-8 flex flex-wrap gap-3">
+          {flair.accroches.map((a) => (
+            <li
+              key={a}
+              className="rounded-[1.25rem] border border-indigo/40 bg-indigo/10 px-4 py-2 text-small text-bone"
             >
-              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-accent" />
-              <h3 className="font-display text-title font-bold text-bone">{bloc.titre}</h3>
-              <p className="mt-6 flex items-baseline gap-2">
-                <span className="text-gradient font-display text-[clamp(2.6rem,2rem+2.4vw,3.6rem)] leading-none font-bold">
-                  {bloc.montant}
-                </span>
-                <span className="text-small text-mist">{bloc.unite}, taxes en sus</span>
-              </p>
-              <p className="mt-6 border-t border-line pt-6 text-small text-mist">{bloc.texte}</p>
-            </article>
+              {a}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-10 grid gap-6 lg:grid-cols-3 lg:items-start">
+          {forfaitsFlair.map((forfait) => (
+            <CarteForfaitFlair key={forfait.cle} forfait={forfait} />
           ))}
         </div>
-        <p
-          data-reveal
-          className="mt-6 max-w-3xl rounded-card border border-line-strong bg-ink-raised px-5 py-4 text-small text-mist"
-        >
-          {flair.prixUsage}
-        </p>
-        <div data-reveal className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center">
-          <ButtonLink href={DEMO} size="lg">
-            {flair.boutonDemo}
-          </ButtonLink>
+        <Transparence />
+        <TableauForfaits />
+      </Section>
+
+      <Section className="pt-0">
+        <Propriete />
+      </Section>
+
+      <Section tone="sunken">
+        <SectionHeading
+          label="Pilote"
+          title={flair.piloteTitre}
+          intro="50 % aujourd'hui, 50 % seulement si vous décidez de conserver votre assistant."
+        />
+        <PiloteFrise />
+      </Section>
+
+      <Section id="maintenance">
+        <SectionHeading label="Maintenance" title={flair.maintenanceTitre} intro={flair.maintenanceSousTitre} />
+        <MaintenanceOptions />
+        <div data-reveal className="mt-8">
           <ContactAgents />
         </div>
       </Section>
 
-      <Section>
-        <SectionHeading label="Déroulement" title={flair.deroulementTitre} />
-        <Etapes etapes={flair.deroulement} className="mt-shelf" />
+      <Section className="pt-0">
+        <ConditionsTechniques />
       </Section>
 
       <AgentFaq titre="Questions fréquentes sur FLAIR" items={flair.faq} />
@@ -153,7 +162,8 @@ export default function FlairPage() {
       <FinAgent
         titre={flair.finalTitre}
         texte={flair.finalTexte}
-        bouton={{ href: DEMO, label: flair.boutonDemo }}
+        bouton={CONSULTATION}
+        secondaire={{ href: "#forfaits", label: flair.boutonForfaits }}
         construitAvec={flair.construitAvec}
       />
     </>

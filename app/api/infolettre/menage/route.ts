@@ -4,9 +4,10 @@ import { infolettreConfiguree, menage } from "@/lib/infolettre";
 export const runtime = "nodejs";
 
 /**
- * Appelé une fois par jour par Vercel Cron (voir vercel.json). Vercel
- * joint `Authorization: Bearer <CRON_SECRET>` à l'appel ; sans ce secret,
- * la route refuse tout, pour que personne d'autre ne puisse la déclencher.
+ * Appelé une fois par jour par la fonction planifiée Netlify
+ * netlify/functions/menage-infolettre.mjs, qui joint
+ * `Authorization: Bearer <CRON_SECRET>` à l'appel. Sans ce secret, la route
+ * refuse tout, pour que personne d'autre ne puisse la déclencher.
  */
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;

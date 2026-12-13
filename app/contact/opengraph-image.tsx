@@ -7,6 +7,6 @@ export const alt = "Contact — Alpha Marketing Studio";
 export default function Image() {
   return ogImage({
     kicker: "Contact",
-    title: "Demandez votre audit gratuit",
+    title: "Parlons de votre entreprise",
   });
 }

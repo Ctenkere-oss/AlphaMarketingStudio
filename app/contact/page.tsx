@@ -11,9 +11,9 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 import { lireSujet, sujets } from "@/content/sujets";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact — demandez votre audit gratuit, Montréal QC",
+  title: "Contact — Alpha Marketing Studio, agence à Montréal",
   description:
-    "Demandez votre audit gratuit. Publicités Meta, sites web à 500 $ et SEO local pour les PME du Grand Montréal. Réponse sous 48 h, sans engagement.",
+    "Écrivez-moi : publicités Meta, site web à 500 $, réseaux sociaux, SEO local ou agents IA pour PME du Québec. Réponse sous 48 h ouvrables, sans engagement.",
   path: "/contact",
 });
 
@@ -52,11 +52,11 @@ export default async function ContactPage({ searchParams }: Props) {
             </>
           ) : (
             <>
-              <h1 className="max-w-2xl text-display-2 text-bone">Demandez votre audit gratuit</h1>
+              <h1 className="max-w-2xl text-display-2 text-bone">Parlons de votre entreprise</h1>
               <p className="mt-6 max-w-2xl text-lead text-mist">
-                Décrivez votre entreprise en quelques lignes. Je regarde votre compte publicitaire,
-                votre site et votre fiche Google, puis je vous renvoie ce que j&apos;y trouve. Vous
-                gardez le document, que l&apos;on travaille ensemble ou non.
+                Décrivez en quelques lignes ce que vous vendez, à qui, et ce que vous cherchez à
+                régler : publicité, site web, réseaux sociaux ou agent IA. Je vous réponds sous 48 h
+                ouvrables, avec des questions précises ou une proposition d&apos;appel.
               </p>
             </>
           )}
@@ -82,7 +82,7 @@ export default async function ContactPage({ searchParams }: Props) {
               Choisissez un créneau dans le calendrier et on regarde votre situation en direct.
             </p>
             <ButtonLink href="/reservation" className="mt-5 w-full">
-              Réserver un appel
+              Réserver une consultation
             </ButtonLink>
           </div>
 
@@ -105,7 +105,7 @@ export default async function ContactPage({ searchParams }: Props) {
                 <div>
                   <dt className="text-micro text-mute">Téléphone</dt>
                   <dd className="mt-1">
-                    <TextLink href={`tel:${site.phone.replace(/\s/g, "")}`} standalone>
+                    <TextLink href={`tel:${site.phoneTel}`} standalone>
                       {site.phone}
                     </TextLink>
                   </dd>

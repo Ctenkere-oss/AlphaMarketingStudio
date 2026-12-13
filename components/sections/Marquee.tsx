@@ -1,11 +1,12 @@
 import { credibility } from "@/content/home";
 import { services } from "@/content/services";
+import { agentsApercu } from "@/content/agents";
 
 /**
  * Bande horizontale du §2.5.
  *
- * Elle ne peut afficher que ce qui existe : les quatre services et les
- * six secteurs. Pas de logos clients — aucun n'est dans le dépôt — et
+ * Elle ne peut afficher que ce qui existe : les quatre services, les deux
+ * agents IA et les six secteurs. Pas de logos clients — aucun n'est dans le dépôt — et
  * pas de statistiques, les chiffres de l'étude de cas étant toujours
  * vides. C'était relevé en Phase 1.
  *
@@ -13,7 +14,11 @@ import { services } from "@/content/services";
  * translation sur `transform` uniquement.
  */
 export function Marquee() {
-  const items = [...services.map((s) => s.nav), ...credibility.sectors];
+  const items = [
+    ...services.map((s) => s.nav),
+    ...agentsApercu.agents.map((a) => `${a.nom}, agent IA`),
+    ...credibility.sectors,
+  ];
 
   return (
     <section

@@ -23,8 +23,8 @@ const steps = [
     body: "Soit avec des questions précises, soit avec une proposition d'appel de vingt minutes. Jamais avec un courriel automatique de trois pages.",
   },
   {
-    title: "Vous recevez l'audit",
-    body: "Si on va de l'avant, je vous demande des accès en lecture seule et je vous renvoie le document. Il est à vous, quoi qu'il arrive ensuite.",
+    title: "On se parle",
+    body: "On regarde votre situation ensemble et je vous dis par quoi je commencerais. Si on va de l'avant, vous recevez une soumission écrite avant tout engagement.",
   },
 ];
 

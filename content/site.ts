@@ -4,6 +4,18 @@
  * et le domaine. Tout le site lit ce fichier.
  */
 
+/** Le domaine de production. */
+const PRODUCTION = "https://alphamarketingstudio.ca";
+
+/**
+ * Adresse publique du site. `NEXT_PUBLIC_SITE_URL` la remplace le temps
+ * d'une phase de test — par exemple l'adresse netlify.app, avant que le
+ * domaine soit branché — pour que les liens des courriels (confirmation,
+ * désabonnement) mènent bien au site de test. Retirez la variable une fois
+ * le domaine branché.
+ */
+const urlSite = (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION).replace(/\/$/, "");
+
 export const site = {
   name: "Alpha Marketing Studio",
   legalName: "Alpha Marketing Studio",
@@ -23,12 +35,19 @@ export const site = {
     certification: "Social Media Management et Marketing — Meta",
   },
 
-  email: "alphamarketingstudio@outlook.com",
+  email: "info@alphamarketingstudio.ca",
   /** Laisser vide pour ne pas afficher de téléphone sur le site. */
-  phone: "" as string,
+  phone: "514 887-8038" as string,
+  /** Le même numéro pour les liens `tel:`, au format international. */
+  phoneTel: "+15148878038",
 
   /** Sans barre oblique finale. Sert aux URL canoniques et au sitemap. */
-  url: "https://alphamarketingstudio.ca",
+  url: urlSite,
+  /**
+   * `true` hors du domaine de production (phase de test) : le site demande
+   * alors aux moteurs de recherche de ne rien indexer.
+   */
+  horsProduction: urlSite !== PRODUCTION,
 
   city: "Montréal",
   region: "QC",

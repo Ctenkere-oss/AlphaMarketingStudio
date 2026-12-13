@@ -107,8 +107,8 @@ export default async function ArticlePage({ params }: Props) {
               Vous voulez que je regarde vos chiffres réels plutôt qu&apos;un exemple ?
             </p>
             <p className="mt-2 text-small text-mist">
-              L&apos;audit est gratuit et le document vous appartient, même si on ne travaille pas
-              ensemble ensuite.
+              La consultation est gratuite et sans engagement : on les regarde ensemble, et vous
+              repartez avec au moins une piste concrète.
             </p>
             <ButtonLink href="/reservation" size="lg" className="mt-5">
               Prendre un rendez-vous

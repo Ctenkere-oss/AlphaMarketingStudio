@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
     "/api/infolettre/confirmer": ["./content/emails/01-livraison-guide.md"],
   },
 
-  // En-têtes de sécurité. Vercel ne les ajoute pas tout seul.
+  // En-têtes de sécurité. L'hébergeur ne les ajoute pas tout seul.
   async headers() {
     return [
       {
