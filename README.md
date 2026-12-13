@@ -59,18 +59,26 @@ Toutes documentées dans [`.env.example`](./.env.example). En production, saisis
 
 Le formulaire de contact et l'infolettre passent par **Microsoft Graph**, l'API officielle de Microsoft 365. Le site s'authentifie comme une application de votre locataire : aucun mot de passe de boîte n'est stocké. Le code est dans `lib/microsoft-graph.ts` et `lib/infolettre.ts`.
 
-> Ces étapes ont été écrites sans accès à la documentation de Microsoft depuis l'environnement de développement. L'étape 4 se termine par des commandes de test : si elles répondent que l'application est autorisée sur les bonnes boîtes, et seulement sur elles, le reste est en ordre.
+> Étapes vérifiées le 13 décembre 2026 contre la documentation de Microsoft : *Role Based Access Control for Applications in Exchange Online*, *Inscrire une application dans Microsoft Entra ID*, *Ajouter des informations d'identification*, *Exchange Online limits* et *About shared mailboxes*.
 
-1. **Le domaine.** `alphamarketingstudio.ca` doit être ajouté et vérifié dans le centre d'administration Microsoft 365 (**Paramètres → Domaines**).
-2. **Deux boîtes partagées.** Centre d'administration → **Équipes et groupes → Boîtes aux lettres partagées**. Une boîte partagée sert à envoyer, pas à se connecter.
-   - `site@alphamarketingstudio.ca` → `MS_SENDER`, pour le formulaire de contact.
+**Ce qu'il vous faut :** un compte administrateur général de Microsoft 365 (il comprend les rôles *Administrateur Exchange* et *Organization Management* qu'exigent les étapes 3 et 4), et un ordinateur avec PowerShell.
+
+1. **Le domaine.** `alphamarketingstudio.ca` doit être ajouté et vérifié dans le centre d'administration Microsoft 365 (**Paramètres → Domaines**). C'est indispensable : Microsoft plafonne à **100 destinataires externes par jour, pour tout le compte**, les envois faits depuis l'adresse par défaut en `…onmicrosoft.com`.
+
+2. **Deux boîtes partagées.** Centre d'administration → **Équipes et groupes → Boîtes aux lettres partagées**. Une boîte partagée est gratuite jusqu'à 50 Go et ne sert pas à se connecter. Donnez-leur une adresse en **`@alphamarketingstudio.ca`**, pas en `@…onmicrosoft.com` :
+   - `site@alphamarketingstudio.ca` → `MS_SENDER`, pour le formulaire de contact ;
    - `infolettre@alphamarketingstudio.ca` → `MS_NEWSLETTER_SENDER`, pour l'infolettre : elle expédie et garde la liste dans ses contacts. Une boîte à part, pour que si l'infolettre était un jour signalée comme indésirable, le formulaire de contact continue d'envoyer.
    - Dans la boîte `infolettre@`, donnez-vous **Accès total** et **Envoyer en tant que** : c'est ce qui vous permet d'ouvrir sa liste dans Outlook et d'envoyer l'infolettre en son nom.
-3. **L'application.** [entra.microsoft.com](https://entra.microsoft.com) → **Applications → Inscriptions d'applications → Nouvelle inscription**. Nom : « Site web Alpha Marketing Studio », comptes de cet annuaire uniquement.
+
+3. **L'application, dans Entra.** [entra.microsoft.com](https://entra.microsoft.com) → **Entra ID → Inscriptions d'application → Nouvelle inscription**.
+   - Nom : « Site web Alpha Marketing Studio ». Types de comptes pris en charge : **Locataire unique uniquement**. Pas d'URI de redirection. → **Inscrire**.
    - Page **Vue d'ensemble** : *ID d'application (client)* → `MS_CLIENT_ID`, *ID de l'annuaire (locataire)* → `MS_TENANT_ID`.
-   - **Certificats et secrets → Nouveau secret client** : copiez la *valeur* tout de suite, elle ne s'affiche qu'une fois → `MS_CLIENT_SECRET`. **Notez la date d'expiration** : ce jour-là, le formulaire cesse d'envoyer, et le journal du serveur affiche `AADSTS7000222`.
-   - **N'ajoutez aucune permission** dans *Autorisations d'API*. Accordées là, `Mail.Send` et `Contacts.ReadWrite` valent pour **toutes** les boîtes de votre locataire : quiconque obtiendrait le secret pourrait écrire au nom de n'importe lequel de vos comptes et lire tous vos carnets d'adresses. L'étape 4 les accorde sur les deux seules boîtes du site.
-4. **Restreindre l'application aux boîtes du site** (Exchange Online PowerShell). L'*ID d'objet* demandé est celui de **Applications d'entreprise** → votre application, pas celui de la page d'inscription.
+   - **Certificats et secrets → Secrets client → Nouveau secret client**. Expiration : **12 mois** (Microsoft recommande moins de 12 mois ; 24 au plus). Copiez la colonne **Valeur**, pas *ID de secret* : elle ne s'affichera plus jamais → `MS_CLIENT_SECRET`. **Mettez l'expiration à votre agenda** : ce jour-là, le formulaire et l'infolettre cessent d'envoyer, et le journal du serveur affiche `AADSTS7000222`. Il suffira de créer un nouveau secret et de le recopier dans Vercel.
+   - **Autorisations d'API : n'ajoutez rien.** Microsoft y met d'office `User.Read`, de type *Délégué* : elle ne sert qu'à un utilisateur connecté, l'application ne s'en sert pas, vous pouvez la laisser ou la retirer. Mais il ne doit y avoir **aucune** permission de type *Application* — surtout pas `Mail.Send` ni `Contacts.ReadWrite`. Accordées ici, elles vaudraient pour **toutes** les boîtes de votre compte, la vôtre comprise, et Microsoft précise qu'elles s'**additionnent** à la restriction de l'étape 4 : elles l'annuleraient.
+
+4. **Restreindre l'application aux deux boîtes du site** (Exchange Online PowerShell).
+   - Il vous faut l'*ID d'objet* de l'application tel qu'affiché dans **Entra ID → Applications d'entreprise** → votre application. **Pas** celui de la page *Inscriptions d'application* : Microsoft prévient que les deux pages montrent des valeurs différentes.
+   - Une seule fois, pour installer l'outil : `Install-Module -Name ExchangeOnlineManagement`. Sur Mac, installez d'abord PowerShell 7.
 
    ```powershell
    Connect-ExchangeOnline
@@ -83,14 +91,25 @@ Le formulaire de contact et l'infolettre passent par **Microsoft Graph**, l'API 
    # Gérer la liste : les contacts de la boîte de l'infolettre, et aucune autre.
    New-ManagementScope -Name "Boite infolettre" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'infolettre@alphamarketingstudio.ca'"
    New-ManagementRoleAssignment -App <MS_CLIENT_ID> -Role "Application Contacts.ReadWrite" -CustomResourceScope "Boite infolettre"
-
-   # Vérification : « InScope : True » pour les boîtes du site…
-   Test-ServicePrincipalAuthorization -Identity <MS_CLIENT_ID> -Resource site@alphamarketingstudio.ca
-   Test-ServicePrincipalAuthorization -Identity <MS_CLIENT_ID> -Resource infolettre@alphamarketingstudio.ca
-   # … et « False » pour votre propre boîte, ou n'importe quelle autre.
    ```
-5. **Les deux clés aléatoires.** Générez-les, chacune une fois, par exemple avec `openssl rand -base64 48`, puis gardez-les secrètes. → `NEWSLETTER_SECRET` (32 caractères au moins) et `CRON_SECRET`.
-6. Saisissez toutes ces variables dans Vercel, plus `CONTACT_TO_EMAIL` si les demandes doivent arriver ailleurs qu'à l'adresse publique du site.
+
+5. **Vérifier que c'est seulement aux bonnes boîtes.** Deux contrôles, parce que le test de Microsoft ne voit que la restriction de l'étape 4, pas les permissions d'Entra :
+
+   ```powershell
+   # Colonne InScope : True attendu pour les deux boîtes du site…
+   Test-ServicePrincipalAuthorization -Identity <MS_CLIENT_ID> -Resource site@alphamarketingstudio.ca | Format-Table
+   Test-ServicePrincipalAuthorization -Identity <MS_CLIENT_ID> -Resource infolettre@alphamarketingstudio.ca | Format-Table
+   # … et False pour votre propre boîte, sur chaque ligne.
+   Test-ServicePrincipalAuthorization -Identity <MS_CLIENT_ID> -Resource <votre adresse> | Format-Table
+   ```
+
+   Sur `site@`, `Mail.Send` doit être à *True* et `Contacts.ReadWrite` à *False* : le formulaire n'a rien à faire dans les contacts. Puis revérifiez dans Entra que **Autorisations d'API** ne contient aucune permission de type *Application*. Les deux contrôles réunis garantissent que l'application ne peut écrire qu'au nom des deux boîtes du site.
+
+   Un changement de permissions peut mettre **de 30 minutes à 2 heures** à s'appliquer : si le premier envoi est refusé (`ErrorAccessDenied` dans le journal), attendez avant de chercher plus loin.
+
+6. **Les deux clés aléatoires.** Générez-les, chacune une fois, par exemple avec `openssl rand -base64 48`, puis gardez-les secrètes. → `NEWSLETTER_SECRET` (32 caractères au moins) et `CRON_SECRET`.
+
+7. Saisissez toutes ces variables dans Vercel, plus `CONTACT_TO_EMAIL` si les demandes doivent arriver ailleurs qu'à l'adresse publique du site.
 
 ---
 
@@ -174,7 +193,7 @@ Les liens des courriels ouvrent une page avec un bouton ; c'est le bouton qui ag
 2. Mettez-les en **Cci**, jamais en *À* ni en *Cc* : chacun verrait l'adresse de tous les autres.
 3. Terminez **chaque** infolettre par le pied de page de [`content/emails/00-lisez-moi.md`](./content/emails/00-lisez-moi.md) : nom de l'entreprise, adresse postale, lien de désabonnement. La LCAP l'exige.
 
-Microsoft limite le nombre de destinataires par message et par jour, et demande de réserver les envois commerciaux en masse aux services spécialisés. Pour une liste de quelques centaines de personnes, ce fonctionnement convient. Si la liste dépasse ce cap, il sera temps de passer à un service d'envoi dédié : seul `lib/newsletter.ts` change.
+**Les limites de Microsoft**, selon sa documentation : 10 000 destinataires par jour et par boîte, 1 000 par message, plus une limite propre à votre compte qui dépend de votre nombre de licences (centre d'administration Exchange → **Rapports → Flux de courrier**, rapport *Tenant Outbound External Recipients*). Microsoft écrit aussi que les infolettres commerciales devraient passer par un service spécialisé, et recommande pour cela Azure Communication Services. Pour une liste de quelques centaines de personnes, le fonctionnement actuel convient. Au-delà, il sera temps de passer à un service d'envoi dédié : seul `lib/newsletter.ts` change.
 
 **Désabonnement.** Par le lien des courriels automatiques, ou en saisissant son adresse sur `/infolettre/desabonnement` (c'est le lien du pied de page de vos infolettres). Le contact passe à *Infolettre — désabonné*. Une demande reçue par courriel se traite à la main : changez la catégorie du contact.
 

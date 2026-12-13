@@ -116,10 +116,11 @@ export const site = {
 
   /**
    * Adresse postale d'entreprise (une case postale convient). La LCAP
-   * l'exige dans chaque courriel de l'infolettre : tant qu'elle est vide,
-   * le pied de page n'affiche que la ville et le serveur le signale.
+   * l'exige dans chaque courriel de l'infolettre : tant qu'elle est
+   * incomplète, le pied de page n'affiche que la ville et le serveur le
+   * signale. Un marqueur n'est jamais envoyé à un abonné.
    */
-  postalAddress: "" as string,
+  postalAddress: "294, chemin de la Plucheraie, [[À COMPLÉTER : ville (QC) et code postal]]" as string,
 
   /** Infolettre — voir lib/infolettre.ts. */
   newsletter: {

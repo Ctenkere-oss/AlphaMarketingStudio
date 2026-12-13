@@ -118,7 +118,9 @@ L'infolettre passe par Microsoft 365 depuis le 13 décembre. Le site envoie seul
 ### 9. Adresse postale d'entreprise
 `content/legal.ts` ligne **36**, `content/site.ts` → `postalAddress`, et le pied de page de `content/emails/00-lisez-moi.md`
 
-**La LCAP exige une adresse postale valide dans chaque courriel commercial.** Une case postale convient. Sans elle, votre infolettre n'est pas conforme, même avec le double opt-in. Tant que `postalAddress` est vide, les courriels automatiques n'affichent que la ville, et le serveur le signale à chaque envoi.
+**La LCAP exige une adresse postale valide dans chaque courriel commercial.** Une case postale convient. Sans elle, votre infolettre n'est pas conforme, même avec le double opt-in.
+
+> **En partie réglé le 13 décembre** : la rue est enregistrée (294, chemin de la Plucheraie). Il manque **la ville et le code postal**. D'ici là, les courriels automatiques n'affichent que « Montréal (QC) » et le serveur le signale à chaque envoi.
 
 ### 10. Durée de conservation des documents de mandat
 `content/legal.ts` ligne **75** — à faire confirmer par votre comptable.

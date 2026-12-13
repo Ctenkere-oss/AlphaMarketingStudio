@@ -147,10 +147,11 @@ const lienDesabonnement = (email: string) =>
  * nom de l'entreprise, adresse postale, et un moyen de se désabonner.
  */
 function gabarit(email: string, contenu: string, apercu = "") {
-  const adresse = site.postalAddress.trim();
+  // Une adresse encore marquée [[…]] est incomplète : on ne l'envoie pas.
+  const adresse = site.postalAddress.includes("[[") ? "" : site.postalAddress.trim();
   if (!adresse) {
     console.warn(
-      "[infolettre] `postalAddress` est vide dans content/site.ts — la LCAP exige une adresse postale dans chaque courriel commercial.",
+      "[infolettre] `postalAddress` est vide ou incomplète dans content/site.ts — la LCAP exige une adresse postale dans chaque courriel commercial.",
     );
   }
   const identite = [site.legalName, adresse || `${site.city} (${site.region})`]

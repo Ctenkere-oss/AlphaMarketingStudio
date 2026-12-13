@@ -16,11 +16,11 @@ Les courriels 2 à 4 formaient une séquence automatique de bienvenue (J+2, J+5,
 
 1. **Expéditeur : `infolettre@alphamarketingstudio.ca`**, jamais votre boîte personnelle.
 2. **Destinataires : seulement les contacts « Infolettre — confirmé »**, et **en Cci**. En *À* ou en *Cc*, chacun verrait l'adresse de tous les autres : c'est une fuite de renseignements personnels.
-3. **Le pied de page ci-dessous, à la fin de chaque envoi.** La LCAP exige le nom de l'entreprise, une adresse postale valide et un moyen de se désabonner. Remplacez l'adresse dès que vous l'avez, ici et dans `content/site.ts` → `postalAddress`.
+3. **Le pied de page ci-dessous, à la fin de chaque envoi.** La LCAP exige le nom de l'entreprise, une adresse postale valide et un moyen de se désabonner. Complétez la ville et le code postal, ici et dans `content/site.ts` → `postalAddress`.
 
 ```
 —
-Alpha Marketing Studio · [ADRESSE POSTALE]
+Alpha Marketing Studio · 294, chemin de la Plucheraie, [VILLE] (QC) [CODE POSTAL]
 Vous recevez ce courriel parce que votre adresse est inscrite à l'infolettre sur alphamarketingstudio.ca.
 Pour ne plus la recevoir : https://alphamarketingstudio.ca/infolettre/desabonnement
 ```
