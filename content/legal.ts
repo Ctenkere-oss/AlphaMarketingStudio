@@ -70,7 +70,7 @@ export const privacy: LegalDoc = {
       heading: "Durée de conservation",
       list: [
         "Demandes reçues par le formulaire de contact : trois ans après le dernier échange, puis suppression.",
-        "Contacts de l'infolettre : jusqu'à votre désabonnement, puis suppression dans les douze mois qui suivent.",
+        "Contacts de l'infolettre : jusqu'à votre désabonnement, puis suppression dans les douze mois qui suivent. Une inscription jamais confirmée est supprimée au bout de trente jours.",
         "Données de mesure d'audience : quatorze mois, la durée maximale configurée dans Google Analytics 4.",
         "Journaux techniques de protection des formulaires : moins de vingt-quatre heures.",
         "Documents liés à un mandat en cours ou terminé : la durée exigée par les obligations fiscales et comptables applicables. [[À VALIDER : faites confirmer ce délai par votre comptable.]]",
@@ -83,8 +83,7 @@ export const privacy: LegalDoc = {
       ],
       list: [
         "Vercel — hébergement du site (États-Unis et réseau mondial).",
-        "Brevo — envoi de l'infolettre et gestion des contacts (Union européenne).",
-        "Microsoft (Microsoft 365) — acheminement des messages du formulaire de contact ([[À VALIDER : région de stockage de votre locataire, visible dans le centre d'administration Microsoft 365 → Paramètres → Paramètres de l'organisation → Profil de l'organisation → Emplacement des données]]).",
+        "Microsoft (Microsoft 365) — acheminement des messages du formulaire de contact, envoi de l'infolettre et conservation de sa liste de contacts ([[À VALIDER : région de stockage de votre locataire, visible dans le centre d'administration Microsoft 365 → Paramètres → Paramètres de l'organisation → Profil de l'organisation → Emplacement des données]]).",
         "Cloudflare — vérification anti-robot Turnstile, sans témoin de suivi (réseau mondial).",
         "Square (Block, Inc.) — calendrier de prise de rendez-vous sur la page Réservation, chargé uniquement après que vous avez cliqué pour l'afficher (États-Unis).",
         "Google Analytics 4 et Meta (pixel) — mesure d'audience, uniquement après votre consentement (États-Unis).",

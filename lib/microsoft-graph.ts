@@ -17,6 +17,9 @@
  *   MS_CLIENT_ID      identifiant de l'application (Application / client ID)
  *   MS_CLIENT_SECRET  secret client de l'application
  *   MS_SENDER         adresse de la boîte qui expédie, dans le locataire
+ *
+ * L'infolettre utilise le même client (voir infolettre.ts) avec sa
+ * propre boîte, pour qu'un incident sur l'une n'arrête pas l'autre.
  */
 
 const LOGIN = "https://login.microsoftonline.com";
@@ -78,29 +81,67 @@ async function accessToken(c: Config): Promise<string> {
   return cache.token;
 }
 
+/** La boîte d'expédition du formulaire de contact (`MS_SENDER`). */
+export const defaultSender = () => process.env.MS_SENDER ?? "";
+
+/**
+ * Requête authentifiée vers Microsoft Graph. `path` commence par `/`
+ * (par exemple `/users/…/contacts`). Lève une exception si les
+ * identifiants manquent ou si Microsoft refuse le jeton.
+ */
+export async function graph(
+  path: string,
+  init: { method?: string; body?: unknown } = {},
+): Promise<Response> {
+  const c = config();
+  if (!c) throw new Error("identifiants Microsoft 365 absents");
+
+  const call = async (token: string) =>
+    fetch(`${GRAPH}${path}`, {
+      method: init.method ?? "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        ...(init.body !== undefined ? { "Content-Type": "application/json" } : {}),
+      },
+      ...(init.body !== undefined ? { body: JSON.stringify(init.body) } : {}),
+      signal: AbortSignal.timeout(10_000),
+    });
+
+  const response = await call(await accessToken(c));
+  if (response.status !== 401) return response;
+
+  // Jeton révoqué avant son expiration (secret changé, consentement
+  // retiré) : on en redemande un, une seule fois.
+  cache = null;
+  return call(await accessToken(c));
+}
+
+/** Chemin Graph d'une boîte aux lettres. */
+export const mailbox = (address: string) => `/users/${encodeURIComponent(address)}`;
+
 export type GraphMail = {
   to: string[];
   subject: string;
   html: string;
   replyTo?: string;
+  /** Boîte qui expédie. Par défaut : `MS_SENDER`. */
+  from?: string;
 };
 
 /**
- * Envoie un courriel depuis la boîte `MS_SENDER`.
+ * Envoie un courriel depuis une boîte du locataire.
  * Renvoie `false` sans lever d'exception : l'appelant décide quoi dire
  * à la personne en face.
  */
 export async function sendGraphMail(mail: GraphMail): Promise<boolean> {
-  const c = config();
-  if (!c) return false;
+  if (!config()) return false;
 
   const address = (a: string) => ({ emailAddress: { address: a } });
 
-  const send = async (token: string) =>
-    fetch(`${GRAPH}/users/${encodeURIComponent(c.sender)}/sendMail`, {
+  try {
+    const response = await graph(`${mailbox(mail.from || defaultSender())}/sendMail`, {
       method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: {
         message: {
           subject: mail.subject,
           body: { contentType: "HTML", content: mail.html },
@@ -110,19 +151,8 @@ export async function sendGraphMail(mail: GraphMail): Promise<boolean> {
         // Les avis du site n'ont rien à faire dans les éléments envoyés de
         // la boîte d'expédition : la copie utile arrive chez le destinataire.
         saveToSentItems: false,
-      }),
-      signal: AbortSignal.timeout(10_000),
+      },
     });
-
-  try {
-    let response = await send(await accessToken(c));
-
-    // Jeton révoqué avant son expiration (secret changé, consentement
-    // retiré) : on en redemande un, une seule fois.
-    if (response.status === 401) {
-      cache = null;
-      response = await send(await accessToken(c));
-    }
 
     // Graph répond 202 Accepted, sans corps, quand le message est pris en charge.
     if (response.status === 202) return true;

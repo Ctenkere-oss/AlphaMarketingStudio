@@ -10,7 +10,7 @@ type State = "idle" | "sending" | "done" | "error";
 
 /**
  * `source` indique quel point de capture a converti : `hero`, `footer`,
- * `blogue:slug`. La valeur remonte jusqu'à Brevo en attribut de contact.
+ * `blogue:slug`. La valeur est notée dans l'historique du contact, avec la date.
  */
 export function NewsletterForm({
   source,

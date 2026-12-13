@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react"],
   },
 
+  // Le courriel du guide est lu dans content/emails/ au moment où une
+  // inscription est confirmée. Sans cette déclaration, le fichier ne
+  // serait pas copié dans la fonction serveur déployée.
+  outputFileTracingIncludes: {
+    "/api/infolettre/confirmer": ["./content/emails/01-livraison-guide.md"],
+  },
+
   // En-têtes de sécurité. Vercel ne les ajoute pas tout seul.
   async headers() {
     return [

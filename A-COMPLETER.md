@@ -67,8 +67,10 @@ Tant que le champ contient le marqueur, le repli n'affiche que votre courriel �
 Le tunnel complet est en place : formulaire → double opt-in → courriel de livraison. Il ne manque que le fichier.
 
 1. Rédigez **« Les 7 erreurs qui font brûler un budget Meta Ads »**.
-2. Téléversez-le dans Brevo (**Contenu → Médias**).
-3. Collez l'URL dans `content/emails/01-livraison-guide.md`, à la place de `LIEN_VERS_LE_PDF`.
+2. Déposez-le dans `public/` (par exemple `public/guide-meta-ads.pdf`), ou dans OneDrive avec un lien de partage public.
+3. Mettez ce chemin ou ce lien dans `content/site.ts` → `newsletter.guideUrl`, à la place du marqueur.
+
+Tant que le marqueur est en place, les inscriptions et les confirmations fonctionnent, mais **le guide ne part pas** — alors que le site le promet.
 
 ### 4. Identifiant TikTok
 
@@ -84,7 +86,7 @@ Votre profil Instagram a une story à la une « TIKTOK » : l'identifiant est pr
 
 `content/site.ts` → `url` = `https://alphamarketingstudio.ca`, **sans `www`**. Cette valeur alimente les URL canoniques, le sitemap et les images Open Graph.
 
-Au déploiement, faites de `alphamarketingstudio.ca` le domaine principal et redirigez `www.alphamarketingstudio.ca` vers lui (voir `README.md`). Dans Brevo, l'adresse de retour du double opt-in devient `https://alphamarketingstudio.ca/merci`.
+Au déploiement, faites de `alphamarketingstudio.ca` le domaine principal et redirigez `www.alphamarketingstudio.ca` vers lui (voir `README.md`).
 
 ### 6. Téléphone
 
@@ -98,15 +100,14 @@ Voir `.env.example`. Sans elles, le site fonctionne mais **l'infolettre et le fo
 
 | Clé | Où l'obtenir |
 |---|---|
-| `BREVO_API_KEY`, `BREVO_LIST_ID` | app.brevo.com → Settings → API keys |
-| `BREVO_DOI_TEMPLATE_ID`, `BREVO_DOI_REDIRECT_URL` | Brevo → Campagnes → Modèles |
+| `MS_NEWSLETTER_SENDER`, `NEWSLETTER_SECRET`, `CRON_SECRET` | Infolettre — même pas à pas, `README.md` § Courriels — Microsoft 365 |
 | `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MS_SENDER` | Microsoft 365 et Entra — pas à pas dans `README.md` § Courriels — Microsoft 365 |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | dash.cloudflare.com → Turnstile |
 | `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID` | Facultatif — chargés seulement après consentement |
 
-### 8. Séquence de bienvenue dans Brevo
+### 8. Infolettre — premiers envois depuis Outlook
 
-Les quatre courriels sont rédigés dans `content/emails/`. Ils doivent être **collés dans Brevo** et branchés sur un scénario. Mode d'emploi : `content/emails/00-lisez-moi.md`.
+L'infolettre passe par Microsoft 365 depuis le 13 décembre. Le site envoie seul la confirmation et le guide ; les courriels 2 à 4 de `content/emails/` ne sont plus automatiques et deviennent de la matière pour vos premières infolettres. Mode d'emploi, et **pied de page obligatoire** à coller dans chaque envoi : `content/emails/00-lisez-moi.md`.
 
 ---
 
@@ -115,9 +116,9 @@ Les quatre courriels sont rédigés dans `content/emails/`. Ils doivent être **
 > **Les textes légaux du site sont des gabarits sérieux, pas des avis juridiques.** Ils ont été rédigés pour une entreprise de services québécoise soumise à la Loi 25 et à la LCAP, mais ils doivent être relus par un professionnel du droit avant d'être considérés comme définitifs. Les quatre passages ci-dessous sont ceux où seul vous — ou votre avocat, ou votre comptable — pouvez trancher.
 
 ### 9. Adresse postale d'entreprise
-`content/legal.ts` ligne **36**
+`content/legal.ts` ligne **36**, `content/site.ts` → `postalAddress`, et le pied de page de `content/emails/00-lisez-moi.md`
 
-**La LCAP exige une adresse postale valide dans chaque courriel commercial.** Une case postale convient. Sans elle, votre infolettre n'est pas conforme, même avec le double opt-in.
+**La LCAP exige une adresse postale valide dans chaque courriel commercial.** Une case postale convient. Sans elle, votre infolettre n'est pas conforme, même avec le double opt-in. Tant que `postalAddress` est vide, les courriels automatiques n'affichent que la ville, et le serveur le signale à chaque envoi.
 
 ### 10. Durée de conservation des documents de mandat
 `content/legal.ts` ligne **75** — à faire confirmer par votre comptable.

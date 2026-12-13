@@ -40,15 +40,14 @@ Toutes documentées dans [`.env.example`](./.env.example). En production, saisis
 
 | Variable | Obligatoire | Pour quoi |
 |---|---|---|
-| `BREVO_API_KEY` | Infolettre | Clé d'API Brevo |
-| `BREVO_LIST_ID` | Infolettre | Identifiant numérique de la liste |
-| `BREVO_DOI_TEMPLATE_ID` | Infolettre | Modèle de courriel de double opt-in |
-| `BREVO_DOI_REDIRECT_URL` | Infolettre | Page d'arrivée après confirmation |
-| `MS_TENANT_ID` | Contact | Identifiant du locataire Microsoft 365 |
-| `MS_CLIENT_ID` | Contact | Identifiant de l'application inscrite dans Entra |
-| `MS_CLIENT_SECRET` | Contact | Secret client de cette application |
-| `MS_SENDER` | Contact | Boîte qui expédie, dans votre locataire |
+| `MS_TENANT_ID` | Contact, infolettre | Identifiant du locataire Microsoft 365 |
+| `MS_CLIENT_ID` | Contact, infolettre | Identifiant de l'application inscrite dans Entra |
+| `MS_CLIENT_SECRET` | Contact, infolettre | Secret client de cette application |
+| `MS_SENDER` | Contact | Boîte qui expédie les demandes du formulaire |
 | `CONTACT_TO_EMAIL` | Facultatif | Où arrivent les demandes (par défaut : l'adresse publique du site) |
+| `MS_NEWSLETTER_SENDER` | Infolettre | Boîte de l'infolettre : elle expédie et garde la liste |
+| `NEWSLETTER_SECRET` | Infolettre | Clé qui signe les liens de confirmation et de désabonnement |
+| `CRON_SECRET` | Infolettre | Protège le ménage quotidien de la liste |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Recommandé | Clé publique Cloudflare Turnstile |
 | `TURNSTILE_SECRET_KEY` | Recommandé | Clé secrète Turnstile |
 | `NEXT_PUBLIC_GA_ID` | Facultatif | Google Analytics 4 |
@@ -58,29 +57,40 @@ Toutes documentées dans [`.env.example`](./.env.example). En production, saisis
 
 ### Courriels — Microsoft 365
 
-Le formulaire de contact envoie par **Microsoft Graph**, l'API officielle de Microsoft 365. Le site s'authentifie comme une application de votre locataire : aucun mot de passe de boîte n'est stocké. Le code est dans `lib/microsoft-graph.ts`.
+Le formulaire de contact et l'infolettre passent par **Microsoft Graph**, l'API officielle de Microsoft 365. Le site s'authentifie comme une application de votre locataire : aucun mot de passe de boîte n'est stocké. Le code est dans `lib/microsoft-graph.ts` et `lib/infolettre.ts`.
 
-> Ces étapes ont été écrites sans accès à la documentation de Microsoft depuis l'environnement de développement. L'étape 4 se termine par une commande de test : si elle répond que l'application est autorisée sur la bonne boîte, le reste est en ordre.
+> Ces étapes ont été écrites sans accès à la documentation de Microsoft depuis l'environnement de développement. L'étape 4 se termine par des commandes de test : si elles répondent que l'application est autorisée sur les bonnes boîtes, et seulement sur elles, le reste est en ordre.
 
 1. **Le domaine.** `alphamarketingstudio.ca` doit être ajouté et vérifié dans le centre d'administration Microsoft 365 (**Paramètres → Domaines**).
-2. **La boîte d'envoi.** Centre d'administration → **Équipes et groupes → Boîtes aux lettres partagées** → créez `site@alphamarketingstudio.ca`. Une boîte partagée sert à envoyer, pas à se connecter. → `MS_SENDER`
+2. **Deux boîtes partagées.** Centre d'administration → **Équipes et groupes → Boîtes aux lettres partagées**. Une boîte partagée sert à envoyer, pas à se connecter.
+   - `site@alphamarketingstudio.ca` → `MS_SENDER`, pour le formulaire de contact.
+   - `infolettre@alphamarketingstudio.ca` → `MS_NEWSLETTER_SENDER`, pour l'infolettre : elle expédie et garde la liste dans ses contacts. Une boîte à part, pour que si l'infolettre était un jour signalée comme indésirable, le formulaire de contact continue d'envoyer.
+   - Dans la boîte `infolettre@`, donnez-vous **Accès total** et **Envoyer en tant que** : c'est ce qui vous permet d'ouvrir sa liste dans Outlook et d'envoyer l'infolettre en son nom.
 3. **L'application.** [entra.microsoft.com](https://entra.microsoft.com) → **Applications → Inscriptions d'applications → Nouvelle inscription**. Nom : « Site web Alpha Marketing Studio », comptes de cet annuaire uniquement.
    - Page **Vue d'ensemble** : *ID d'application (client)* → `MS_CLIENT_ID`, *ID de l'annuaire (locataire)* → `MS_TENANT_ID`.
    - **Certificats et secrets → Nouveau secret client** : copiez la *valeur* tout de suite, elle ne s'affiche qu'une fois → `MS_CLIENT_SECRET`. **Notez la date d'expiration** : ce jour-là, le formulaire cesse d'envoyer, et le journal du serveur affiche `AADSTS7000222`.
-   - **N'ajoutez pas** la permission `Mail.Send` dans *Autorisations d'API*. Accordée là, elle vaut pour **toutes** les boîtes de votre locataire : quiconque obtiendrait le secret pourrait écrire au nom de n'importe lequel de vos comptes. L'étape 4 l'accorde sur la seule boîte du site.
-4. **Restreindre l'application à la boîte du site** (Exchange Online PowerShell). L'*ID d'objet* demandé est celui de **Applications d'entreprise** → votre application, pas celui de la page d'inscription.
+   - **N'ajoutez aucune permission** dans *Autorisations d'API*. Accordées là, `Mail.Send` et `Contacts.ReadWrite` valent pour **toutes** les boîtes de votre locataire : quiconque obtiendrait le secret pourrait écrire au nom de n'importe lequel de vos comptes et lire tous vos carnets d'adresses. L'étape 4 les accorde sur les deux seules boîtes du site.
+4. **Restreindre l'application aux boîtes du site** (Exchange Online PowerShell). L'*ID d'objet* demandé est celui de **Applications d'entreprise** → votre application, pas celui de la page d'inscription.
 
    ```powershell
    Connect-ExchangeOnline
    New-ServicePrincipal -AppId <MS_CLIENT_ID> -ObjectId <ID d'objet> -DisplayName "Site web Alpha Marketing Studio"
-   New-ManagementScope -Name "Boite du site" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'site@alphamarketingstudio.ca'"
-   New-ManagementRoleAssignment -App <MS_CLIENT_ID> -Role "Application Mail.Send" -CustomResourceScope "Boite du site"
 
-   # Vérification : doit répondre « InScope : True » pour la boîte du site…
+   # Envoyer : depuis les deux boîtes du site, et aucune autre.
+   New-ManagementScope -Name "Boites du site" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'site@alphamarketingstudio.ca' -or PrimarySmtpAddress -eq 'infolettre@alphamarketingstudio.ca'"
+   New-ManagementRoleAssignment -App <MS_CLIENT_ID> -Role "Application Mail.Send" -CustomResourceScope "Boites du site"
+
+   # Gérer la liste : les contacts de la boîte de l'infolettre, et aucune autre.
+   New-ManagementScope -Name "Boite infolettre" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'infolettre@alphamarketingstudio.ca'"
+   New-ManagementRoleAssignment -App <MS_CLIENT_ID> -Role "Application Contacts.ReadWrite" -CustomResourceScope "Boite infolettre"
+
+   # Vérification : « InScope : True » pour les boîtes du site…
    Test-ServicePrincipalAuthorization -Identity <MS_CLIENT_ID> -Resource site@alphamarketingstudio.ca
-   # … et « False » pour n'importe quelle autre boîte.
+   Test-ServicePrincipalAuthorization -Identity <MS_CLIENT_ID> -Resource infolettre@alphamarketingstudio.ca
+   # … et « False » pour votre propre boîte, ou n'importe quelle autre.
    ```
-5. Saisissez les quatre variables dans Vercel, plus `CONTACT_TO_EMAIL` si les demandes doivent arriver ailleurs qu'à l'adresse publique du site.
+5. **Les deux clés aléatoires.** Générez-les, chacune une fois, par exemple avec `openssl rand -base64 48`, puis gardez-les secrètes. → `NEWSLETTER_SECRET` (32 caractères au moins) et `CRON_SECRET`.
+6. Saisissez toutes ces variables dans Vercel, plus `CONTACT_TO_EMAIL` si les demandes doivent arriver ailleurs qu'à l'adresse publique du site.
 
 ---
 
@@ -152,24 +162,25 @@ Le sommaire, la page, l'entrée dans l'index, le sitemap et l'image Open Graph s
 
 ---
 
-## Changer d'outil d'infolettre
+## Infolettre — Microsoft 365
 
-Tout le site appelle `subscribe(email, source)` et rien d'autre. Pour passer de Brevo à MailerLite, ConvertKit ou Mailchimp :
+**Comment ça marche.** Une inscription crée un contact dans la boîte `infolettre@`, dossier **Infolettre**, avec la catégorie *Infolettre — en attente*, et envoie un courriel de confirmation. Le clic sur « Confirmer » le fait passer à *Infolettre — confirmé* et envoie le guide. Les notes de chaque contact gardent l'historique daté (inscription, source, confirmation, désabonnement) : c'est votre preuve de consentement au sens de la LCAP.
 
-1. Ouvrez [`lib/newsletter.ts`](./lib/newsletter.ts).
-2. Écrivez un nouvel objet qui implémente `NewsletterProvider` (trois méthodes : `name`, `isConfigured()`, `subscribe()`), en vous inspirant de l'objet `brevo` juste au-dessus.
-3. Changez la ligne `const provider: NewsletterProvider = brevo;` pour votre nouvel objet.
-4. Mettez à jour `.env.example`.
+Les liens des courriels ouvrent une page avec un bouton ; c'est le bouton qui agit. Les filtres de sécurité des messageries ouvrent souvent les liens tout seuls : un lien qui confirmerait directement inscrirait des gens qui n'ont rien demandé.
 
-**Aucun composant ni aucune route à toucher.** Le double opt-in doit rester activé : c'est ce qui constitue la preuve de consentement exigée par la LCAP.
+**Envoyer une infolettre.** Depuis Outlook, au nom de `infolettre@` :
 
-### Configurer Brevo la première fois
+1. Ouvrez les contacts de la boîte `infolettre@`, dossier **Infolettre**, et ne prenez que ceux de la catégorie *Infolettre — confirmé*.
+2. Mettez-les en **Cci**, jamais en *À* ni en *Cc* : chacun verrait l'adresse de tous les autres.
+3. Terminez **chaque** infolettre par le pied de page de [`content/emails/00-lisez-moi.md`](./content/emails/00-lisez-moi.md) : nom de l'entreprise, adresse postale, lien de désabonnement. La LCAP l'exige.
 
-1. **Contacts → Listes** → créez « Infolettre — Alpha Marketing Studio », notez l'identifiant → `BREVO_LIST_ID`.
-2. **Contacts → Attributs** → ajoutez `SOURCE` (texte) et `LANGUE` (texte). Le site remplit `SOURCE` automatiquement avec le point de capture (`hero`, `footer`, `guide-accueil`, `blogue:slug`, `formulaire-contact`).
-3. **Campagnes → Modèles** → créez un modèle de confirmation de double opt-in, notez son identifiant → `BREVO_DOI_TEMPLATE_ID`.
-4. **Automatisations** → créez le scénario de bienvenue avec les quatre courriels de [`content/emails/`](./content/emails/). Le mode d'emploi est dans `content/emails/00-lisez-moi.md`.
-5. Vérifiez sur un envoi test que le pied de page contient bien le nom de l'entreprise, une **adresse postale valide** et un lien de désabonnement fonctionnel.
+Microsoft limite le nombre de destinataires par message et par jour, et demande de réserver les envois commerciaux en masse aux services spécialisés. Pour une liste de quelques centaines de personnes, ce fonctionnement convient. Si la liste dépasse ce cap, il sera temps de passer à un service d'envoi dédié : seul `lib/newsletter.ts` change.
+
+**Désabonnement.** Par le lien des courriels automatiques, ou en saisissant son adresse sur `/infolettre/desabonnement` (c'est le lien du pied de page de vos infolettres). Le contact passe à *Infolettre — désabonné*. Une demande reçue par courriel se traite à la main : changez la catégorie du contact.
+
+**Ménage automatique.** Chaque jour (`vercel.json`), le site supprime les contacts désabonnés depuis onze mois et les inscriptions jamais confirmées depuis trente jours, comme le promet la politique de confidentialité. Les contacts sans catégorie d'infolettre, ceux que vous ajoutez à la main par exemple, ne sont jamais touchés.
+
+**Changer d'outil.** Tout le site appelle `subscribe(email, source)` dans [`lib/newsletter.ts`](./lib/newsletter.ts). Un autre fournisseur s'y branche sans toucher aux composants ni aux formulaires.
 
 ---
 
@@ -178,8 +189,8 @@ Tout le site appelle `subscribe(email, source)` et rien d'autre. Pour passer de 
 Le tunnel est complet et fonctionnel — il ne manque que le fichier.
 
 1. Rédigez le PDF « Les 7 erreurs qui font brûler un budget Meta Ads ».
-2. Téléversez-le dans Brevo (**Contenu → Médias**), pas dans ce dépôt : un PDF hébergé chez Brevo permet de suivre les téléchargements et évite d'alourdir le site.
-3. Collez son URL dans `content/emails/01-livraison-guide.md`, à la place de `LIEN_VERS_LE_PDF`.
+2. Déposez-le dans `public/`, par exemple `public/guide-meta-ads.pdf`, ou dans OneDrive avec un lien de partage public.
+3. Mettez ce chemin (`/guide-meta-ads.pdf`) ou ce lien dans `content/site.ts` → `newsletter.guideUrl`. Tant que le marqueur y est, les inscriptions fonctionnent mais le guide ne part pas.
 
 ---
 
@@ -189,6 +200,8 @@ Le tunnel est complet et fonctionnel — il ne manque que le fichier.
 app/                    Routes (App Router)
   api/contact/          Envoi du formulaire — Microsoft 365, Turnstile, limitation de débit
   api/subscribe/        Inscription à l'infolettre
+  api/infolettre/       Confirmation, désabonnement, ménage quotidien
+  infolettre/           Pages de confirmation et de désabonnement
   reservation/          Calendrier Square, chargé après consentement
   services/[slug]/      Quatre pages enfants, générées depuis content/services.ts
   blogue/[slug]/        Articles, générés depuis content/blogue/*.md

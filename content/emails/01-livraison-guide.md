@@ -14,7 +14,7 @@ Il fait une douzaine de pages. Six des sept erreurs se corrigent en moins d'une 
 
 Deux mots sur qui vous écrit : je m'appelle Ibrahima Sory Barry et je gère des campagnes de publicité Meta pour des PME du Grand Montréal — cabinets professionnels, commerces, entreprises de services. Je travaille seul, ce qui veut dire que la personne qui monte le compte publicitaire est celle qui écrit les créas et qui répond aux courriels.
 
-Vous recevrez trois autres courriels dans les prochains jours, puis l'infolettre deux fois par mois. Si ça ne vous intéresse pas, le lien de désabonnement en bas fonctionne en un clic, sans question.
+Vous recevrez ensuite l'infolettre deux fois par mois. Si ça ne vous intéresse pas, le lien « Se désabonner » en bas de ce courriel vous retire de la liste, sans question.
 
 Ibrahima
 

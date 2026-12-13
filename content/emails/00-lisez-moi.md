@@ -1,21 +1,34 @@
-# Séquence de bienvenue — mode d'emploi
+# Courriels de l'infolettre — mode d'emploi
 
-Quatre courriels, à coller dans Brevo sous **Automatisations → Nouveau scénario → Un contact rejoint une liste**.
+L'infolettre passe par Microsoft 365 (voir `README.md` § Infolettre). Il n'y a pas d'automatisation de type scénario : le site envoie lui-même deux courriels, et vous envoyez le reste depuis Outlook.
 
-| Fichier | Envoi | Objet |
+| Fichier | Qui l'envoie | Quand |
 |---|---|---|
-| `01-livraison-guide.md` | Immédiat, après confirmation du double opt-in | Votre guide est en pièce jointe |
-| `02-erreur-la-plus-couteuse.md` | J+2 | L'erreur qui coûte le plus cher en publicité Meta |
-| `03-etude-de-cas.md` | J+5 | Comment un cabinet d'avocats publie comme un média |
-| `04-audit-gratuit.md` | J+8 | Je regarde votre compte, gratuitement |
+| *(confirmation)* | Le site, automatiquement | À l'inscription. Le texte est dans `lib/infolettre.ts`. |
+| `01-livraison-guide.md` | Le site, automatiquement | Dès que l'inscription est confirmée. Modifiez ce fichier : le site le lit à chaque envoi. |
+| `02-erreur-la-plus-couteuse.md` | Vous, depuis Outlook | Au choix : en première infolettre, ou à chaque nouvelle personne confirmée. |
+| `03-etude-de-cas.md` | Vous, depuis Outlook | Idem. |
+| `04-audit-gratuit.md` | Vous, depuis Outlook | Idem. |
 
-## Règles à respecter dans Brevo
+Les courriels 2 à 4 formaient une séquence automatique de bienvenue (J+2, J+5, J+8). Sans outil d'automatisation, ils deviennent de la matière prête pour vos premières infolettres.
 
-1. **Le scénario démarre après la confirmation**, jamais à l'inscription. Le double opt-in est la preuve de consentement exigée par la LCAP.
-2. **Le pied de page de chaque courriel doit contenir** : le nom de l'entreprise, une adresse postale valide, et un lien de désabonnement fonctionnel en un clic. Brevo l'ajoute automatiquement — vérifiez-le sur un envoi test avant d'activer le scénario.
-3. **Le guide en PDF** doit être téléversé dans Brevo (Contenu → Médias) et lié depuis le courriel 1. Ne l'envoyez pas en pièce jointe : les pièces jointes nuisent à la délivrabilité.
-4. **Personnalisation** : `{{ contact.PRENOM }}` si vous collectez le prénom. La séquence ci-dessous est écrite pour fonctionner **sans** prénom, parce que le formulaire ne le demande pas.
-5. **L'attribut `SOURCE`** est rempli automatiquement par le site (`hero`, `footer`, `guide-accueil`, `blogue:slug`, `formulaire-contact`). Utilisez-le pour segmenter : quelqu'un venu d'un article de blogue n'a pas la même maturité qu'une personne venue du formulaire de contact.
+## Règles pour chaque infolettre envoyée depuis Outlook
+
+1. **Expéditeur : `infolettre@alphamarketingstudio.ca`**, jamais votre boîte personnelle.
+2. **Destinataires : seulement les contacts « Infolettre — confirmé »**, et **en Cci**. En *À* ou en *Cc*, chacun verrait l'adresse de tous les autres : c'est une fuite de renseignements personnels.
+3. **Le pied de page ci-dessous, à la fin de chaque envoi.** La LCAP exige le nom de l'entreprise, une adresse postale valide et un moyen de se désabonner. Remplacez l'adresse dès que vous l'avez, ici et dans `content/site.ts` → `postalAddress`.
+
+```
+—
+Alpha Marketing Studio · [ADRESSE POSTALE]
+Vous recevez ce courriel parce que votre adresse est inscrite à l'infolettre sur alphamarketingstudio.ca.
+Pour ne plus la recevoir : https://alphamarketingstudio.ca/infolettre/desabonnement
+```
+
+4. **Une demande de désabonnement reçue par courriel** se traite à la main, dans les dix jours ouvrables (LCAP) : passez le contact en catégorie « Infolettre — désabonné ».
+5. **Le guide en PDF** : voir `README.md` § Le guide en PDF. Ne l'envoyez pas en pièce jointe : les pièces jointes nuisent à la délivrabilité.
+6. **Personnalisation** : la séquence est écrite pour fonctionner **sans** prénom, parce que le formulaire ne le demande pas.
+7. **La source de chaque inscription** (`hero`, `footer`, `guide-accueil`, `blogue:slug`, `formulaire-contact`) est notée dans les notes du contact. Quelqu'un venu d'un article de blogue n'a pas la même maturité qu'une personne venue du formulaire de contact.
 
 ## Ton
 

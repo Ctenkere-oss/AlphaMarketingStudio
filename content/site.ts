@@ -113,6 +113,24 @@ export const site = {
 
   /** Numéro d'entreprise du Québec. Vide = la mention n'apparaît pas. */
   neq: "" as string,
+
+  /**
+   * Adresse postale d'entreprise (une case postale convient). La LCAP
+   * l'exige dans chaque courriel de l'infolettre : tant qu'elle est vide,
+   * le pied de page n'affiche que la ville et le serveur le signale.
+   */
+  postalAddress: "" as string,
+
+  /** Infolettre — voir lib/infolettre.ts. */
+  newsletter: {
+    /**
+     * Le guide PDF promis à l'inscription. Une URL complète, ou un chemin
+     * vers un fichier placé dans `public/` (par exemple `/guide-meta-ads.pdf`).
+     * Tant que le marqueur est en place, l'inscription fonctionne mais le
+     * guide n'est pas envoyé.
+     */
+    guideUrl: "[[À COMPLÉTER : URL du guide PDF « Les 7 erreurs qui font brûler un budget Meta Ads »]]" as string,
+  },
   languages: ["fr-CA", "en-CA"],
 
   /** Tarifs affichés publiquement. Modifier ici, jamais dans les composants. */
