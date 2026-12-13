@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
   // seules celles réellement utilisées atteignent le navigateur.
   experimental: {
     optimizePackageImports: ["lucide-react"],
+    // Pas de cache Turbopack sur disque pendant le build de production.
+    // Next 16.3 l'active par défaut ; ce cache (.next/cache/turbopack/*.sst)
+    // conserve des valeurs de l'environnement, dont les secrets serveur
+    // (MS_CLIENT_SECRET…), et Netlify l'embarque avec le déploiement : le
+    // scan des secrets bloquait la mise en ligne. Le cache de développement
+    // (turbopackFileSystemCacheForDev) n'est pas touché.
+    turbopackFileSystemCacheForBuild: false,
   },
 
   // Le courriel de bienvenue est lu dans content/emails/ au moment où une
