@@ -42,7 +42,8 @@ export const privacy: LegalDoc = {
         "Je ne recueille que ce dont j'ai besoin pour répondre à une demande ou livrer un service. Aucun renseignement n'est acheté auprès de tiers, et aucun profil n'est constitué à partir de sources externes.",
       ],
       list: [
-        "Formulaire de contact : votre nom, votre adresse courriel, le nom de votre entreprise (facultatif), la fourchette de budget indiquée, le service qui vous intéresse et le contenu de votre message.",
+        "Formulaire de contact : votre nom, votre adresse courriel, votre numéro de téléphone et le contenu de votre message, ainsi que le forfait choisi lorsque vous arrivez depuis une page de service.",
+        "Demande de site web : votre nom, votre adresse courriel, votre numéro de téléphone et vos réponses aux questions sur votre entreprise (par exemple son activité, sa région et ses services).",
         "Infolettre : votre adresse courriel, la date de votre inscription, la confirmation de votre consentement et le point du site depuis lequel vous vous êtes inscrit.",
         "Mesure d'audience : uniquement si vous avez accepté les témoins, des données d'utilisation agrégées (pages consultées, provenance, type d'appareil) recueillies par Google Analytics 4 et le pixel Meta.",
         "Journaux techniques : votre adresse IP et l'horodatage de vos requêtes, conservés brièvement pour limiter les envois automatisés et protéger les formulaires.",
@@ -52,6 +53,7 @@ export const privacy: LegalDoc = {
       heading: "Pourquoi ces renseignements sont recueillis",
       list: [
         "Vous répondre lorsque vous m'écrivez, et préparer une proposition adaptée à votre situation.",
+        "Préparer un premier aperçu de votre site web lorsque vous en faites la demande, puis vous envoyer les questions nécessaires pour le terminer.",
         "Vous envoyer le guide et l'infolettre auxquels vous vous êtes inscrit, et uniquement s'il y a eu inscription confirmée.",
         "Comprendre quelles pages du site sont utiles, si et seulement si vous avez consenti à la mesure d'audience.",
         "Protéger les formulaires contre les envois automatisés.",
@@ -69,7 +71,7 @@ export const privacy: LegalDoc = {
     {
       heading: "Durée de conservation",
       list: [
-        "Demandes reçues par le formulaire de contact : trois ans après le dernier échange, puis suppression.",
+        "Demandes reçues par le formulaire de contact et par le formulaire de demande de site web : trois ans après le dernier échange, puis suppression.",
         "Contacts de l'infolettre : jusqu'à votre désabonnement, puis suppression dans les douze mois qui suivent. Une inscription jamais confirmée est supprimée au bout de trente jours.",
         "Données de mesure d'audience : quatorze mois, la durée maximale configurée dans Google Analytics 4.",
         "Journaux techniques de protection des formulaires : moins de vingt-quatre heures.",
@@ -84,6 +86,7 @@ export const privacy: LegalDoc = {
       list: [
         "Netlify — hébergement du site (États-Unis et réseau mondial).",
         "Microsoft (Microsoft 365) — acheminement des messages du formulaire de contact, envoi de l'infolettre et conservation de sa liste de contacts ([[À VALIDER : région de stockage de votre locataire, visible dans le centre d'administration Microsoft 365 → Paramètres → Paramètres de l'organisation → Profil de l'organisation → Emplacement des données]]).",
+        "n8n — automatisation du traitement des demandes de site web ([[À VALIDER : lieu d'hébergement de votre instance n8n et, si le workflow utilise un modèle d'intelligence artificielle pour préparer l'aperçu, le nom de ce fournisseur]]).",
         "Cloudflare — vérification anti-robot Turnstile, sans témoin de suivi (réseau mondial).",
         "Square (Block, Inc.) — calendrier de prise de rendez-vous sur la page Réservation, chargé uniquement après que vous avez cliqué pour l'afficher (États-Unis).",
         "Google Analytics 4 et Meta (pixel) — mesure d'audience, uniquement après votre consentement (États-Unis).",

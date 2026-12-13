@@ -10,6 +10,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { services, servicesBySlug } from "@/content/services";
 import { site } from "@/content/site";
 import { slugify } from "@/lib/slug";
+import { WebOffer } from "@/components/sections/WebOffer";
+import { siteWeb } from "@/content/site-web";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -34,6 +36,12 @@ export default async function ServiceChildPage({ params }: Props) {
   if (!service) notFound();
 
   const others = services.filter((s) => s.slug !== service.slug);
+  // L'offre de site web se commande par son propre parcours (formulaire),
+  // les autres services par la prise de rendez-vous.
+  const offreSiteWeb = service.slug === "creation-site-web";
+  const action = offreSiteWeb
+    ? { href: siteWeb.chemin, label: siteWeb.bouton }
+    : { href: "/reservation", label: "Prendre un rendez-vous" };
 
   return (
     <>
@@ -103,8 +111,8 @@ export default async function ServiceChildPage({ params }: Props) {
 
           <div className="mt-12 rounded-frame border border-line bg-ink-raised p-6 sm:p-8">
             <p className="max-w-xl text-lead text-bone">{service.closing}</p>
-            <ButtonLink href="/reservation" size="lg" className="mt-6">
-              Prendre un rendez-vous
+            <ButtonLink href={action.href} size="lg" className="mt-6">
+              {action.label}
             </ButtonLink>
           </div>
         </div>
@@ -128,6 +136,11 @@ export default async function ServiceChildPage({ params }: Props) {
               <span className="block text-bone">Prix</span>
               {service.price}
             </p>
+            {offreSiteWeb ? (
+              <ButtonLink href={siteWeb.chemin} className="mt-5 w-full">
+                {siteWeb.bouton}
+              </ButtonLink>
+            ) : null}
           </div>
 
           <nav aria-label="Autres services" className="mt-6">
@@ -148,6 +161,9 @@ export default async function ServiceChildPage({ params }: Props) {
           </nav>
         </aside>
       </Container>
+
+      {/* La carte de l'offre, avec son bouton : c'est là que le parcours commence. */}
+      {offreSiteWeb ? <WebOffer surLaPage /> : null}
     </>
   );
 }

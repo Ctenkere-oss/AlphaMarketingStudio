@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { questionsSiteWeb, type QuestionSiteWeb } from "@/content/site-web";
 
 /**
  * Schémas partagés par le navigateur et le serveur.
@@ -53,6 +54,47 @@ export const contactSchema = z.object({
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
+
+/**
+ * Formulaire de l'offre de site web (/demarrer-mon-site).
+ * Construit à partir de la liste de questions : remplacer les questions
+ * dans content/site-web.ts suffit, la validation suit.
+ */
+const reponse = (q: QuestionSiteWeb) => {
+  const max = q.max ?? 500;
+  const texte = z
+    .string({ error: "Réponse illisible." })
+    .trim()
+    .max(max, `Cette réponse dépasse ${max.toLocaleString("fr-CA")} caractères.`);
+
+  if (q.type === "choix") {
+    const choix = q.choix ?? [];
+    const valide = texte.refine(
+      (v) => v === "" || choix.includes(v),
+      "Choisissez une des options proposées.",
+    );
+    return q.requis ? valide.refine((v) => v !== "", "Choisissez une option.") : valide;
+  }
+  return q.requis
+    ? texte.min(1, "J'ai besoin de cette information pour préparer l'aperçu.")
+    : texte;
+};
+
+export const siteWebSchema = z.object({
+  ...Object.fromEntries(questionsSiteWeb.map((q) => [q.id, reponse(q)])),
+  nom: contactSchema.shape.nom,
+  courriel: contactSchema.shape.courriel,
+  telephone: contactSchema.shape.telephone,
+  site_web_secondaire: contactSchema.shape.site_web_secondaire,
+  turnstileToken: contactSchema.shape.turnstileToken,
+});
+
+export type SiteWebInput = Record<string, string> & {
+  nom: string;
+  courriel: string;
+  telephone: string;
+  site_web_secondaire: string;
+};
 
 export const subscribeSchema = z.object({
   email: z

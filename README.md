@@ -48,6 +48,8 @@ Toutes documentées dans [`.env.example`](./.env.example). En production, saisis
 | `MS_NEWSLETTER_SENDER` | Infolettre | Boîte de l'infolettre : elle expédie et garde la liste |
 | `NEWSLETTER_SECRET` | Infolettre | Clé qui signe les liens de confirmation et de désabonnement |
 | `CRON_SECRET` | Infolettre | Protège le ménage quotidien de la liste |
+| `N8N_SITE_WEB_WEBHOOK_URL` | Offre site web | Webhook du workflow n8n qui reçoit les demandes de site web |
+| `N8N_WEBHOOK_SECRET` | Offre site web | Secret partagé, envoyé dans l'en-tête `X-AMS-Secret` |
 | `NEXT_PUBLIC_SITE_URL` | Phase de test | Adresse provisoire (netlify.app) tant que le domaine n'est pas branché. **À retirer ensuite.** |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Recommandé | Clé publique Cloudflare Turnstile |
 | `TURNSTILE_SECRET_KEY` | Recommandé | Clé secrète Turnstile |
@@ -157,6 +159,7 @@ Aucun texte visible n'est codé en dur dans un composant.
 | Accueil : accroche, problème, méthode, étude de cas, guide | `content/home.ts` |
 | Services : promesses, livrables, exclusions, pages complètes | `content/services.ts` |
 | Agents IA ALFA et FLAIR : pages, forfaits, prix, FAQ, liens Stripe | `content/agents.ts` |
+| Offre de site web à 500 $ : questions du formulaire, étapes, textes du parcours | `content/site-web.ts` |
 | Sujets pré-remplis du formulaire de contact (`?plan=`, `?service=`) | `content/sujets.ts` |
 | Questions de la FAQ | `content/faq.ts` |
 | Page À propos | `content/about.ts` |
@@ -208,6 +211,39 @@ Les liens des courriels ouvrent une page avec un bouton ; c'est le bouton qui ag
 **Ménage automatique.** Chaque jour (fonction planifiée `netlify/functions/menage-infolettre.mjs`), le site supprime les contacts désabonnés depuis onze mois et les inscriptions jamais confirmées depuis trente jours, comme le promet la politique de confidentialité. Les contacts sans catégorie d'infolettre, ceux que vous ajoutez à la main par exemple, ne sont jamais touchés.
 
 **Changer d'outil.** Tout le site appelle `subscribe(email, source)` dans [`lib/newsletter.ts`](./lib/newsletter.ts). Un autre fournisseur s'y branche sans toucher aux composants ni aux formulaires.
+
+---
+
+## Offre de site web à 500 $ — formulaire et n8n
+
+**Le parcours.** Le bouton « Choisir l'offre à 500 $ » (carte de l'offre, page du service, page Services) mène à `/demarrer-mon-site` : quelques questions sur l'entreprise, puis le nom, le courriel et le téléphone. À l'envoi, la demande part au workflow n8n, puis la personne arrive sur `/demarrer-mon-site/merci`.
+
+**Si n8n n'est pas branché ou ne répond pas,** la demande arrive par courriel (Microsoft 365) à `CONTACT_TO_EMAIL`, ou à l'adresse publique du site. Elle n'est jamais perdue en silence. Si ni n8n ni Microsoft 365 ne sont configurés, la personne voit un message l'invitant à écrire ou à appeler.
+
+**Les questions** sont dans [`content/site-web.ts`](./content/site-web.ts) → `questionsSiteWeb`. Les remplacer là suffit : formulaire, validation, courriel de secours et données envoyées à n8n suivent. Chaque question a un `id` stable : c'est la clé que reçoit n8n, ne le changez pas sans adapter le workflow.
+
+**Brancher n8n**
+
+1. Dans n8n, un nœud **Webhook**, méthode `POST`. Authentication : **Header Auth**, nom `X-AMS-Secret`, valeur = un secret généré une fois (`openssl rand -base64 32`).
+2. Copiez l'adresse de production du webhook → `N8N_SITE_WEB_WEBHOOK_URL`, et le secret → `N8N_WEBHOOK_SECRET`, dans Netlify.
+3. Le workflow doit répondre par un code 2xx. Tout autre code (ou aucune réponse en 10 secondes) déclenche le courriel de secours.
+
+**Ce que reçoit le webhook** (JSON) :
+
+```json
+{
+  "type": "site-web-500",
+  "recuLe": "2026-12-13T15:04:05.000Z",
+  "site": "https://alphamarketingstudio.ca",
+  "contact": { "nom": "Marie Tremblay", "courriel": "marie@exemple.ca", "telephone": "514 555 0199" },
+  "reponses": { "entreprise": "Plomberie Tremblay", "activite": "…", "region": "…", "services": "…", "presence": "", "ambiance": "…", "couleurs": "" },
+  "questions": [ { "id": "entreprise", "question": "Nom de votre entreprise", "reponse": "Plomberie Tremblay" } ]
+}
+```
+
+`reponses` sert à brancher les valeurs dans le workflow (`{{ $json.body.reponses.entreprise }}`), `questions` à les afficher avec leur libellé dans une alerte ou un courriel.
+
+**Ce que la page de remerciement promet :** un premier aperçu, puis un courriel avec quelques questions plus précises. C'est le workflow n8n qui doit les envoyer : tant qu'il n'existe pas, faites-le à la main.
 
 ---
 

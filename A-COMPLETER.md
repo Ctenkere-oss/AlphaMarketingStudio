@@ -123,6 +123,18 @@ Les trois forfaits (Essentiel, Professionnel, Premium), le pilote de 30 jours, l
 
 ---
 
+## Offre de site web à 500 $ — ajoutée le 13 décembre
+
+Le parcours est en place : bouton de l'offre → `/demarrer-mon-site` (court formulaire) → workflow n8n → page de remerciement. Mode d'emploi : `README.md` § Offre de site web à 500 $.
+
+1. **Les questions du formulaire sont provisoires.** Sept questions de base (nom de l'entreprise, activité, région, services, présence en ligne, ambiance, couleurs) en attendant les vôtres. Envoyez-moi votre liste : elle remplace `questionsSiteWeb` dans `content/site-web.ts`.
+2. **Le workflow n8n.** Créez le webhook, puis renseignez `N8N_SITE_WEB_WEBHOOK_URL` et `N8N_WEBHOOK_SECRET`. D'ici là, les demandes arrivent par courriel.
+3. **Le courriel de questions plus précises.** La page de remerciement l'annonce : il doit partir du workflow n8n. Envoyez-moi ces questions aussi, je les rédige.
+4. **Le délai de cinq jours** court désormais à partir de votre accord sur l'aperçu (et non plus d'un premier appel). Confirmez que c'est bien votre fonctionnement.
+5. **Politique de confidentialité** : n8n est ajouté aux sous-traitants, avec un marqueur pour son lieu d'hébergement et, si le workflow utilise une IA pour préparer l'aperçu, le nom de ce fournisseur.
+
+---
+
 ## Juridique — à faire relire
 
 > **Les textes légaux du site sont des gabarits sérieux, pas des avis juridiques.** Ils ont été rédigés pour une entreprise de services québécoise soumise à la Loi 25 et à la LCAP, mais ils doivent être relus par un professionnel du droit avant d'être considérés comme définitifs. Les quatre passages ci-dessous sont ceux où seul vous — ou votre avocat, ou votre comptable — pouvez trancher.

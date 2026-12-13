@@ -120,19 +120,20 @@ export const services: Service[] = [
     metaDescription:
       "Site web professionnel pour PME de Montréal : 500 $ forfaitaire, livré en 5 jours ouvrables, entretien à 75 $ par mois. Ce qui est inclus, ce qui ne l'est pas.",
     promise:
-      "Un site qui charge vite, se lit au téléphone et donne envie d'appeler. Écrit, monté et mis en ligne dans la même semaine.",
+      "Un site qui charge vite, se lit au téléphone et donne envie d'appeler. Vous voyez un premier aperçu avant de payer quoi que ce soit.",
     forWhom:
       "PME sans site, ou avec un site abandonné depuis des années que plus personne ne sait modifier.",
     deliverables: [
+      "Un premier aperçu de votre site, avant tout paiement",
       "Site de 3 à 6 pages, écrit et monté à partir de votre information réelle",
-      "Rédaction des textes en français, à partir d'un appel d'une heure",
+      "Rédaction des textes en français, à partir de vos réponses et d'un court appel",
       "Adapté au téléphone en premier, puis à la tablette et à l'ordinateur",
       "Fiche Google Entreprise créée ou nettoyée, reliée au site",
       "Formulaire de contact fonctionnel qui arrive dans votre boîte courriel",
       "Mise en ligne, certificat de sécurité, et remise des accès",
     ],
     measure: [
-      "Le site est en ligne au 5e jour ouvrable",
+      "Le site est en ligne au plus tard 5 jours ouvrables après votre accord",
       "Il obtient une note de performance supérieure à 90 sur mobile",
       "Les demandes arrivent dans votre boîte de réception, pas dans un tableau de bord",
     ],
@@ -152,7 +153,8 @@ export const services: Service[] = [
         heading: "Ce que vous obtenez",
         list: [
           { term: "Trois à six pages", text: "Accueil, services, à propos, contact, plus une ou deux pages selon votre métier." },
-          { term: "Les textes rédigés", text: "Un appel d'une heure suffit. J'écris, vous corrigez, on ajuste une fois." },
+          { term: "Un aperçu avant de payer", text: "Vous répondez à quelques questions, je prépare un premier aperçu de votre site. Vous décidez en le voyant." },
+          { term: "Les textes rédigés", text: "Vos réponses au formulaire, puis à quelques questions par courriel, suffisent. J'écris, vous corrigez, on ajuste une fois." },
           { term: "Le téléphone d'abord", text: "Plus de la moitié de vos visiteurs seront sur mobile. Le site est conçu à 390 pixels de large, puis élargi." },
           { term: "La fiche Google", text: "Créée ou nettoyée, catégories bonnes, heures à jour, reliée au site. C'est souvent ce qui rapporte le plus vite." },
           { term: "Un formulaire qui marche", text: "Les demandes arrivent dans votre boîte courriel, testées avant la mise en ligne." },
@@ -163,7 +165,8 @@ export const services: Service[] = [
         heading: "Pourquoi cinq jours suffisent",
         paragraphs: [
           "Parce que le calendrier n'est pas rempli par les allers-retours. Le délai habituel d'un projet web ne vient pas du montage : il vient des trois semaines d'attente entre l'envoi d'une maquette et le retour du client, multipliées par quatre rondes de révision.",
-          "Ici, le processus est fixe. Jour 1 : appel d'une heure, je récupère vos textes existants, vos photos, vos coordonnées. Jours 2 et 3 : je monte le site en entier. Jour 4 : vous voyez la version complète et vous m'envoyez vos corrections en une seule fois. Jour 5 : j'applique les corrections et je mets en ligne. Une ronde de révision est incluse, et elle suffit dans la grande majorité des cas parce que vous voyez le vrai site, pas un dessin.",
+          "Ici, le processus est fixe. Vous choisissez l'offre et répondez à un court formulaire sur votre entreprise. À partir de vos réponses, je prépare un premier aperçu de votre site, et vous recevez par courriel quelques questions plus précises. On regarde l'aperçu ensemble lors d'un court appel, et vous me donnez vos corrections en une seule fois. Vous approuvez, vous réglez les 500 $, et le site est en ligne au plus tard cinq jours ouvrables après votre accord.",
+          "Une ronde de révision est incluse, et elle suffit dans la grande majorité des cas parce que vous voyez le vrai site, pas un dessin.",
         ],
       },
       {
@@ -189,7 +192,7 @@ export const services: Service[] = [
         ],
       },
     ],
-    closing: `Décrivez-moi votre entreprise en trois lignes. Je vous dis si l'offre à ${site.pricing.website.label} convient à votre cas ou si vous avez besoin d'autre chose.`,
+    closing: `Choisissez l'offre à ${site.pricing.website.label} et répondez à quelques questions : vous voyez un premier aperçu de votre site avant de payer quoi que ce soit.`,
   },
   {
     slug: "gestion-reseaux-sociaux",

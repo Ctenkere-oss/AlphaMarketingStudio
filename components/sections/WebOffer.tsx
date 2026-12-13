@@ -2,6 +2,7 @@ import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { servicesBySlug } from "@/content/services";
 import { site } from "@/content/site";
+import { siteWeb } from "@/content/site-web";
 
 const offer = servicesBySlug["creation-site-web"];
 
@@ -12,7 +13,7 @@ const offer = servicesBySlug["creation-site-web"];
  * le vrai différenciateur face aux agences qui le cachent. Panneau
  * bord à bord au rayon maximal (§2.4).
  */
-export function WebOffer() {
+export function WebOffer({ surLaPage = false }: { surLaPage?: boolean } = {}) {
   return (
     <Container as="section" id="offre-site-web" className="py-section">
       <div className="relative overflow-hidden rounded-frame border border-line bg-ink-raised">
@@ -26,7 +27,7 @@ export function WebOffer() {
         <div className="relative grid-12 gap-y-shelf p-8 sm:p-12 lg:p-16">
           <div className="col-span-12 lg:col-span-6">
             <p className="text-small text-mute">Service en appui</p>
-            <h2 className="mt-5 text-display-2 text-bone">Un site en ligne la semaine prochaine</h2>
+            <h2 className="mt-5 text-display-2 text-bone">Votre site, vu avant de payer</h2>
             <p className="mt-6 max-w-read text-mist">
               Une publicité qui envoie vers une page d&apos;arrivée molle coûte plus cher, quel que
               soit le ciblage. C&apos;est la raison d&apos;être de cette offre.
@@ -36,7 +37,7 @@ export function WebOffer() {
               {site.pricing.website.label}
             </p>
             <p className="mt-4 text-title text-bone">
-              forfaitaire, livré en {site.pricing.websiteDeliveryDays} jours ouvrables
+              forfaitaire, en ligne {site.pricing.websiteDeliveryDays} jours ouvrables après votre accord
             </p>
 
             <p className="mt-8 max-w-read border-t border-line pt-6 text-small text-mist">
@@ -50,12 +51,14 @@ export function WebOffer() {
             </p>
 
             <div className="mt-shelf flex flex-col gap-4 sm:flex-row">
-              <ButtonLink href="/contact" size="lg">
-                Réserver ma semaine
+              <ButtonLink href={siteWeb.chemin} size="lg">
+                {siteWeb.bouton}
               </ButtonLink>
-              <ButtonLink href={`/services/${offer.slug}`} size="lg" variant="secondary">
-                Le détail complet
-              </ButtonLink>
+              {surLaPage ? null : (
+                <ButtonLink href={`/services/${offer.slug}`} size="lg" variant="secondary">
+                  Le détail complet
+                </ButtonLink>
+              )}
             </div>
           </div>
 
