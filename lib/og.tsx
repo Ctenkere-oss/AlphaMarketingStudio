@@ -19,7 +19,7 @@ const body = fs.readFileSync(path.join(fontDir, "manrope-500.ttf"));
 export function ogImage({
   title,
   kicker,
-  footer = "alphamarketingstudio.com",
+  footer = "alphamarketingstudio.ca",
 }: {
   title: string;
   kicker?: string;

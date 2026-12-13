@@ -70,19 +70,21 @@ Le tunnel complet est en place : formulaire → double opt-in → courriel de li
 2. Téléversez-le dans Brevo (**Contenu → Médias**).
 3. Collez l'URL dans `content/emails/01-livraison-guide.md`, à la place de `LIEN_VERS_LE_PDF`.
 
-### 4. Identifiant TikTok et URL LinkedIn
+### 4. Identifiant TikTok
 
-`content/site.ts` lignes **63** et **68**
+`content/site.ts` → `social.tiktok`
 
-Les liens sont **automatiquement masqués** tant que le champ `url` est vide — le site ne montre donc aucun lien mort aujourd'hui. Remplissez-les pour les faire apparaître dans le pied de page, sur la page À propos, sur la page Contact et dans le balisage `sameAs` des données structurées.
+Le lien est **automatiquement masqué** tant que le champ `url` est vide — le site ne montre donc aucun lien mort aujourd'hui. Remplissez-le pour le faire apparaître dans le pied de page, sur la page À propos, sur la page Contact et dans les données structurées.
 
 Votre profil Instagram a une story à la une « TIKTOK » : l'identifiant est probablement déjà actif.
 
-### 5. Nom de domaine
+> **LinkedIn — réglé le 13 décembre.** Votre profil personnel est branché. Comme c'est le vôtre et non celui du studio, il est rattaché à vous seul (`Person`) dans les données structurées, pas à l'entreprise.
 
-`content/site.ts` → `url`
+### 5. Nom de domaine — réglé le 13 décembre
 
-J'ai supposé `https://www.alphamarketingstudio.com`. **Cette valeur alimente les URL canoniques, le sitemap et les images Open Graph** — corrigez-la avant le déploiement si le domaine réel diffère. C'est le seul endroit à modifier.
+`content/site.ts` → `url` = `https://alphamarketingstudio.ca`, **sans `www`**. Cette valeur alimente les URL canoniques, le sitemap et les images Open Graph.
+
+Au déploiement, faites de `alphamarketingstudio.ca` le domaine principal et redirigez `www.alphamarketingstudio.ca` vers lui (voir `README.md`). Dans Brevo, l'adresse de retour du double opt-in devient `https://alphamarketingstudio.ca/merci`.
 
 ### 6. Téléphone
 

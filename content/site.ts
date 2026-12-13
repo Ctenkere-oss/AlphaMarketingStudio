@@ -28,7 +28,7 @@ export const site = {
   phone: "" as string,
 
   /** Sans barre oblique finale. Sert aux URL canoniques et au sitemap. */
-  url: "https://www.alphamarketingstudio.com",
+  url: "https://alphamarketingstudio.ca",
 
   city: "Montréal",
   region: "QC",
@@ -73,14 +73,21 @@ export const site = {
   /**
    * Réseaux sociaux. L'ordre ici est celui des icônes affichées.
    * Un lien dont l'`url` est vide n'apparaît nulle part sur le site.
+   *
+   * `owner` dit à qui appartient le compte : au studio ou au fondateur.
+   * Les deux s'affichent ensemble, mais les données structurées les
+   * séparent — `sameAs` affirme que deux adresses désignent la même
+   * entité, et le profil LinkedIn d'Ibrahima n'est pas le studio.
    */
   social: {
     instagram: {
+      owner: "studio",
       label: "Instagram",
       handle: "@alphamarketingstudio",
       url: "https://www.instagram.com/alphamarketingstudio/",
     },
     facebook: {
+      owner: "studio",
       label: "Facebook",
       handle: "Alpha Marketing Studio",
       // URL canonique du profil. Les paramètres de suivi qui suivaient
@@ -90,14 +97,17 @@ export const site = {
     },
     /** TikTok : mettre l'identifiant exact. Le lien reste masqué tant qu'il est vide. */
     tiktok: {
+      owner: "studio",
       label: "TikTok",
       handle: "[[À COMPLÉTER : identifiant TikTok]]",
       url: "",
     },
+    /** Profil personnel du fondateur, paramètres de partage retirés. */
     linkedin: {
+      owner: "fondateur",
       label: "LinkedIn",
-      handle: "[[À COMPLÉTER : URL LinkedIn]]",
-      url: "",
+      handle: "Ibrahima Barry",
+      url: "https://www.linkedin.com/in/ibrahima-barry-1116b3238",
     },
   },
 
@@ -113,12 +123,21 @@ export const site = {
   },
 } as const;
 
-export type SocialLink = { label: string; handle: string; url: string };
+export type SocialLink = {
+  owner: "studio" | "fondateur";
+  label: string;
+  handle: string;
+  url: string;
+};
 
 /** Liens sociaux réellement affichables (ceux dont l'URL est remplie). */
 export const socialLinks: SocialLink[] = Object.values(site.social)
-  .map((s) => ({ label: s.label, handle: s.handle, url: s.url }))
+  .map((s) => ({ owner: s.owner, label: s.label, handle: s.handle, url: s.url }))
   .filter((s) => s.url.length > 0);
+
+/** Adresses `sameAs` d'une entité : seulement les comptes qui sont les siens. */
+export const sameAsFor = (owner: SocialLink["owner"]) =>
+  socialLinks.filter((s) => s.owner === owner).map((s) => s.url);
 
 export const absoluteUrl = (path = "/") =>
   `${site.url}${path.startsWith("/") ? path : `/${path}`}`.replace(/\/$/, "") || site.url;

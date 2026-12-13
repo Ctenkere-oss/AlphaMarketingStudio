@@ -66,7 +66,7 @@ Toutes documentées dans [`.env.example`](./.env.example). En production, saisis
 ### Brancher le nom de domaine
 
 1. Achetez le domaine (Namecheap, OVH, Google Domains — peu importe).
-2. Vercel → **Settings → Domains → Add** → saisissez `alphamarketingstudio.com`.
+2. Vercel → **Settings → Domains → Add** → saisissez `alphamarketingstudio.ca`.
 3. Chez votre registraire, créez les enregistrements que Vercel affiche :
 
    | Type | Nom | Valeur |
@@ -76,8 +76,8 @@ Toutes documentées dans [`.env.example`](./.env.example). En production, saisis
 
    *(Vercel affiche les valeurs exactes à jour dans l'écran Domains — utilisez celles-là.)*
 4. La propagation DNS prend de quelques minutes à 48 h. Le certificat HTTPS est émis automatiquement ensuite.
-5. **Dès que le domaine est en ligne**, changez `url` dans [`content/site.ts`](./content/site.ts) : ce champ alimente les URL canoniques, le sitemap et les images Open Graph. C'est la seule valeur à modifier.
-6. Choisissez le domaine principal dans Vercel (avec ou sans `www`) et laissez l'autre rediriger vers lui.
+5. Le site est déjà configuré pour `https://alphamarketingstudio.ca` (champ `url` de [`content/site.ts`](./content/site.ts)), **sans `www`** : c'est l'adresse qui sert aux URL canoniques, au sitemap et aux images Open Graph.
+6. Dans Vercel, faites donc de `alphamarketingstudio.ca` le domaine principal et laissez `www.alphamarketingstudio.ca` rediriger vers lui. Si vous préférez l'inverse, changez aussi `url` dans `content/site.ts` : les deux doivent toujours concorder.
 
 ---
 

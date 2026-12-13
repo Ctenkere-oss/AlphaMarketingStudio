@@ -27,7 +27,7 @@ Voici ce que je propose, et c'est simple.
 
 C'est gratuit parce que c'est la façon la plus honnête de savoir si on travaille bien ensemble. En une heure de mon côté, vous voyez comment je réfléchis, et je vois si je peux réellement vous aider.
 
-**[→ Demander mon audit](https://www.alphamarketingstudio.com/contact)**
+**[→ Demander mon audit](https://alphamarketingstudio.ca/contact)**
 
 Ou répondez simplement à ce courriel avec vos trois informations.
 

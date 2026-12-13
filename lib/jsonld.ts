@@ -1,4 +1,4 @@
-import { absoluteUrl, site, socialLinks } from "@/content/site";
+import { absoluteUrl, sameAsFor, site } from "@/content/site";
 
 const ORG_ID = `${site.url}/#organization`;
 const PERSON_ID = `${site.url}/#fondateur`;
@@ -36,7 +36,7 @@ export function organizationSchema() {
       "@type": "City",
       name,
     })),
-    ...(socialLinks.length ? { sameAs: socialLinks.map((s) => s.url) } : {}),
+    ...(sameAsFor("studio").length ? { sameAs: sameAsFor("studio") } : {}),
   };
 }
 
@@ -66,7 +66,7 @@ export function personSchema() {
       "Marketing de contenu",
       "SEO local",
     ],
-    ...(socialLinks.length ? { sameAs: socialLinks.map((s) => s.url) } : {}),
+    ...(sameAsFor("fondateur").length ? { sameAs: sameAsFor("fondateur") } : {}),
   };
 }
 
