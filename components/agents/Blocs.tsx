@@ -22,7 +22,6 @@ export function AgentHero({
   nom,
   etiquette = "Agent IA",
   acronyme,
-  acronymeFr,
   titre,
   promesse,
   actions,
@@ -32,7 +31,6 @@ export function AgentHero({
   /** Petite ligne au-dessus du titre, avant le nom. */
   etiquette?: string;
   acronyme: string;
-  acronymeFr: string;
   titre: string;
   promesse: string;
   actions: Lien[];
@@ -44,14 +42,16 @@ export function AgentHero({
         <Breadcrumbs trail={trail} />
         <p className="flex items-center gap-3 text-small text-mute">
           <span aria-hidden="true" className="h-px w-8 bg-accent" />
-          {etiquette} · {nom}
+          {etiquette}
         </p>
-        <h1 className="mt-5 max-w-4xl text-display-2 text-bone">{titre}</h1>
+        <p className="mt-4 font-display text-title font-bold text-bone">
+          {nom}{" "}
+          <span lang="en" className="font-semibold text-mist">
+            ({acronyme})
+          </span>
+        </p>
+        <h1 className="mt-3 max-w-4xl text-display-2 text-bone">{titre}</h1>
         <p className="mt-6 max-w-2xl text-lead text-mist">{promesse}</p>
-        <p className="mt-4 max-w-2xl text-small text-mute">
-          <strong className="font-semibold text-bone">{nom}</strong>, pour{" "}
-          <span lang="en">{acronyme}</span> : un {acronymeFr}.
-        </p>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row">
           {actions.map((a) => (
             <ButtonLink key={a.href} href={a.href} size="lg" variant={a.variant ?? "primary"}>
@@ -312,15 +312,15 @@ export function CarteAgent({
       className="group relative flex flex-col overflow-hidden rounded-frame border border-line bg-ink-raised p-7 transition-colors hover:border-indigo/45 has-[a:focus-visible]:border-link sm:p-9"
     >
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-accent/60" />
-      <p className="text-micro text-mute" lang="en">
-        {agent.acronyme}
-      </p>
-      <h3 className="mt-2 font-display text-[clamp(1.6rem,1.25rem+1.4vw,2.2rem)] leading-tight font-bold tracking-tight text-bone">
+      <h3 className="font-display text-[clamp(1.6rem,1.25rem+1.4vw,2.2rem)] leading-tight font-bold tracking-tight text-bone">
         <Link
           href={`/services/${agent.slug}`}
           className="after:absolute after:inset-0 after:content-['']"
         >
-          {agent.nom}
+          {agent.nom}{" "}
+          <span lang="en" className="font-semibold text-mist">
+            ({agent.acronyme})
+          </span>
         </Link>
       </h3>
       <p className="mt-4 flex-1 text-mist">{agent.carte}</p>

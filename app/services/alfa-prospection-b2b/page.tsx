@@ -54,7 +54,6 @@ export default function AlfaPage() {
         trail={TRAIL}
         nom={alfa.nom}
         acronyme={alfa.acronyme}
-        acronymeFr={alfa.acronymeFr}
         titre={alfa.h1}
         promesse={alfa.promesse}
         actions={[{ href: "#forfaits", label: alfa.boutonHero }]}

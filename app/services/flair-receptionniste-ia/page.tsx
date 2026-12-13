@@ -58,7 +58,6 @@ export default function FlairPage() {
         nom={flair.nom}
         etiquette={flair.etiquette}
         acronyme={flair.acronyme}
-        acronymeFr={flair.acronymeFr}
         titre={flair.h1}
         promesse={flair.promesse}
         actions={[CONSULTATION, FORFAITS]}
