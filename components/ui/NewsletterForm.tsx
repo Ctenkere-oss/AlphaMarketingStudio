@@ -59,7 +59,7 @@ export function NewsletterForm({
     } catch {
       setState("error");
       setMessage(
-        "La connexion a échoué. Vérifiez votre réseau, ou écrivez-moi directement — je vous envoie le guide à la main.",
+        "La connexion a échoué. Vérifiez votre réseau, ou écrivez-nous directement — nous vous envoyons le guide à la main.",
       );
     }
   }

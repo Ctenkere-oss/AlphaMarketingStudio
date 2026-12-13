@@ -6,7 +6,7 @@ preheader: "Celle qui vide un budget publicitaire sans que personne ne s'en aper
 
 Bonjour,
 
-Dans le guide, l'erreur numéro 3 est celle que je retrouve le plus souvent. Elle mérite d'être développée, parce que c'est aussi la plus coûteuse et la plus invisible.
+Dans le guide, l'erreur numéro 3 est celle que nous retrouvons le plus souvent. Elle mérite d'être développée, parce que c'est aussi la plus coûteuse et la plus invisible.
 
 **L'objectif de campagne.**
 

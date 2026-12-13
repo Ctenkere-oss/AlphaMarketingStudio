@@ -25,7 +25,7 @@ export const privacy: LegalDoc = {
     "Quelles données sont recueillies, pourquoi, combien de temps elles sont conservées, et comment exercer vos droits en vertu de la Loi 25 du Québec.",
   updated: UPDATED,
   intro: [
-    `${site.legalName} est une entreprise établie à ${site.city}, au ${site.regionName}. Cette politique explique quels renseignements personnels je recueille par l'intermédiaire de ce site, pourquoi je les recueille, combien de temps je les conserve et comment vous pouvez en obtenir la communication, la rectification ou la suppression.`,
+    `${site.legalName} est une entreprise établie à ${site.city}, au ${site.regionName}. Cette politique explique quels renseignements personnels nous recueillons par l'intermédiaire de ce site, pourquoi nous les recueillons, combien de temps nous les conservons et comment vous pouvez en obtenir la communication, la rectification ou la suppression.`,
     "Elle est rédigée conformément à la Loi sur la protection des renseignements personnels dans le secteur privé du Québec, telle que modifiée par la Loi 25, ainsi qu'à la Loi canadienne anti-pourriel (LCAP).",
   ],
   blocks: [
@@ -39,7 +39,7 @@ export const privacy: LegalDoc = {
     {
       heading: "Renseignements recueillis",
       paragraphs: [
-        "Je ne recueille que ce dont j'ai besoin pour répondre à une demande ou livrer un service. Aucun renseignement n'est acheté auprès de tiers, et aucun profil n'est constitué à partir de sources externes.",
+        "Nous ne recueillons que ce dont nous avons besoin pour répondre à une demande ou livrer un service. Aucun renseignement n'est acheté auprès de tiers, et aucun profil n'est constitué à partir de sources externes.",
       ],
       list: [
         "Formulaire de contact : votre nom, votre adresse courriel, votre numéro de téléphone et le contenu de votre message, ainsi que le forfait choisi lorsque vous arrivez depuis une page de service.",
@@ -81,7 +81,7 @@ export const privacy: LegalDoc = {
     {
       heading: "Communication à des tiers et hébergement hors Québec",
       paragraphs: [
-        "Je ne vends, ne loue et n'échange aucun renseignement personnel. Certains fournisseurs traitent des données pour mon compte, et plusieurs hébergent leurs serveurs hors du Québec. Vous en êtes informé conformément à la Loi 25.",
+        "Nous ne vendons, ne louons et n'échangeons aucun renseignement personnel. Certains fournisseurs traitent des données pour notre compte, et plusieurs hébergent leurs serveurs hors du Québec. Vous en êtes informé conformément à la Loi 25.",
       ],
       list: [
         "Netlify — hébergement du site (États-Unis et réseau mondial).",
@@ -96,15 +96,15 @@ export const privacy: LegalDoc = {
     {
       heading: "Vos droits",
       paragraphs: [
-        "La Loi 25 vous reconnaît plusieurs droits, que vous pouvez exercer gratuitement en m'écrivant. Je réponds dans les trente jours, comme la loi l'exige.",
+        "La Loi 25 vous reconnaît plusieurs droits, que vous pouvez exercer gratuitement en nous écrivant. Nous répondons dans les trente jours, comme la loi l'exige.",
       ],
       list: [
-        "Accès : obtenir la liste des renseignements que je détiens à votre sujet.",
+        "Accès : obtenir la liste des renseignements que nous détenons à votre sujet.",
         "Rectification : faire corriger un renseignement inexact ou incomplet.",
         "Suppression : demander l'effacement de vos renseignements, sous réserve des obligations légales de conservation.",
         "Portabilité : recevoir vos renseignements dans un format technologique structuré et couramment utilisé.",
         "Retrait du consentement : à la mesure d'audience, à l'infolettre, ou aux deux.",
-        "Plainte : si ma réponse ne vous satisfait pas, vous pouvez vous adresser à la Commission d'accès à l'information du Québec.",
+        "Plainte : si notre réponse ne vous satisfait pas, vous pouvez vous adresser à la Commission d'accès à l'information du Québec.",
       ],
     },
     {
@@ -188,7 +188,7 @@ export const terms: LegalDoc = {
     {
       heading: "Limites de responsabilité",
       paragraphs: [
-        "Les résultats d'une campagne publicitaire ou d'une démarche de référencement dépendent de facteurs qui échappent en partie à mon contrôle : offre du client, concurrence, saisonnalité, décisions des plateformes et modifications de leurs algorithmes. Aucun résultat chiffré n'est garanti, et toute affirmation contraire d'un fournisseur devrait être considérée avec méfiance.",
+        "Les résultats d'une campagne publicitaire ou d'une démarche de référencement dépendent de facteurs qui échappent en partie à notre contrôle : offre du client, concurrence, saisonnalité, décisions des plateformes et modifications de leurs algorithmes. Aucun résultat chiffré n'est garanti, et toute affirmation contraire d'un fournisseur devrait être considérée avec méfiance.",
         "Alpha Marketing Studio ne peut être tenue responsable de la suspension ou de la fermeture d'un compte publicitaire décidée par une plateforme tierce, ni de l'interruption d'un service tiers d'hébergement ou d'envoi.",
         "La responsabilité totale d'Alpha Marketing Studio, tous chefs de réclamation confondus, est limitée aux sommes effectivement versées par le client au cours des trois mois précédant l'événement en cause. [[À VALIDER : faites relire cette clause par un avocat — une limitation de responsabilité doit être adaptée à votre situation réelle pour être opposable.]]",
       ],
@@ -203,7 +203,7 @@ export const terms: LegalDoc = {
     {
       heading: "Liens externes",
       paragraphs: [
-        "Ce site peut renvoyer vers des sites tiers. Ces liens sont fournis par commodité et n'impliquent aucune approbation de leur contenu, sur lequel je n'ai aucun contrôle.",
+        "Ce site peut renvoyer vers des sites tiers. Ces liens sont fournis par commodité et n'impliquent aucune approbation de leur contenu, sur lequel nous n'avons aucun contrôle.",
       ],
     },
     {

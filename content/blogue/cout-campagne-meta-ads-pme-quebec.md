@@ -7,7 +7,7 @@ tags: ["Publicité Meta", "Budget"]
 lead: "Trois postes de dépense qu'on confond systématiquement, un seuil en dessous duquel ça ne vaut pas la peine, et un calcul que vous pouvez faire ce soir sans parler à personne."
 ---
 
-Quand un propriétaire de PME me demande combien coûte « faire de la publicité Facebook », il attend un chiffre. Le problème, c'est que la question en cache trois, et qu'un fournisseur qui répond « 800 $ » sans préciser laquelle il vient de répondre vous prépare une mauvaise surprise.
+Quand un propriétaire de PME nous demande combien coûte « faire de la publicité Facebook », il attend un chiffre. Le problème, c'est que la question en cache trois, et qu'un fournisseur qui répond « 800 $ » sans préciser laquelle il vient de répondre vous prépare une mauvaise surprise.
 
 Voici les trois montants, le seul chiffre qui compte vraiment, et la façon de faire le calcul avant d'engager quoi que ce soit.
 
@@ -45,7 +45,7 @@ Reprenons la chaîne complète, avec des chiffres d'illustration :
 - Si votre page convertit à **4 %**, vous obtenez **40 demandes**.
 - Votre coût par demande est donc de **25 $**.
 
-Chaque maillon compte autant que les autres. Doubler votre budget média sans toucher au reste double vos demandes. Mais faire passer votre page de 4 % à 8 % de conversion double vos demandes **sans dépenser un dollar de plus**. C'est pour ça que je regarde toujours la page d'arrivée avant de toucher au budget.
+Chaque maillon compte autant que les autres. Doubler votre budget média sans toucher au reste double vos demandes. Mais faire passer votre page de 4 % à 8 % de conversion double vos demandes **sans dépenser un dollar de plus**. C'est pour ça que nous regardons toujours la page d'arrivée avant de toucher au budget.
 
 ## Faites le calcul à l'envers
 
@@ -67,7 +67,7 @@ L'algorithme de Meta a besoin d'un volume minimum de conversions pour sortir de 
 
 Concrètement : avec un coût par demande de 25 $, un budget de 300 $ par mois produit une douzaine de demandes. Sur quatre semaines, réparties entre trois ensembles de publicités, ça ne permet de conclure absolument rien. Vous paierez pour apprendre, sans jamais atteindre le moment où l'apprentissage sert.
 
-C'est pourquoi je situe le plancher raisonnable autour de **750 $ par mois de budget média** pour une PME du Grand Montréal, et pourquoi je recommande de rester à **deux ou trois ensembles de publicités au maximum** sous 1 000 $. Un panier moyen élevé change ce calcul : un entrepreneur en rénovation dont le contrat moyen dépasse 15 000 $ peut travailler avec beaucoup moins de volume.
+C'est pourquoi nous situons le plancher raisonnable autour de **750 $ par mois de budget média** pour une PME du Grand Montréal, et pourquoi nous recommandons de rester à **deux ou trois ensembles de publicités au maximum** sous 1 000 $. Un panier moyen élevé change ce calcul : un entrepreneur en rénovation dont le contrat moyen dépasse 15 000 $ peut travailler avec beaucoup moins de volume.
 
 Si votre budget ne permet pas encore ce seuil, ne le forcez pas. Mettez cet argent dans votre fiche Google Entreprise et dans votre page d'arrivée. Ça coûte moins cher, ça produit plus vite, et ça rendra la publicité moins chère quand vous y viendrez.
 
@@ -89,4 +89,4 @@ Pour une PME du Grand Montréal qui démarre sérieusement en publicité Meta, c
 
 Et surtout : un coût par résultat mesuré, comparé à ce que vous pouvez vraiment payer pour un client. Tout le reste est de la décoration.
 
-Si vous voulez que je regarde vos chiffres réels avant que vous engagiez quoi que ce soit, [réservez une consultation gratuite](/reservation) : on les regarde ensemble, sans engagement.
+Si vous voulez que nous regardions vos chiffres réels avant que vous engagiez quoi que ce soit, [réservez une consultation gratuite](/reservation) : on les regarde ensemble, sans engagement.

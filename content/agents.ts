@@ -197,9 +197,9 @@ export const alfa = {
   accueil: [
     "On définit vos secteurs cibles, vos villes et votre offre.",
     "J'écris votre modèle de courriel, et vous l'approuvez : rien ne part sans votre accord.",
-    "Je connecte votre boîte professionnelle, de façon sécurisée.",
-    "Je vérifie l'authentification de votre domaine (SPF, DKIM, DMARC), pour que vos courriels arrivent en boîte de réception.",
-    "Je vous rappelle l'inscription à la LNNTE avant la prospection téléphonique.",
+    "Nous connectons votre boîte professionnelle, de façon sécurisée.",
+    "Nous vérifions l'authentification de votre domaine (SPF, DKIM, DMARC), pour que vos courriels arrivent en boîte de réception.",
+    "Nous vous rappelons l'inscription à la LNNTE avant la prospection téléphonique.",
     "On choisit qui reçoit les rapports.",
   ],
   accueilDelai: "Les premiers courriels partent de 3 à 5 jours ouvrables après l'appel d'accueil.",

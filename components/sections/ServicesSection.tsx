@@ -35,7 +35,7 @@ export function ServicesSection() {
     <Container as="section" id="services" className="py-section">
       <SectionHeading
         title={servicesPage.h1}
-        intro="Un seul de ces services est ce que je vends. Les trois autres existent parce qu'ils le rendent moins cher — et ils sont présentés comme tels."
+        intro="Un seul de ces services est ce que nous vendons. Les trois autres existent parce qu'ils le rendent moins cher — et ils sont présentés comme tels."
       />
 
       <p className="mt-shelf flex items-center gap-3 text-small text-mute">
@@ -59,7 +59,7 @@ export function ServicesSection() {
             </div>
             <p className="mt-8 max-w-read text-lead text-mist">{mainService.promise}</p>
 
-            <h4 className="mt-shelf text-small font-semibold text-bone">Ce que je livre</h4>
+            <h4 className="mt-shelf text-small font-semibold text-bone">Ce que nous livrons</h4>
             <ul className="mt-5 space-y-3">
               {mainService.deliverables.map((item) => (
                 <li key={item} className="relative max-w-read pl-6 text-mist">
@@ -77,13 +77,13 @@ export function ServicesSection() {
               className="mt-shelf inline-flex min-h-11 items-center text-title font-semibold text-link
                          underline decoration-link/40 underline-offset-8"
             >
-              Comment je monte un compte publicitaire
+              Comment nous montons un compte publicitaire
             </Link>
           </div>
 
           {/* Artefact du travail, pas une illustration. */}
           <div className="col-span-12 rounded-card border border-line bg-ink-panel/70 p-6 lg:col-span-5 lg:col-start-8">
-            <p className="text-micro text-mute">La structure que je monte</p>
+            <p className="text-micro text-mute">La structure que nous montons</p>
             <ul className="mt-5 space-y-2.5">
               {structure.map((node) => (
                 <li

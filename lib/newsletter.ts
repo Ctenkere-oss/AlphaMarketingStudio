@@ -22,10 +22,10 @@ export interface NewsletterProvider {
 }
 
 const CONFIRMATION =
-  "Presque terminé. Ouvrez le courriel de confirmation que je viens de vous envoyer — le guide part dès que vous aurez cliqué.";
+  "Presque terminé. Ouvrez le courriel de confirmation que nous venons de vous envoyer — le guide part dès que vous aurez cliqué.";
 
 const DEJA_INSCRIT =
-  "Vous êtes déjà sur la liste. Le guide vous a été envoyé lors de votre inscription ; écrivez-moi si vous ne le trouvez plus.";
+  "Vous êtes déjà sur la liste. Le guide vous a été envoyé lors de votre inscription ; écrivez-nous si vous ne le trouvez plus.";
 
 /**
  * Microsoft 365 — voir infolettre.ts. Double opt-in : le contact reste
@@ -70,7 +70,7 @@ export async function subscribe(email: string, source: string): Promise<Subscrib
     return {
       status: "erreur",
       message:
-        "Le service d'infolettre ne répond pas. Réessayez dans quelques minutes, ou écrivez-moi directement.",
+        "Le service d'infolettre ne répond pas. Réessayez dans quelques minutes, ou écrivez-nous directement.",
     };
   }
 }

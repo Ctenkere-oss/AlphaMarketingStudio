@@ -12,7 +12,7 @@ import { allArticles, formatDate } from "@/lib/blog";
 export const metadata: Metadata = buildMetadata({
   title: "Blogue — marketing numérique pour PME du Grand Montréal",
   description:
-    "Ce que je vois passer dans les comptes publicitaires et les sites que je gère : budgets, coûts réels, erreurs fréquentes. Écrit pour les propriétaires de PME.",
+    "Ce que nous voyons dans les comptes publicitaires et les sites que nous gérons : budgets, coûts réels, erreurs fréquentes. Écrit pour les propriétaires de PME.",
   path: "/blogue",
 });
 
@@ -40,12 +40,12 @@ export default function BlogIndexPage() {
             ]}
           />
           <h1 className="max-w-3xl text-display-2 text-bone">
-            Ce que je vois passer dans les comptes que j&apos;ouvre
+            Ce que nous voyons passer dans les comptes que nous ouvrons
           </h1>
           <p className="mt-6 max-w-2xl text-lead text-mist">
             Des textes longs, écrits pour des propriétaires d&apos;entreprise, pas pour des
-            marketeux. Chiffres expliqués, calculs refaisables, et aucune conclusion que je ne
-            donnerais pas au téléphone.
+            marketeux. Chiffres expliqués, calculs refaisables, et aucune conclusion que nous ne
+            donnerions pas au téléphone.
           </p>
         </Container>
       </div>
@@ -103,8 +103,8 @@ export default function BlogIndexPage() {
             Recevoir les prochains articles
           </h2>
           <p className="mt-2 text-small text-mist">
-            Deux courriels par mois. Le nouvel article, et une observation tirée des comptes que je
-            gère. Désabonnement en un clic.
+            Deux courriels par mois. Le nouvel article, et une observation tirée des comptes que nous
+            gérons. Désabonnement en un clic.
           </p>
           <NewsletterForm source="blogue-index" cta="Je m'inscris" className="mt-5" />
         </div>

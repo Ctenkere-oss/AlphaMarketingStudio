@@ -46,7 +46,7 @@ export function WebOffer({ surLaPage = false }: { surLaPage?: boolean } = {}) {
                 {site.pricing.maintenance.label} par mois
               </strong>{" "}
               pour l&apos;entretien : hébergement, nom de domaine, mises à jour, sauvegardes et les
-              petites modifications que vous me demandez en cours d&apos;année. L&apos;entretien est
+              petites modifications que vous nous demandez en cours d&apos;année. L&apos;entretien est
               facultatif et le site vous appartient.
             </p>
 
@@ -89,11 +89,11 @@ export function WebOffer({ surLaPage = false }: { surLaPage?: boolean } = {}) {
                 ))}
               </ul>
               <p className="mt-6 text-micro text-mute">
-                Si votre projet tombe dans cette colonne, je vous le dis avant de commencer.{" "}
+                Si votre projet tombe dans cette colonne, nous vous le disons avant de commencer.{" "}
                 <TextLink href="/contact" className="text-mute hover:text-mist">
-                  Écrivez-moi
+                  Écrivez-nous
                 </TextLink>
-                , je vous oriente même si ce n&apos;est pas vers moi.
+                , nous vous orientons même si ce n&apos;est pas vers nous.
               </p>
             </div>
           </div>

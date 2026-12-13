@@ -7,6 +7,6 @@ export const alt = "Blogue — Alpha Marketing Studio";
 export default function Image() {
   return ogImage({
     kicker: "Blogue",
-    title: "Ce que je vois passer dans les comptes que j'ouvre",
+    title: "Ce que nous voyons passer dans les comptes que nous ouvrons",
   });
 }

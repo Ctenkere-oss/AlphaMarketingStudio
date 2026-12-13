@@ -14,7 +14,7 @@ La réponse est précise, et elle tient en trois parties. Ce que vous obtenez. C
 
 ## Pourquoi cette offre existe
 
-Je rencontre régulièrement des PME qui n'ont aucun site. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort ce jour-là. Trois ans plus tard, leurs clients cherchent leur nom sur Google et tombent sur une page Facebook aux heures d'ouverture périmées.
+Nous rencontrons régulièrement des PME qui n'ont aucun site. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort ce jour-là. Trois ans plus tard, leurs clients cherchent leur nom sur Google et tombent sur une page Facebook aux heures d'ouverture périmées.
 
 Pour ces entreprises, le choix réel n'est pas entre un site à 500 $ et un site à 5 000 $. Il est entre un site à 500 $ et **rien du tout**. C'est le seul comparatif qui compte, et il rend la décision beaucoup plus simple.
 
@@ -22,7 +22,7 @@ Pour ces entreprises, le choix réel n'est pas entre un site à 500 $ et un site
 
 **Trois à six pages.** Accueil, services, à propos, contact, plus une ou deux pages selon votre métier. Assez pour couvrir ce qu'un client cherche avant de vous appeler.
 
-**Les textes rédigés.** C'est le point le plus important, et celui qui bloque le plus de projets ailleurs. Deux courts formulaires suffisent (ou un appel de 15 minutes, si vous préférez parler) : je vous pose les questions que vos clients vous posent, j'écris à partir de vos réponses, vous corrigez une fois. Vous n'avez pas de « contenu à fournir ».
+**Les textes rédigés.** C'est le point le plus important, et celui qui bloque le plus de projets ailleurs. Deux courts formulaires suffisent (ou un appel de 15 minutes, si vous préférez parler) : nous vous posons les questions que vos clients vous posent, nous écrivons à partir de vos réponses, vous corrigez une fois. Vous n'avez pas de « contenu à fournir ».
 
 **Une conception pensée pour le téléphone d'abord.** Plus de la moitié de vos visiteurs seront sur mobile, souvent en réseau cellulaire. Le site est construit à 390 pixels de large, puis élargi vers la tablette et l'ordinateur — jamais l'inverse.
 
@@ -34,15 +34,15 @@ Pour ces entreprises, le choix réel n'est pas entre un site à 500 $ et un site
 
 ## Ce que le forfait ne comprend pas
 
-Cette liste est aussi importante que la précédente, et je préfère la donner avant de commencer.
+Cette liste est aussi importante que la précédente, et nous préférons la donner avant de commencer.
 
-**La boutique en ligne.** Dès qu'il y a un panier, des paiements, de l'inventaire et des taxes à calculer, on change de projet et de budget. Je vous le dirai au premier appel.
+**La boutique en ligne.** Dès qu'il y a un panier, des paiements, de l'inventaire et des taxes à calculer, on change de projet et de budget. Nous vous le dirons au premier échange.
 
 **Le système de réservation sur mesure.** Prise de rendez-vous synchronisée avec votre agenda, gestion de disponibilités, rappels automatiques : c'est un autre mandat. On peut souvent brancher un outil existant, mais ce n'est pas inclus.
 
-**La séance photo et la production vidéo.** J'utilise vos photos existantes. Si vous n'en avez aucune de correcte, il faut prévoir ce budget à part — et ça vaut la peine.
+**La séance photo et la production vidéo.** Nous utilisons vos photos existantes. Si vous n'en avez aucune de correcte, il faut prévoir ce budget à part — et ça vaut la peine.
 
-**L'identité visuelle créée de zéro.** Logo, palette, système typographique complet : ce n'est pas dans les 500 $. Je travaille avec ce que vous avez déjà, et je le mets en valeur.
+**L'identité visuelle créée de zéro.** Logo, palette, système typographique complet : ce n'est pas dans les 500 $. Nous travaillons avec ce que vous avez déjà, et nous le mettons en valeur.
 
 **Quarante pages de contenu optimisé.** Une stratégie de contenu SEO complète est un mandat distinct, plus long et plus cher. Le forfait pose des fondations propres ; il ne remplace pas six mois de rédaction.
 
@@ -56,7 +56,7 @@ Le processus ici est fixe :
 
 - **Le formulaire rapide** — Vous choisissez l'offre et répondez à quelques questions sur votre entreprise. Environ deux minutes.
 - **Le formulaire détaillé** — Vous recevez par courriel le lien vers un second formulaire, d'une dizaine de minutes, surtout des choix en un clic. Vous préférez parler ? On le remplit ensemble pendant un appel de 15 minutes.
-- **La première version** — Une fois vos réponses reçues, votre site est prêt en cinq jours ouvrables. Vous me donnez vos corrections **en une seule fois**.
+- **La première version** — Une fois vos réponses reçues, votre site est prêt en cinq jours ouvrables. Vous nous donnez vos corrections **en une seule fois**.
 - **Votre accord, puis la mise en ligne** — Vous approuvez, vous réglez les 500 $, et le site est mis en ligne.
 
 Une ronde de révision est incluse, et elle suffit presque toujours, parce que vous corrigez le vrai site plutôt qu'un dessin de site. C'est beaucoup plus facile de dire « ce paragraphe est faux » devant la page réelle que devant une maquette.
@@ -65,7 +65,7 @@ Une ronde de révision est incluse, et elle suffit presque toujours, parce que v
 
 Ce n'est pas la qualité du code. C'est la structure.
 
-**Le processus est standardisé.** Je ne redessine pas un système de mise en page à chaque projet. La structure est éprouvée, ce qui change, c'est votre contenu, vos photos, vos couleurs et vos services. Une agence facture souvent la conception comme si chaque site était le premier.
+**Le processus est standardisé.** Nous ne redessinons pas un système de mise en page à chaque projet. La structure est éprouvée, ce qui change, c'est votre contenu, vos photos, vos couleurs et vos services. Une agence facture souvent la conception comme si chaque site était le premier.
 
 **Il n'y a pas de chaîne à financer.** Pas de directeur de comptes, pas de chargé de projet, pas de réunion de coordination interne à trois personnes. Vous parlez à celui qui monte le site. Dans une soumission d'agence, une part importante du montant paie cette coordination.
 
@@ -81,7 +81,7 @@ Il est **facultatif**. Vous pouvez repartir avec les fichiers et les accès et l
 
 ## Ce que vous devez préparer de votre côté
 
-Le forfait tient en cinq jours parce que la préparation est légère, mais elle n'est pas nulle. Voici exactement ce que je vous demande au départ, la plupart dans les deux formulaires :
+Le forfait tient en cinq jours parce que la préparation est légère, mais elle n'est pas nulle. Voici exactement ce que nous vous demandons au départ, la plupart dans les deux formulaires :
 
 - **Votre liste de services**, dans vos mots, même en vrac. Pas besoin de rédiger : une liste à puces suffit.
 - **Vos coordonnées définitives** : adresse si vous recevez des clients, téléphone, courriel, heures d'ouverture réelles y compris les congés fériés.
@@ -95,6 +95,6 @@ Si l'un de ces éléments manque, on trouve une solution — mais chaque éléme
 
 Le forfait convient si vous êtes une PME de services, un professionnel ou un commerce, que vous n'avez pas de site ou que le vôtre est abandonné, et que vous avez besoin d'exister en ligne de façon crédible cette semaine.
 
-Il ne convient pas si vous vendez en ligne, si vous avez besoin d'un système de réservation intégré, ou si votre positionnement exige une identité visuelle créée sur mesure. Dans ces cas, une agence traditionnelle fera mieux, et je vous le dirai plutôt que de vous livrer un compromis que vous paierez quand même.
+Il ne convient pas si vous vendez en ligne, si vous avez besoin d'un système de réservation intégré, ou si votre positionnement exige une identité visuelle créée sur mesure. Dans ces cas, une agence traditionnelle fera mieux, et nous vous le dirons plutôt que de vous livrer un compromis que vous paierez quand même.
 
-[Choisissez l'offre à 500 $](/demarrer-mon-site) et répondez à quelques questions : vous verrez une première version de votre site avant de payer quoi que ce soit. Et si votre projet relève plutôt d'une agence, je vous le dirai honnêtement.
+[Choisissez l'offre à 500 $](/demarrer-mon-site) et répondez à quelques questions : vous verrez une première version de votre site avant de payer quoi que ce soit. Et si votre projet relève plutôt d'une agence, nous vous le dirons honnêtement.

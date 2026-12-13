@@ -104,7 +104,7 @@ export default async function ArticlePage({ params }: Props) {
 
           <div className="mt-10 max-w-read rounded-frame border border-line bg-ink-raised p-6 sm:p-8">
             <p className="text-lead text-bone">
-              Vous voulez que je regarde vos chiffres réels plutôt qu&apos;un exemple ?
+              Vous voulez que nous regardions vos chiffres réels plutôt qu&apos;un exemple ?
             </p>
             <p className="mt-2 text-small text-mist">
               La consultation est gratuite et sans engagement : on les regarde ensemble, et vous

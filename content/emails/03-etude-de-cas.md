@@ -8,7 +8,7 @@ Bonjour,
 
 Un exemple concret, parce que la théorie ne vaut rien sans un cas réel.
 
-Je gère la présence Instagram et TikTok d'**Barry Avocat**, un cabinet montréalais en droit de l'immigration et en droit des affaires. Une clientèle qui cherche des réponses bien avant de chercher un avocat — et qui pose ses questions en ligne, jamais au téléphone d'abord.
+Nous gérons la présence Instagram et TikTok de **Barry Avocat**, un cabinet montréalais en droit de l'immigration et en droit des affaires. Une clientèle qui cherche des réponses bien avant de chercher un avocat — et qui pose ses questions en ligne, jamais au téléphone d'abord.
 
 **Le point de départ**
 
@@ -20,7 +20,7 @@ C'est la différence entre publier « 5 conseils pour votre dossier » et répon
 
 - Un calendrier de publication tenu sans interruption, sur les deux plateformes.
 - Un format signature : décor constant, habillage graphique identique, sous-titres lisibles sans le son, accroche dans les deux premières secondes.
-- Le tournage et le montage faits par moi, dans les locaux du cabinet.
+- Le tournage et le montage faits par le studio, dans les locaux du cabinet.
 - Les meilleures publications organiques reprises en publicités, plutôt que des créas produites à part.
 
 Ce dernier point vaut pour n'importe quel secteur : votre contenu organique est le meilleur laboratoire de créas publicitaires qui existe. Il vous dit gratuitement quels angles fonctionnent, avant que vous payiez pour les diffuser.
@@ -31,4 +31,4 @@ La régularité. Trois publications enthousiastes en janvier puis plus rien jusq
 
 Ibrahima
 
-P.-S. — Vous voulez savoir ce que donnerait cette approche chez vous ? Le prochain courriel explique comment je le regarde, gratuitement.
+P.-S. — Vous voulez savoir ce que donnerait cette approche chez vous ? Le prochain courriel explique comment nous le regardons, gratuitement.

@@ -62,54 +62,54 @@ export const services: Service[] = [
       "Taux de rétention des créas : combien survivent au-delà de dix jours",
     ],
     excluded: [
-      "Google Ads et LinkedIn Ads : ce n'est pas mon terrain, je vous dirai vers qui aller",
+      "Google Ads et LinkedIn Ads : ce n'est pas notre terrain, nous vous dirons vers qui aller",
       "Le budget publicitaire lui-même, qui est payé directement à Meta depuis votre carte",
       "La production d'un tournage de type studio avec équipe, éclairage et comédiens",
     ],
     price: "Sur soumission, selon le budget publicitaire et le volume de créas.",
     intro: [
-      "La publicité Meta est la seule ligne de mon offre où je passe du temps tous les jours. Facebook et Instagram restent, pour une PME du Grand Montréal, la façon la moins chère d'atteindre des gens qui n'ont jamais entendu parler de vous et de les amener à poser un geste dans la même semaine.",
+      "La publicité Meta est la seule ligne de notre offre où nous passons du temps tous les jours. Facebook et Instagram restent, pour une PME du Grand Montréal, la façon la moins chère d'atteindre des gens qui n'ont jamais entendu parler de vous et de les amener à poser un geste dans la même semaine.",
       "Le problème n'est presque jamais la plateforme. Il est dans la façon dont le compte est monté et dans ce qu'on lui demande d'optimiser. Un compte qui court après des clics livrera des clics. Un compte configuré pour livrer des demandes de soumission livrera des demandes de soumission, souvent avec le même budget.",
     ],
     sections: [
       {
         heading: "Ce qui ne va pas dans la plupart des comptes que j'ouvre",
         paragraphs: [
-          "Quand un propriétaire de PME me donne accès à son gestionnaire d'entreprise, je retrouve presque toujours les mêmes quatre choses. Un objectif de campagne réglé sur l'engagement ou le trafic, parce que c'est ce que la plateforme propose par défaut quand on clique sur « Booster ». Le pixel installé mais aucun événement de conversion configuré, donc l'algorithme n'a aucune idée de ce qui compte comme un succès. Huit ensembles de publicités qui se partagent 600 $ par mois, ce qui empêche chacun d'accumuler assez de données pour sortir de la phase d'apprentissage. Et une seule créa, en ligne depuis quatre mois, qui a épuisé son audience.",
+          "Quand un propriétaire de PME nous donne accès à son gestionnaire d'entreprise, nous retrouvons presque toujours les mêmes quatre choses. Un objectif de campagne réglé sur l'engagement ou le trafic, parce que c'est ce que la plateforme propose par défaut quand on clique sur « Booster ». Le pixel installé mais aucun événement de conversion configuré, donc l'algorithme n'a aucune idée de ce qui compte comme un succès. Huit ensembles de publicités qui se partagent 600 $ par mois, ce qui empêche chacun d'accumuler assez de données pour sortir de la phase d'apprentissage. Et une seule créa, en ligne depuis quatre mois, qui a épuisé son audience.",
           "Aucun de ces problèmes ne demande plus d'argent pour être réglé. Ils demandent que quelqu'un ouvre le compte et remette les choses dans le bon ordre.",
         ],
       },
       {
-        heading: "La structure de compte que je monte",
+        heading: "La structure de compte que nous montons",
         paragraphs: [
-          "Je travaille avec une structure volontairement simple, parce qu'un budget de PME ne supporte pas la complexité. Une campagne par objectif d'affaires, rarement plus de deux en même temps. À l'intérieur, deux ou trois ensembles de publicités au maximum : une audience large laissée à l'algorithme, une audience de reciblage sur les visiteurs et les gens qui ont regardé plus de la moitié d'une vidéo, et parfois une audience similaire bâtie sur votre liste de clients.",
-          "Le budget est géré à l'échelle de la campagne plutôt que réparti à la main entre les ensembles. Meta répartit mieux que nous, à condition qu'on lui laisse assez de volume dans un même contenant. En dessous de 1 000 $ par mois, multiplier les ensembles est le moyen le plus rapide de ne jamais sortir de l'apprentissage.",
+          "Nous travaillons avec une structure volontairement simple, parce qu'un budget de PME ne supporte pas la complexité. Une campagne par objectif d'affaires, rarement plus de deux en même temps. À l'intérieur, deux ou trois ensembles de publicités au maximum : une audience large laissée à l'algorithme, une audience de reciblage sur les visiteurs et les gens qui ont regardé plus de la moitié d'une vidéo, et parfois une audience similaire bâtie sur votre liste de clients.",
+          "Le budget est géré à l'échelle de la campagne plutôt que réparti à la main entre les ensembles. Meta répartit mieux qu'un humain, à condition qu'on lui laisse assez de volume dans un même contenant. En dessous de 1 000 $ par mois, multiplier les ensembles est le moyen le plus rapide de ne jamais sortir de l'apprentissage.",
         ],
       },
       {
         heading: "Les créas font le gros du travail",
         paragraphs: [
-          "À budget égal, l'écart de performance entre deux comptes vient presque entièrement des créas. C'est pour ça que la production fait partie du mandat plutôt que d'être facturée à part : je produis huit à douze créas par mois, majoritairement de la vidéo verticale de quinze à trente secondes, tournée dans votre commerce ou votre bureau.",
+          "À budget égal, l'écart de performance entre deux comptes vient presque entièrement des créas. C'est pour ça que la production fait partie du mandat plutôt que d'être facturée à part : nous produisons huit à douze créas par mois, majoritairement de la vidéo verticale de quinze à trente secondes, tournée dans votre commerce ou votre bureau.",
           "Chaque créa teste un angle, pas une couleur de bouton. Le prix affiché contre le problème évité. Le témoignage contre la démonstration. La question posée en ouverture contre l'affirmation. Les publicités qui ne trouvent pas leur public sont retirées rapidement, et leur budget va à celles qui tiennent. C'est un travail d'élimination, pas de perfection : on ne devine pas d'avance laquelle va gagner, on la trouve.",
         ],
       },
       {
         heading: "Ce que vous voyez chaque mois",
         paragraphs: [
-          "Vous recevez un rapport lisible en cinq minutes. Combien a été dépensé, combien de résultats sont entrés, ce que chaque résultat a coûté, ce que je change le mois suivant et pourquoi. Pas de tableau de bord de vingt onglets que personne n'ouvre.",
-          "Le compte publicitaire reste au nom de votre entreprise et vous en gardez la propriété pleine et entière. Je travaille dedans comme partenaire, avec les accès nécessaires et rien de plus. Si on arrête de travailler ensemble, vous ne perdez ni votre historique, ni vos audiences, ni votre pixel.",
+          "Vous recevez un rapport lisible en cinq minutes. Combien a été dépensé, combien de résultats sont entrés, ce que chaque résultat a coûté, ce que nous changeons le mois suivant et pourquoi. Pas de tableau de bord de vingt onglets que personne n'ouvre.",
+          "Le compte publicitaire reste au nom de votre entreprise et vous en gardez la propriété pleine et entière. Nous travaillons dedans comme partenaires, avec les accès nécessaires et rien de plus. Si on arrête de travailler ensemble, vous ne perdez ni votre historique, ni vos audiences, ni votre pixel.",
         ],
       },
       {
         heading: "Le budget minimum pour que ça vaille la peine",
         paragraphs: [
-          "En dessous d'environ 750 $ par mois de budget média au Québec, une campagne met tellement de temps à accumuler des conversions que les décisions se prennent sur du bruit statistique. Ce n'est pas une règle absolue — un panier moyen élevé change tout — mais c'est le seuil en dessous duquel je vous dirai franchement d'investir ailleurs d'abord : dans votre site, ou dans votre fiche Google.",
+          "En dessous d'environ 750 $ par mois de budget média au Québec, une campagne met tellement de temps à accumuler des conversions que les décisions se prennent sur du bruit statistique. Ce n'est pas une règle absolue — un panier moyen élevé change tout — mais c'est le seuil en dessous duquel nous vous dirons franchement d'investir ailleurs d'abord : dans votre site, ou dans votre fiche Google.",
           "C'est exactement le genre de conclusion que la consultation gratuite sert à établir avant que vous engagiez quoi que ce soit.",
         ],
       },
     ],
     closing:
-      "Réservez une consultation gratuite : on ouvre votre compte publicitaire ensemble, et je vous dis ce que j'y vois, sans engagement.",
+      "Réservez une consultation gratuite : on ouvre votre compte publicitaire ensemble, et nous vous disons ce que nous y voyons, sans engagement.",
   },
   {
     slug: "creation-site-web",
@@ -146,15 +146,15 @@ export const services: Service[] = [
     price: `${site.pricing.website.label} forfaitaire, puis ${site.pricing.maintenance.label} par mois pour l'entretien.`,
     intro: [
       `Un site web à ${site.pricing.website.label} pour une entreprise, ça fait lever un sourcil. C'est normal : la même chose se facture couramment entre 3 000 $ et 8 000 $ à Montréal. La page qui suit explique exactement ce que vous obtenez pour ce prix, ce que vous n'obtenez pas, et pourquoi ce prix est possible sans que le résultat soit bâclé.`,
-      "L'offre existe parce que je rencontre trop de PME qui n'ont pas de site du tout. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort là. Pendant ce temps, leurs clients cherchent leur nom sur Google et tombent sur une fiche Facebook incomplète.",
+      "L'offre existe parce que nous rencontrons trop de PME qui n'ont pas de site du tout. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort là. Pendant ce temps, leurs clients cherchent leur nom sur Google et tombent sur une fiche Facebook incomplète.",
     ],
     sections: [
       {
         heading: "Ce que vous obtenez",
         list: [
           { term: "Trois à six pages", text: "Accueil, services, à propos, contact, plus une ou deux pages selon votre métier." },
-          { term: "Une première version avant de payer", text: "Vous répondez à deux courts formulaires, je prépare une première version de votre site. Vous décidez en la voyant." },
-          { term: "Les textes rédigés", text: "Vos réponses aux deux formulaires suffisent, ou un appel de 15 minutes si vous préférez parler. J'écris, vous corrigez, on ajuste une fois." },
+          { term: "Une première version avant de payer", text: "Vous répondez à deux courts formulaires, nous préparons une première version de votre site. Vous décidez en la voyant." },
+          { term: "Les textes rédigés", text: "Vos réponses aux deux formulaires suffisent, ou un appel de 15 minutes si vous préférez parler. Nous écrivons, vous corrigez, on ajuste une fois." },
           { term: "Le téléphone d'abord", text: "Plus de la moitié de vos visiteurs seront sur mobile. Le site est conçu à 390 pixels de large, puis élargi." },
           { term: "La fiche Google", text: "Créée ou nettoyée, catégories bonnes, heures à jour, reliée au site. C'est souvent ce qui rapporte le plus vite." },
           { term: "Un formulaire qui marche", text: "Les demandes arrivent dans votre boîte courriel, testées avant la mise en ligne." },
@@ -165,7 +165,7 @@ export const services: Service[] = [
         heading: "Pourquoi cinq jours suffisent",
         paragraphs: [
           "Parce que le calendrier n'est pas rempli par les allers-retours. Le délai habituel d'un projet web ne vient pas du montage : il vient des trois semaines d'attente entre l'envoi d'une maquette et le retour du client, multipliées par quatre rondes de révision.",
-          "Ici, le processus est fixe. Vous choisissez l'offre et répondez à un formulaire de deux minutes sur votre entreprise. Vous recevez ensuite par courriel le lien vers un second formulaire, d'une dizaine de minutes et fait surtout de choix en un clic ; si vous préférez parler, on le remplit ensemble pendant un appel de 15 minutes. Une fois vos réponses reçues, votre site est prêt en cinq jours ouvrables. Vous voyez la première version, vous me donnez vos corrections en une seule fois, vous approuvez, vous réglez les 500 $, et le site est mis en ligne.",
+          "Ici, le processus est fixe. Vous choisissez l'offre et répondez à un formulaire de deux minutes sur votre entreprise. Vous recevez ensuite par courriel le lien vers un second formulaire, d'une dizaine de minutes et fait surtout de choix en un clic ; si vous préférez parler, on le remplit ensemble pendant un appel de 15 minutes. Une fois vos réponses reçues, votre site est prêt en cinq jours ouvrables. Vous voyez la première version, vous nous donnez vos corrections en une seule fois, vous approuvez, vous réglez les 500 $, et le site est mis en ligne.",
           "Une ronde de révision est incluse, et elle suffit dans la grande majorité des cas parce que vous voyez le vrai site, pas un dessin.",
         ],
       },
@@ -180,14 +180,14 @@ export const services: Service[] = [
           { text: "Surveillance de la disponibilité du site" },
         ],
         paragraphs: [
-          "L'entretien n'est pas obligatoire. Vous pouvez repartir avec le site et l'héberger vous-même : je vous remets les fichiers et les accès. La plupart des clients préfèrent ne pas y penser, et c'est exactement ce que ce montant achète.",
+          "L'entretien n'est pas obligatoire. Vous pouvez repartir avec le site et l'héberger vous-même : nous vous remettons les fichiers et les accès. La plupart des clients préfèrent ne pas y penser, et c'est exactement ce que ce montant achète.",
         ],
       },
       {
         heading: "Ce que ce n'est pas",
         paragraphs: [
-          "Ce n'est pas une boutique en ligne. Dès qu'il y a un panier, des paiements, de l'inventaire et des taxes à calculer, on change de projet et de budget, et je vous le dirai avant de commencer.",
-          "Ce n'est pas un site sur mesure avec une identité visuelle créée de zéro, un système de réservation intégré et quarante pages de contenu. Si c'est ce qu'il vous faut, une agence traditionnelle fera mieux, et je préfère vous le dire plutôt que de livrer un compromis.",
+          "Ce n'est pas une boutique en ligne. Dès qu'il y a un panier, des paiements, de l'inventaire et des taxes à calculer, on change de projet et de budget, et nous vous le dirons avant de commencer.",
+          "Ce n'est pas un site sur mesure avec une identité visuelle créée de zéro, un système de réservation intégré et quarante pages de contenu. Si c'est ce qu'il vous faut, une agence traditionnelle fera mieux, et nous préférons vous le dire plutôt que de livrer un compromis.",
           "C'est un site propre, rapide, à jour et crédible, mis en ligne cette semaine plutôt que l'an prochain. Pour une PME qui n'a rien en ligne, c'est la différence entre exister et ne pas exister.",
         ],
       },
@@ -239,27 +239,27 @@ export const services: Service[] = [
       {
         heading: "La production, pour vrai",
         paragraphs: [
-          "Une séance de tournage couvre plusieurs semaines de publications. On tourne dans votre bureau, votre clinique ou votre commerce, en vertical, avec un micro-cravate et un éclairage simple. Vous n'avez pas de texte à mémoriser : je pose les questions, vous répondez comme vous le feriez à un client.",
+          "Une séance de tournage couvre plusieurs semaines de publications. On tourne dans votre bureau, votre clinique ou votre commerce, en vertical, avec un micro-cravate et un éclairage simple. Vous n'avez pas de texte à mémoriser : nous posons les questions, vous répondez comme vous le feriez à un client.",
           "Le montage suit un format constant : accroche dans les deux premières secondes, sous-titres lisibles sans le son, habillage graphique identique d'une vidéo à l'autre. Cette constance est ce qui rend un compte reconnaissable dans un fil de défilement, bien plus que la qualité de la caméra.",
         ],
       },
       {
         heading: "Instagram et TikTok, pas partout à la fois",
         paragraphs: [
-          "Je travaille deux plateformes, et les mêmes vidéos servent aux deux, avec des accroches et des durées ajustées. Être présent sur six réseaux avec un contenu tiède est moins utile qu'être solide sur deux.",
-          "La publication est programmée, mais les commentaires et les messages ne sont pas laissés à l'abandon : je réponds aux commentaires et je vous transmets les messages privés qui ressemblent à une demande de service, pour que vous les traitiez vous-même.",
+          "Nous travaillons deux plateformes, et les mêmes vidéos servent aux deux, avec des accroches et des durées ajustées. Être présent sur six réseaux avec un contenu tiède est moins utile qu'être solide sur deux.",
+          "La publication est programmée, mais les commentaires et les messages ne sont pas laissés à l'abandon : nous répondons aux commentaires et nous vous transmettons les messages privés qui ressemblent à une demande de service, pour que vous les traitiez vous-même.",
         ],
       },
       {
-        heading: "Ce que je ne promettrai pas",
+        heading: "Ce que nous ne promettrons pas",
         paragraphs: [
           "Aucun nombre d'abonnés. Aucune vidéo virale garantie. Ceux qui promettent ces chiffres achètent des abonnés ou récitent une moyenne qui ne veut rien dire pour votre secteur.",
-          "Ce que je m'engage à tenir, c'est la régularité et la qualité constante du format. C'est ce qui produit des résultats sur six mois, et c'est mesurable dès le premier mois.",
+          "Ce que nous nous engageons à tenir, c'est la régularité et la qualité constante du format. C'est ce qui produit des résultats sur six mois, et c'est mesurable dès le premier mois.",
         ],
       },
     ],
     closing:
-      "Montrez-moi votre compte actuel. Je vous dis en une page ce que je changerais et à quelle fréquence il faudrait publier dans votre secteur.",
+      "Montrez-nous votre compte actuel. Nous vous disons en une page ce que nous changerions et à quelle fréquence il faudrait publier dans votre secteur.",
   },
   {
     slug: "seo-local",
@@ -288,7 +288,7 @@ export const services: Service[] = [
     excluded: [
       "L'achat de liens entrants, qui finit par coûter une pénalité",
       "Les garanties de première position : personne ne contrôle l'algorithme de Google",
-      "Le référencement national ou international, hors de mon terrain",
+      "Le référencement national ou international, hors de notre terrain",
     ],
     price: "Sur soumission. Souvent inclus dans un mandat plus large.",
     intro: [
@@ -321,12 +321,12 @@ export const services: Service[] = [
         heading: "Le temps que ça prend",
         paragraphs: [
           "La fiche Google peut bouger en deux à quatre semaines. Les pages de service demandent généralement trois à six mois avant de se stabiliser dans les résultats, davantage dans un secteur concurrentiel comme le droit ou la rénovation à Montréal.",
-          "C'est pour cette raison que je recommande rarement de commencer par le SEO seul. La combinaison qui fonctionne pour une PME : la publicité Meta amène des clients tout de suite, le SEO local réduit la dépendance à ce budget au fil des mois.",
+          "C'est pour cette raison que nous recommandons rarement de commencer par le SEO seul. La combinaison qui fonctionne pour une PME : la publicité Meta amène des clients tout de suite, le SEO local réduit la dépendance à ce budget au fil des mois.",
         ],
       },
     ],
     closing:
-      "Donnez-moi le nom de votre entreprise et votre ville. Je regarde votre fiche Google et votre site, et je vous dis ce qui manque.",
+      "Donnez-nous le nom de votre entreprise et votre ville. Nous regardons votre fiche Google et votre site, et nous vous disons ce qui manque.",
   },
 ];
 
@@ -341,7 +341,7 @@ export const servicesPage = {
   metaDescription:
     "Publicités Meta pour PME du Grand Montréal, trois services qui les rendent moins chères, et deux agents IA : prospection B2B et réceptionniste 24/7.",
   intro:
-    "Mon produit principal, c'est la gestion de campagnes de publicité Meta. C'est là que je passe mes journées et c'est ce qui produit des résultats en semaines plutôt qu'en mois. Les trois autres services existent parce qu'ils rendent cette publicité moins chère — pas parce qu'il fallait remplir un catalogue. À côté, le studio conçoit deux agents IA : l'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
+    "Notre produit principal, c'est la gestion de campagnes de publicité Meta. C'est là que nous passons nos journées et c'est ce qui produit des résultats en semaines plutôt qu'en mois. Les trois autres services existent parce qu'ils rendent cette publicité moins chère — pas parce qu'il fallait remplir un catalogue. À côté, le studio conçoit deux agents IA : l'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
   mainLabel: "Le produit",
   supportLabel: "Les services en appui",
   supportIntro:

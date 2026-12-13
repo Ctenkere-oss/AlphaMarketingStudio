@@ -121,7 +121,7 @@ export default function AboutPage() {
               Prendre un rendez-vous
             </ButtonLink>
             <ButtonLink href={`mailto:${site.email}`} size="lg" variant="secondary">
-              M&apos;écrire directement
+              Nous écrire directement
             </ButtonLink>
           </div>
         </div>

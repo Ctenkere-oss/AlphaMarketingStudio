@@ -21,7 +21,7 @@ export default function NotFound() {
         </p>
         <h1 className="mt-6 text-display-2 text-bone">Cette page n&apos;existe pas</h1>
         <p className="mt-5 text-lead text-mist">
-          Un lien brisé, une adresse mal recopiée, ou une page que j&apos;ai retirée. Dans tous les
+          Un lien brisé, une adresse mal recopiée, ou une page que nous avons retirée. Dans tous les
           cas, ce n&apos;est pas de votre faute — et ça se répare en un clic.
         </p>
 
@@ -54,7 +54,7 @@ export default function NotFound() {
             Retour à l&apos;accueil
           </ButtonLink>
           <ButtonLink href="/contact" size="lg" variant="secondary">
-            M&apos;écrire
+            Nous écrire
           </ButtonLink>
         </div>
       </Container>

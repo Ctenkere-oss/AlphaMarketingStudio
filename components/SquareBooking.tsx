@@ -92,8 +92,8 @@ export function SquareBooking() {
             Afficher le calendrier
           </Button>
           <p className="mt-4 text-micro text-mute">
-            Vous préférez éviter ? Écrivez-moi à{" "}
-            <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink> et je vous propose deux
+            Vous préférez éviter ? Écrivez-nous à{" "}
+            <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink> et nous vous proposons deux
             ou trois créneaux.
           </p>
         </div>
@@ -130,8 +130,8 @@ export function SquareBooking() {
                 aria-hidden="true"
                 className="absolute top-[0.62em] left-0 size-1.5 rounded-full bg-accent"
               />
-              M&apos;écrire à <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink> — je
-              réponds sous {site.responseTime} avec deux ou trois créneaux.
+              Nous écrire à <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink> — nous
+              répondons sous {site.responseTime} avec deux ou trois créneaux.
             </li>
           </ul>
         </div>

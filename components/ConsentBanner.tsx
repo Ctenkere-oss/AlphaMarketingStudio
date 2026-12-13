@@ -42,7 +42,7 @@ export function ConsentBanner() {
         Témoins de mesure
       </h2>
       <p className="mt-2 text-small text-mist">
-        Je mesure quelles pages sont lues et lesquelles mènent à une demande de soumission. Rien
+        Nous mesurons quelles pages sont lues et lesquelles mènent à une demande de soumission. Rien
         n&apos;est déposé sans votre accord, et le site fonctionne pareil si vous refusez.{" "}
         <Link
           href="/politique-de-confidentialite"

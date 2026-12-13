@@ -36,9 +36,9 @@ export default async function ConfirmerPage({ searchParams }: Props) {
     return (
       <Cadre surtitre="Inscription" titre="La confirmation n'a pas abouti">
         <p>
-          Un problème de mon côté, pas du vôtre. Réessayez dans quelques minutes avec le même lien, ou
-          écrivez-moi à <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink> et je vous
-          ajoute à la main.
+          Un problème de notre côté, pas du vôtre. Réessayez dans quelques minutes avec le même lien, ou
+          écrivez-nous à <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink> et nous vous
+          ajoutons à la main.
         </p>
       </Cadre>
     );

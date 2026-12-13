@@ -36,7 +36,7 @@ export function Footer() {
               Une infolettre courte, deux fois par mois.
             </p>
             <p className="mt-5 text-small text-mist">
-              Ce que je vois passer dans les comptes publicitaires que je gère : ce qui coûte cher,
+              Ce que nous voyons passer dans les comptes publicitaires que nous gérons : ce qui coûte cher,
               ce qui fonctionne encore, ce qui a cessé de fonctionner. Rien à vendre dans neuf
               courriels sur dix.
             </p>

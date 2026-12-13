@@ -8,7 +8,7 @@ Bonjour,
 
 Dernier courriel de cette série. Après celui-ci, vous recevrez l'infolettre deux fois par mois, et rien d'autre.
 
-Voici ce que je propose, et c'est simple : une consultation gratuite.
+Voici ce que nous proposons, et c'est simple : une consultation gratuite.
 
 **Pendant l'appel, on regarde ensemble :**
 
@@ -21,7 +21,7 @@ Voici ce que je propose, et c'est simple : une consultation gratuite.
 
 **Ce que ce n'est pas :** une présentation de quarante minutes, une remise valable jusqu'à vendredi, ou une relance téléphonique. Si vous décidez de tout corriger vous-même, ou de le confier à quelqu'un d'autre, c'est parfaitement légitime.
 
-C'est gratuit parce que c'est la façon la plus honnête de savoir si on travaille bien ensemble : vous voyez comment je réfléchis, et je vois si je peux réellement vous aider.
+C'est gratuit parce que c'est la façon la plus honnête de savoir si on travaille bien ensemble : vous voyez comment nous réfléchissons, et nous voyons si nous pouvons réellement vous aider.
 
 **[→ Réserver ma consultation gratuite](https://alphamarketingstudio.ca/reservation)**
 

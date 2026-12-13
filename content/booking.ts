@@ -9,17 +9,17 @@ export const booking = {
   during: {
     title: "Ce qu'on fait pendant l'appel",
     items: [
-      "Vous me décrivez ce que vous vendez, à qui, et ce que vous avez déjà essayé.",
+      "Vous nous décrivez ce que vous vendez, à qui, et ce que vous avez déjà essayé.",
       "J'ouvre votre compte publicitaire, votre site, votre fiche Google ou vos outils actuels pendant qu'on se parle.",
-      "Je vous dis ce qui coûte de l'argent pour rien, et par quoi je commencerais.",
-      "Si je ne suis pas la bonne personne pour votre besoin, je vous le dis à ce moment-là.",
+      "Nous vous disons ce qui coûte de l'argent pour rien, et par quoi nous commencerions.",
+      "Si nous ne sommes pas le bon studio pour votre besoin, nous vous le disons à ce moment-là.",
     ],
   },
 
   prepare: {
     title: "Ce qu'il faut avoir sous la main",
     items: [
-      "Le nom exact de votre entreprise, pour que je retrouve votre fiche Google.",
+      "Le nom exact de votre entreprise, pour que nous retrouvions votre fiche Google.",
       "L'adresse de votre site, si vous en avez un.",
       "Une idée de ce que vous dépensez actuellement en publicité, même approximative.",
     ],
@@ -32,5 +32,5 @@ export const booking = {
 
   altTitle: "Vous préférez écrire ?",
   altBody:
-    "Le formulaire de contact demande les mêmes informations et je réponds sous 48 h ouvrables. L'appel sert surtout à ceux qui préfèrent parler.",
+    "Le formulaire de contact demande les mêmes informations et nous répondons sous 48 h ouvrables. L'appel sert surtout à ceux qui préfèrent parler.",
 } as const;

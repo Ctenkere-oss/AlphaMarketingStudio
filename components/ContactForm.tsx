@@ -84,7 +84,7 @@ export function ContactForm({ sujet }: { sujet?: CleSujet | null }) {
     } catch {
       setStatus("error");
       setFormError(
-        "La connexion au serveur a échoué. Vérifiez votre réseau et réessayez, ou écrivez-moi directement à l'adresse affichée à côté du formulaire.",
+        "La connexion au serveur a échoué. Vérifiez votre réseau et réessayez, ou écrivez-nous directement à l'adresse affichée à côté du formulaire.",
       );
     }
   }
@@ -139,7 +139,7 @@ export function ContactForm({ sujet }: { sujet?: CleSujet | null }) {
         defaultValue={sujet ? sujets[sujet].message : undefined}
         error={errors.message}
         placeholder="Ce que vous vendez, à qui, et ce que vous cherchez à régler. Quelques lignes suffisent."
-        hint="Ajoutez l'adresse de votre site si vous en avez un : je le regarde avant de répondre."
+        hint="Ajoutez l'adresse de votre site si vous en avez un : nous le regardons avant de répondre."
       />
 
       <CheckboxField
@@ -164,7 +164,7 @@ export function ContactForm({ sujet }: { sujet?: CleSujet | null }) {
           {status === "sending" ? "Envoi en cours…" : "Envoyer ma demande"}
         </Button>
         <p aria-live="polite" className="text-micro text-mute">
-          {status === "sending" ? "Un instant, je transmets votre message." : "Réponse sous 48 h."}
+          {status === "sending" ? "Un instant, nous transmettons votre message." : "Réponse sous 48 h."}
         </p>
       </div>
     </form>

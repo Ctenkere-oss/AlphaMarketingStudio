@@ -52,7 +52,7 @@ export function LegalPage({ doc, path }: { doc: LegalDoc; path: string }) {
         <hr />
 
         <p className="text-small">
-          Une question sur ce document ? Écrivez-moi à{" "}
+          Une question sur ce document ? Écrivez-nous à{" "}
           <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink>.
         </p>
       </div>

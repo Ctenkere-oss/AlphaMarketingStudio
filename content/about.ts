@@ -4,17 +4,17 @@ export const about = {
   metaTitle: "À propos — Ibrahima Sory Barry, fondateur du studio",
   metaDescription:
     "Ibrahima Sory Barry, fondateur d'Alpha Marketing Studio à Montréal. Certifié Meta, étudiant à HEC Montréal, responsable marketing chez Barry Avocat.",
-  h1: "Je monte vos campagnes moi-même",
+  h1: "Nous montons vos campagnes nous-mêmes",
   lead:
     "Alpha Marketing Studio est un studio d'une seule personne, à Montréal. Vous parlez à celui qui exécute, du premier appel jusqu'au rapport mensuel.",
 
   story: {
     heading: "Pourquoi ce studio existe",
     paragraphs: [
-      "J'ai lancé Alpha Marketing Studio en 2024 après avoir vu le même scénario se répéter : un propriétaire de PME qui dépense chaque mois en publicité sans savoir ce que ça lui rapporte, et qui n'ose pas poser la question parce qu'on lui répond avec des mots qu'il ne connaît pas.",
-      "Je suis certifié par Meta en gestion de médias sociaux et en marketing, et j'étudie la gestion marketing à HEC Montréal. Les deux servent à la même chose : savoir ce que la plateforme fait réellement de votre budget, et savoir le traduire en français à quelqu'un qui a une entreprise à faire tourner.",
-      "En parallèle du studio, je suis responsable du marketing chez Barry Avocat, un cabinet montréalais en droit de l'immigration et en droit des affaires. J'y suis depuis la fondation du cabinet : stratégie, réseaux sociaux, création de contenu, production vidéo et développement de la présence numérique. C'est un mandat qui m'oblige à tenir une cadence sur des années, pas sur trois semaines — et c'est ce qui a formé ma façon de travailler.",
-      "Ce cabinet a aussi fixé mon exigence sur le fond : rendre un sujet compliqué accessible, en donnant une information claire plutôt qu'un argumentaire. Ça vaut pour le droit de l'immigration comme pour la publicité Meta.",
+      "Ibrahima Sory Barry a lancé Alpha Marketing Studio en 2024 après avoir vu le même scénario se répéter : un propriétaire de PME qui dépense chaque mois en publicité sans savoir ce que ça lui rapporte, et qui n'ose pas poser la question parce qu'on lui répond avec des mots qu'il ne connaît pas.",
+      "Il est certifié par Meta en gestion de médias sociaux et en marketing, et étudie la gestion marketing à HEC Montréal. Les deux servent à la même chose : savoir ce que la plateforme fait réellement de votre budget, et savoir le traduire en français à quelqu'un qui a une entreprise à faire tourner.",
+      "En parallèle du studio, il est responsable du marketing chez Barry Avocat, un cabinet montréalais en droit de l'immigration et en droit des affaires. Il y est depuis la fondation du cabinet : stratégie, réseaux sociaux, création de contenu, production vidéo et développement de la présence numérique. C'est un mandat qui oblige à tenir une cadence sur des années, pas sur trois semaines — et c'est ce qui a formé notre façon de travailler.",
+      "Ce cabinet a aussi fixé notre exigence sur le fond : rendre un sujet compliqué accessible, en donnant une information claire plutôt qu'un argumentaire. Ça vaut pour le droit de l'immigration comme pour la publicité Meta.",
     ],
   },
 
@@ -22,33 +22,33 @@ export const about = {
     heading: "Ce qu'une grosse agence fait autrement",
     paragraphs: [
       "Dans une agence, le budget d'une PME de 1 500 $ par mois n'arrive pas sur le bureau du meilleur stratège. Il arrive chez un gestionnaire de compte, qui relaie vos questions à un exécutant que vous ne rencontrerez jamais. Une partie de ce que vous payez sert à faire tourner cette chaîne.",
-      "Ici, il n'y a pas de chaîne. La personne qui monte votre compte publicitaire est celle qui écrit vos créas, qui tourne vos vidéos, qui répond à vos courriels et qui vous explique votre rapport. Quand quelque chose ne fonctionne pas, vous le savez le jour où je le vois.",
-      "La contrepartie honnête : je prends un nombre limité de mandats à la fois, et il m'arrive de refuser du travail. Une agence de trente personnes ne vous dira jamais non.",
+      "Ici, il n'y a pas de chaîne. La personne qui monte votre compte publicitaire est celle qui écrit vos créas, qui tourne vos vidéos, qui répond à vos courriels et qui vous explique votre rapport. Quand quelque chose ne fonctionne pas, vous le savez le jour où nous le voyons.",
+      "La contrepartie honnête : nous prenons un nombre limité de mandats à la fois, et il nous arrive de refuser du travail. Une agence de trente personnes ne vous dira jamais non.",
     ],
   },
 
   principles: {
-    heading: "Ma façon de travailler",
+    heading: "Notre façon de travailler",
     items: [
       {
         title: "Vos comptes vous appartiennent",
         body:
-          "Compte publicitaire, gestionnaire d'entreprise, nom de domaine, fiche Google : tout est créé au nom de votre entreprise, avec votre courriel comme administrateur. J'y accède comme partenaire. Si on cesse de travailler ensemble, vous ne perdez rien.",
+          "Compte publicitaire, gestionnaire d'entreprise, nom de domaine, fiche Google : tout est créé au nom de votre entreprise, avec votre courriel comme administrateur. Nous y accédons comme partenaires. Si on cesse de travailler ensemble, vous ne perdez rien.",
       },
       {
         title: "Un rapport que vous pouvez lire",
         body:
-          "Chaque mois, en français : ce qui a été dépensé, ce que ça a rapporté, ce que je change et pourquoi. Vous avez accès aux mêmes tableaux de bord que moi, en tout temps, sans avoir à les demander.",
+          "Chaque mois, en français : ce qui a été dépensé, ce que ça a rapporté, ce que nous changeons et pourquoi. Vous avez accès aux mêmes tableaux de bord que nous, en tout temps, sans avoir à les demander.",
       },
       {
         title: "Aucun contrat à long terme",
         body:
-          "Les mandats fonctionnent au mois, avec trente jours de préavis de part et d'autre. Si les résultats ne suivent pas, vous n'avez pas besoin de ma permission pour arrêter.",
+          "Les mandats fonctionnent au mois, avec trente jours de préavis de part et d'autre. Si les résultats ne suivent pas, vous n'avez pas besoin de notre permission pour arrêter.",
       },
       {
-        title: "Je vous dis quand ce n'est pas pour moi",
+        title: "Nous vous disons quand ce n'est pas pour nous",
         body:
-          "Boutique en ligne complexe, campagnes Google Ads, refonte de marque : ce n'est pas mon terrain. Je préfère vous orienter vers quelqu'un de mieux placé plutôt que de livrer un compromis que vous paierez quand même.",
+          "Boutique en ligne complexe, campagnes Google Ads, refonte de marque : ce n'est pas notre terrain. Nous préférons vous orienter vers quelqu'un de mieux placé plutôt que de livrer un compromis que vous paierez quand même.",
       },
     ],
   },
@@ -65,6 +65,6 @@ export const about = {
   cta: {
     heading: "On se parle ?",
     body:
-      "Une consultation gratuite est la façon la plus simple de voir si on travaille bien ensemble. On regarde votre situation, je vous dis ce que je ferais à votre place, et vous décidez ensuite.",
+      "Une consultation gratuite est la façon la plus simple de voir si on travaille bien ensemble. On regarde votre situation, nous vous disons ce que nous ferions à votre place, et vous décidez ensuite.",
   },
 } as const;

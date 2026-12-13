@@ -3,7 +3,7 @@ import { site } from "./site";
 export const hero = {
   h1: "Des clients qui vous trouvent avant de trouver votre concurrent.",
   lead:
-    "Je gère des campagnes de publicité Meta pour les PME du Grand Montréal — c'est le cœur du métier. Sites web et réseaux sociaux viennent en appui, quand ils rendent la publicité moins chère.",
+    "Nous gérons des campagnes de publicité Meta pour les PME du Grand Montréal — c'est le cœur du métier. Sites web et réseaux sociaux viennent en appui, quand ils rendent la publicité moins chère.",
   ctaPrimary: { href: "/reservation", label: "Prendre un rendez-vous" },
   ctaSecondary: { href: "/services", label: "Voir les services" },
   guideLink: { href: "#guide", label: "Ou commencez par le guide gratuit" },
@@ -32,7 +32,7 @@ export const hero = {
 } as const;
 
 export const credibility = {
-  sectorsLabel: "Je travaille avec",
+  sectorsLabel: "Nous travaillons avec",
   note: "PME du Grand Montréal, de Laval à la Rive-Nord.",
   sectors: [
     "Cabinets d'avocats",
@@ -76,7 +76,7 @@ export const method = {
       name: "Consultation",
       duration: "Semaine 1",
       body:
-        "On regarde ensemble ce qui existe déjà : compte publicitaire, site, fiche Google, réseaux sociaux. Je vous dis ce qui coûte de l'argent pour rien et ce qui est récupérable. C'est gratuit, et sans engagement.",
+        "On regarde ensemble ce qui existe déjà : compte publicitaire, site, fiche Google, réseaux sociaux. Nous vous disons ce qui coûte de l'argent pour rien et ce qui est récupérable. C'est gratuit, et sans engagement.",
     },
     {
       name: "Stratégie",
@@ -94,7 +94,7 @@ export const method = {
       name: "Rapport",
       duration: "Chaque mois",
       body:
-        "Un rapport en français, lisible en cinq minutes : ce qui a été dépensé, ce que ça a rapporté, ce que je change le mois prochain et pourquoi. Vos comptes vous appartiennent, vous voyez les mêmes chiffres que moi en tout temps.",
+        "Un rapport en français, lisible en cinq minutes : ce qui a été dépensé, ce que ça a rapporté, ce que nous changeons le mois prochain et pourquoi. Vos comptes vous appartiennent, vous voyez les mêmes chiffres que nous en tout temps.",
     },
   ],
 } as const;

@@ -15,16 +15,16 @@ export const metadata: Metadata = buildMetadata({
 
 const steps = [
   {
-    title: "Je lis votre demande",
-    body: "Généralement le jour même. Si vous m'avez donné l'adresse de votre site, je le regarde avant de répondre.",
+    title: "Nous lisons votre demande",
+    body: "Généralement le jour même. Si vous nous avez donné l'adresse de votre site, nous le regardons avant de répondre.",
   },
   {
-    title: "Je vous réponds sous 48 h ouvrables",
+    title: "Nous vous répondons sous 48 h ouvrables",
     body: "Soit avec des questions précises, soit avec une proposition d'appel de vingt minutes. Jamais avec un courriel automatique de trois pages.",
   },
   {
     title: "On se parle",
-    body: "On regarde votre situation ensemble et je vous dis par quoi je commencerais. Si on va de l'avant, vous recevez une soumission écrite avant tout engagement.",
+    body: "On regarde votre situation ensemble et nous vous disons par quoi nous commencerions. Si on va de l'avant, vous recevez une soumission écrite avant tout engagement.",
   },
 ];
 
@@ -41,7 +41,7 @@ export default function MerciPage() {
         </p>
         <h1 className="mt-5 text-display-2 text-bone">Merci, c&apos;est bien arrivé</h1>
         <p className="mt-6 text-lead text-mist">
-          Votre message est dans ma boîte de réception. Voici exactement ce qui se passe maintenant,
+          Votre message est dans notre boîte de réception. Voici exactement ce qui se passe maintenant,
           pour que vous n&apos;ayez pas à vous demander si quelque chose s&apos;est perdu.
         </p>
 
@@ -63,7 +63,7 @@ export default function MerciPage() {
         </ol>
 
         <p className="mt-10 text-small text-mist">
-          Une urgence ou un oubli ? Écrivez-moi directement à{" "}
+          Une urgence ou un oubli ? Écrivez-nous directement à{" "}
           <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink>.
         </p>
 

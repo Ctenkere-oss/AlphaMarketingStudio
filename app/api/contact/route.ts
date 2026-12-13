@@ -17,7 +17,7 @@ export async function POST(request: Request) {
         ok: false,
         message: `Trop d'envois depuis cette connexion. Réessayez dans ${Math.ceil(
           limit.retryAfterSeconds / 60,
-        )} minutes, ou écrivez-moi directement.`,
+        )} minutes, ou écrivez-nous directement.`,
       },
       { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
     );
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         message:
-          "La vérification anti-robot n'a pas abouti. Rechargez la page et réessayez — ou écrivez-moi directement, ça marche toujours.",
+          "La vérification anti-robot n'a pas abouti. Rechargez la page et réessayez — ou écrivez-nous directement, ça marche toujours.",
       },
       { status: 400 },
     );
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         message:
-          "Le service d'envoi ne répond pas. Écrivez-moi directement à l'adresse affichée à côté du formulaire — je réponds sous 48 h.",
+          "Le service d'envoi ne répond pas. Écrivez-nous directement à l'adresse affichée à côté du formulaire — nous répondons sous 48 h.",
       },
       { status: 502 },
     );

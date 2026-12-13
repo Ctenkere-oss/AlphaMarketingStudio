@@ -35,8 +35,8 @@ export default async function DesabonnementPage({ searchParams }: Props) {
     return (
       <Cadre surtitre="Infolettre" titre="Le désabonnement n'a pas abouti">
         <p>
-          Un problème de mon côté. Réessayez dans quelques minutes, ou écrivez-moi à{" "}
-          <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink> : je vous retire de la
+          Un problème de notre côté. Réessayez dans quelques minutes, ou écrivez-nous à{" "}
+          <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink> : nous vous retirons de la
           liste à la main, dans les dix jours ouvrables que prévoit la loi, et en pratique bien avant.
         </p>
       </Cadre>

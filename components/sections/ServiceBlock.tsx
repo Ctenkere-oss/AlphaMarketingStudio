@@ -64,7 +64,7 @@ export function ServiceBlock({ service, featured }: { service: Service; featured
 
         <div className="grid gap-8 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <h4 className="text-small font-semibold text-bone">Ce que je livre</h4>
+            <h4 className="text-small font-semibold text-bone">Ce que nous livrons</h4>
             <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 sm:gap-x-8">
               {service.deliverables.map((item) => (
                 <li key={item} className="relative pl-5 text-small text-mist">
