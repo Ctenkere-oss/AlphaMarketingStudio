@@ -1,0 +1,312 @@
+import Link from "next/link";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { ButtonLink, TextLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { Section, SectionHeading } from "@/components/ui/Section";
+import { Accordion } from "@/components/ui/Accordion";
+import { agentsContact, type Etape, type Forfait, type Qa } from "@/content/agents";
+import { cn } from "@/lib/cn";
+
+/**
+ * Briques des pages des agents IA (ALFA, FLAIR). Elles reprennent les
+ * jetons, la typographie et les hooks de mouvement du reste du site :
+ * `data-reveal` sur les blocs, `data-split` sur les titres de section
+ * (via SectionHeading), jamais sur le h1, qui est l'élément LCP.
+ */
+
+type Lien = { href: string; label: string; variant?: "primary" | "secondary" };
+
+export function AgentHero({
+  trail,
+  nom,
+  acronyme,
+  acronymeFr,
+  titre,
+  promesse,
+  actions,
+}: {
+  trail: { name: string; path: string }[];
+  nom: string;
+  acronyme: string;
+  acronymeFr: string;
+  titre: string;
+  promesse: string;
+  actions: Lien[];
+}) {
+  return (
+    <div className="relative isolate overflow-hidden">
+      <div className="backdrop-halo opacity-60" aria-hidden="true" />
+      <Container className="relative z-10 pt-12 pb-10 lg:pb-14">
+        <Breadcrumbs trail={trail} />
+        <p className="flex items-center gap-3 text-small text-mute">
+          <span aria-hidden="true" className="h-px w-8 bg-accent" />
+          Agent IA · {nom}
+        </p>
+        <h1 className="mt-5 max-w-4xl text-display-2 text-bone">{titre}</h1>
+        <p className="mt-6 max-w-2xl text-lead text-mist">{promesse}</p>
+        <p className="mt-4 max-w-2xl text-small text-mute">
+          <strong className="font-semibold text-bone">{nom}</strong>, pour{" "}
+          <span lang="en">{acronyme}</span> : un {acronymeFr}.
+        </p>
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+          {actions.map((a) => (
+            <ButtonLink key={a.href} href={a.href} size="lg" variant={a.variant ?? "primary"}>
+              {a.label}
+            </ButtonLink>
+          ))}
+        </div>
+      </Container>
+    </div>
+  );
+}
+
+/** Étapes numérotées, en grille. */
+export function Etapes({ etapes, className }: { etapes: readonly Etape[]; className?: string }) {
+  return (
+    <ol className={cn("grid gap-px overflow-hidden rounded-frame border border-line bg-line sm:grid-cols-2 lg:grid-cols-3", className)}>
+      {etapes.map((etape, i) => (
+        <li
+          key={etape.titre}
+          data-reveal
+          data-reveal-delay={(i % 3) * 80}
+          className="flex flex-col bg-ink-raised p-6 sm:p-7"
+        >
+          <span
+            aria-hidden="true"
+            className="text-gradient font-display text-[2rem] leading-none font-bold"
+          >
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3 className="mt-5 font-display text-subtitle font-bold text-bone">{etape.titre}</h3>
+          <p className="mt-2 text-small text-mist">{etape.texte}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Grille de cartes titre + texte. */
+export function Cartes({
+  cartes,
+  colonnes = 3,
+}: {
+  cartes: readonly { titre: string; texte: string }[];
+  colonnes?: 2 | 3 | 4;
+}) {
+  return (
+    <ul
+      className={cn(
+        "grid gap-5 sm:grid-cols-2",
+        colonnes === 3 && "lg:grid-cols-3",
+        colonnes === 4 && "lg:grid-cols-4",
+      )}
+    >
+      {cartes.map((carte, i) => (
+        <li
+          key={carte.titre}
+          data-reveal
+          data-reveal-delay={(i % colonnes) * 70}
+          className="relative rounded-card border border-line bg-ink-raised p-6"
+        >
+          <span aria-hidden="true" className="absolute inset-x-6 top-0 h-px bg-accent/50" />
+          <h3 className="font-display text-subtitle font-bold text-bone">{carte.titre}</h3>
+          <p className="mt-2.5 text-small text-mist">{carte.texte}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Liste à puces dans le style du site. */
+export function Puces({ items, className }: { items: readonly string[]; className?: string }) {
+  return (
+    <ul className={cn("space-y-3", className)}>
+      {items.map((item) => (
+        <li key={item} className="relative pl-6 text-small text-mist">
+          <span
+            aria-hidden="true"
+            className="absolute top-[0.6em] left-0 size-1.5 rounded-full bg-accent"
+          />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const montant = (n: number) => `${n.toLocaleString("fr-CA")} $`;
+
+/** Carte d'abonnement. */
+export function CarteForfait({
+  forfait,
+  bouton,
+}: {
+  forfait: Forfait;
+  bouton: string;
+}) {
+  // TODO Stripe : quand `checkoutUrl` est rempli dans content/agents.ts,
+  // le bouton mène au paiement ; vide, au formulaire de contact pré-rempli.
+  const href = forfait.checkoutUrl || `/contact?plan=${forfait.cle}`;
+  const misEnAvant = Boolean(forfait.badge);
+
+  return (
+    <article
+      data-reveal
+      aria-labelledby={`forfait-${forfait.cle}`}
+      className={cn(
+        "relative flex flex-col overflow-hidden rounded-frame border p-7 sm:p-9",
+        misEnAvant ? "border-indigo/45 bg-ink-raised" : "border-line bg-ink-raised/60",
+      )}
+    >
+      {misEnAvant ? (
+        <>
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-accent" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-32 -right-20 h-72 w-72 rounded-full
+                       bg-[radial-gradient(circle,var(--color-violet)_0%,transparent_65%)] opacity-20"
+          />
+        </>
+      ) : null}
+
+      <div className="relative flex flex-wrap items-center gap-3">
+        <h3 id={`forfait-${forfait.cle}`} className="font-display text-title font-bold text-bone">
+          {forfait.nom}
+        </h3>
+        {forfait.badge ? (
+          <span className="rounded-full border border-indigo/45 bg-indigo/12 px-2.5 py-1 text-micro font-semibold text-link">
+            {forfait.badge}
+          </span>
+        ) : null}
+      </div>
+      <p className="relative mt-2 text-small text-mist">{forfait.resume}</p>
+
+      <p className="relative mt-7 flex items-baseline gap-2">
+        <span className="text-gradient font-display text-[clamp(2.6rem,2rem+2.4vw,3.6rem)] leading-none font-bold">
+          {montant(forfait.prix)}
+        </span>
+        <span className="text-small text-mist">/ mois, taxes en sus</span>
+      </p>
+
+      <Puces items={forfait.inclus} className="relative mt-7 flex-1 border-t border-line pt-7" />
+
+      <ButtonLink
+        href={href}
+        size="lg"
+        variant={misEnAvant ? "primary" : "secondary"}
+        className="relative mt-8 w-full"
+      >
+        {bouton}
+        <span className="sr-only"> — {forfait.nom}</span>
+      </ButtonLink>
+    </article>
+  );
+}
+
+/** FAQ : titre à gauche, accordéon à droite, comme sur l'accueil. */
+export function AgentFaq({ titre, items }: { titre: string; items: readonly Qa[] }) {
+  return (
+    <Section id="faq">
+      <div className="grid-12 gap-y-shelf">
+        <SectionHeading title={titre} className="col-span-12 lg:col-span-4" />
+        <div data-reveal className="col-span-12 lg:col-span-7 lg:col-start-6">
+          <Accordion
+            items={items.map((qa) => ({
+              question: qa.question,
+              answer: qa.reponse.map((p) => (
+                <p key={p} className="mt-0 mb-4 max-w-read last:mb-0">
+                  {p}
+                </p>
+              )),
+            }))}
+          />
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/** Coordonnées propres aux agents. */
+export function ContactAgents({ className }: { className?: string }) {
+  return (
+    <p className={cn("text-small text-mist", className)}>
+      Des questions ?{" "}
+      <TextLink href={`mailto:${agentsContact.email}`}>{agentsContact.email}</TextLink>
+      <span aria-hidden="true" className="px-2 text-mute">
+        ·
+      </span>
+      <TextLink href={`tel:${agentsContact.tel}`}>{agentsContact.phone}</TextLink>
+    </p>
+  );
+}
+
+/** Appel final, coordonnées et ligne « Construit avec ». */
+export function FinAgent({
+  titre,
+  texte,
+  bouton,
+  construitAvec,
+}: {
+  titre: string;
+  texte: string;
+  bouton: Lien;
+  construitAvec: string;
+}) {
+  return (
+    <Container as="section" className="py-section">
+      <div
+        data-reveal
+        className="relative overflow-hidden rounded-frame border border-line bg-ink-raised p-8 sm:p-12 lg:p-16"
+      >
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-accent" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-40 -left-24 h-[26rem] w-[26rem] rounded-full
+                     bg-[radial-gradient(circle,var(--color-indigo)_0%,transparent_65%)] opacity-20"
+        />
+        <div className="relative max-w-2xl">
+          <h2 className="text-display-2 text-bone">{titre}</h2>
+          <p className="mt-6 text-lead text-mist">{texte}</p>
+          <ButtonLink href={bouton.href} size="lg" className="mt-8">
+            {bouton.label}
+          </ButtonLink>
+          <ContactAgents className="mt-8" />
+          <p className="mt-6 border-t border-line pt-5 text-micro text-mute">{construitAvec}</p>
+        </div>
+      </div>
+    </Container>
+  );
+}
+
+/** Carte d'un agent, sur la page Services. Toute la carte est cliquable. */
+export function CarteAgent({
+  agent,
+}: {
+  agent: { slug: string; nom: string; acronyme: string; carte: string; prixCarte: string };
+}) {
+  return (
+    <article
+      data-reveal
+      data-cursor="Voir"
+      className="group relative flex flex-col overflow-hidden rounded-frame border border-line bg-ink-raised p-7 transition-colors hover:border-indigo/45 has-[a:focus-visible]:border-link sm:p-9"
+    >
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-accent/60" />
+      <p className="text-micro text-mute" lang="en">
+        {agent.acronyme}
+      </p>
+      <h3 className="mt-2 font-display text-[clamp(1.6rem,1.25rem+1.4vw,2.2rem)] leading-tight font-bold tracking-tight text-bone">
+        <Link
+          href={`/services/${agent.slug}`}
+          className="after:absolute after:inset-0 after:content-['']"
+        >
+          {agent.nom}
+        </Link>
+      </h3>
+      <p className="mt-4 flex-1 text-mist">{agent.carte}</p>
+      <p className="mt-6 border-t border-line pt-5 text-small text-bone">{agent.prixCarte}</p>
+      <p className="mt-3 text-small font-semibold text-link group-hover:underline">
+        Découvrir {agent.nom} <span aria-hidden="true">→</span>
+      </p>
+    </article>
+  );
+}

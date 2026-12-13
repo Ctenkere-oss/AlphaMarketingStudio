@@ -141,7 +141,7 @@ export const terms: LegalDoc = {
     {
       heading: "Nature des services",
       paragraphs: [
-        "Alpha Marketing Studio offre des services de gestion de publicités Meta, de gestion de contenu sur les réseaux sociaux, de création de sites web et de référencement local, principalement auprès de PME du Grand Montréal.",
+        "Alpha Marketing Studio offre des services de gestion de publicités Meta, de gestion de contenu sur les réseaux sociaux, de création de sites web et de référencement local, ainsi que deux agents d'intelligence artificielle : ALFA, pour la prospection entre entreprises, et FLAIR, pour la réception des appels et des messages. Ces services s'adressent principalement aux PME du Québec.",
         "Le contenu du site est informatif. Il ne constitue ni une offre contractuelle, ni un conseil juridique, comptable ou fiscal.",
       ],
     },
@@ -151,6 +151,7 @@ export const terms: LegalDoc = {
         `Le forfait de création de site web est affiché à ${site.pricing.website.label} et l'entretien mensuel à ${site.pricing.maintenance.label}. Ces montants sont en dollars canadiens et s'entendent avant les taxes applicables (TPS et TVQ). [[À VALIDER : indiquez si vous êtes inscrit aux fichiers de la TPS et de la TVQ, et si oui, ajoutez vos numéros d'inscription.]]`,
         "Ces prix couvrent exactement la portée décrite sur la page du service. Tout élément hors de cette portée fait l'objet d'une soumission écrite distincte, acceptée avant le début des travaux.",
         "Les mandats de gestion publicitaire et de contenu social sont établis sur soumission. Le budget publicitaire versé aux plateformes est payé directement par le client et ne fait pas partie des honoraires.",
+        "Les forfaits de l'agent ALFA sont des abonnements mensuels, avec un engagement minimal de trois mois, puis de mois en mois ; ils ne comportent pas de frais d'installation. L'agent FLAIR comporte des frais de mise en place payables une fois et des frais mensuels de gestion ; l'utilisation des plateformes de téléphonie et de messagerie (appels, textos, WhatsApp) est facturée en sus, au coût réel. Ces montants sont en dollars canadiens et s'entendent avant les taxes applicables.",
         "Les tarifs peuvent être modifiés en tout temps pour les nouveaux mandats. Un mandat en cours conserve les conditions acceptées au moment de sa signature.",
       ],
     },

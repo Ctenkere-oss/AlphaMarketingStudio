@@ -6,6 +6,8 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
+import { DeclarationFinale } from "@/components/layout/DeclarationFinale";
+import { agentsApercu } from "@/content/agents";
 
 /**
  * Pied de page traité comme la déclaration finale du site (§2.9).
@@ -15,8 +17,11 @@ import { NewsletterForm } from "@/components/ui/NewsletterForm";
  * change, et la section autonome disparaît des pages qui l'affichaient
  * pour éviter de le dire deux fois.
  *
- * Un seul lien social est affiché parce qu'un seul est renseigné —
- * TikTok et LinkedIn restent vides dans content/site.ts.
+ * Seuls les liens sociaux renseignés dans content/site.ts sont affichés :
+ * aujourd'hui Instagram, Facebook et LinkedIn ; TikTok reste vide.
+ *
+ * Les pages des agents IA ont leur propre appel final : la déclaration y
+ * est masquée (voir DeclarationFinale).
  */
 export function Footer() {
   const year = new Date().getFullYear();
@@ -32,30 +37,32 @@ export function Footer() {
 
       <Container className="py-section">
         {/* La déclaration finale. */}
-        <div className="grid-12">
-          <h2 data-reveal className="col-span-12 text-display-1 text-bone lg:col-span-10">
-            {finalCta.title}
-          </h2>
-          <p
-            data-reveal
-            className="col-span-12 mt-shelf max-w-read text-lead text-mist lg:col-span-6 lg:col-start-2"
-          >
-            {finalCta.body}
-          </p>
-          <div
-            data-reveal
-            className="col-span-12 mt-10 flex flex-col gap-4 sm:flex-row sm:items-center lg:col-start-2"
-          >
-            <ButtonLink href={finalCta.cta.href} size="lg">
-              {finalCta.cta.label}
-            </ButtonLink>
-            <TextLink href={finalCta.secondary.href} standalone>
-              {finalCta.secondary.label}
-            </TextLink>
+        <DeclarationFinale masquerSur={agentsApercu.agents.map((a) => `/services/${a.slug}`)}>
+          <div className="grid-12">
+            <h2 data-reveal className="col-span-12 text-display-1 text-bone lg:col-span-10">
+              {finalCta.title}
+            </h2>
+            <p
+              data-reveal
+              className="col-span-12 mt-shelf max-w-read text-lead text-mist lg:col-span-6 lg:col-start-2"
+            >
+              {finalCta.body}
+            </p>
+            <div
+              data-reveal
+              className="col-span-12 mt-10 flex flex-col gap-4 sm:flex-row sm:items-center lg:col-start-2"
+            >
+              <ButtonLink href={finalCta.cta.href} size="lg">
+                {finalCta.cta.label}
+              </ButtonLink>
+              <TextLink href={finalCta.secondary.href} standalone>
+                {finalCta.secondary.label}
+              </TextLink>
+            </div>
           </div>
-        </div>
 
-        <hr className="rule-gradient mt-shelf mb-shelf" />
+          <hr className="rule-gradient mt-shelf mb-shelf" />
+        </DeclarationFinale>
 
         <div className="grid-12 gap-y-shelf">
           <div className="col-span-12 max-w-read lg:col-span-4">

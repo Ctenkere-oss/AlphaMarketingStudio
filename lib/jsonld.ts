@@ -70,12 +70,26 @@ export function personSchema() {
   };
 }
 
+type Offre = { name?: string; price: number; currency: string; description?: string };
+
 export function serviceSchema(input: {
   name: string;
   description: string;
   path: string;
-  offer?: { price: number; currency: string; description?: string };
+  offer?: Offre;
+  /** Plusieurs offres pour un même service (les forfaits d'ALFA, par exemple). */
+  offers?: Offre[];
 }) {
+  const offre = (o: Offre) => ({
+    "@type": "Offer",
+    ...(o.name ? { name: o.name } : {}),
+    price: o.price,
+    priceCurrency: o.currency,
+    ...(o.description ? { description: o.description } : {}),
+    availability: "https://schema.org/InStock",
+  });
+  const toutes = [...(input.offer ? [input.offer] : []), ...(input.offers ?? [])];
+
   return {
     "@type": "Service",
     "@id": `${absoluteUrl(input.path)}/#service`,
@@ -84,17 +98,8 @@ export function serviceSchema(input: {
     url: absoluteUrl(input.path),
     provider: { "@id": ORG_ID },
     areaServed: site.areaServed.map((name) => ({ "@type": "City", name })),
-    ...(input.offer
-      ? {
-          offers: {
-            "@type": "Offer",
-            price: input.offer.price,
-            priceCurrency: input.offer.currency,
-            ...(input.offer.description ? { description: input.offer.description } : {}),
-            availability: "https://schema.org/InStock",
-          },
-        }
-      : {}),
+    ...(toutes.length === 1 ? { offers: offre(toutes[0]) } : {}),
+    ...(toutes.length > 1 ? { offers: toutes.map(offre) } : {}),
   };
 }
 

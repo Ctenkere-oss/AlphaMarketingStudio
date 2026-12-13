@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { CheckboxField, Honeypot, TextArea, TextField } from "@/components/ui/Field";
 import { Turnstile } from "@/components/Turnstile";
+import { sujets, type CleSujet } from "@/content/sujets";
 
 type Status = "idle" | "sending" | "error";
 
@@ -14,7 +15,7 @@ type Status = "idle" | "sending" | "error";
  * un formulaire qui demande un budget avant de dire bonjour fait fuir
  * exactement les gens qu'on veut rencontrer.
  */
-export function ContactForm() {
+export function ContactForm({ sujet }: { sujet?: CleSujet | null }) {
   const router = useRouter();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -33,6 +34,7 @@ export function ContactForm() {
       telephone: String(data.get("telephone") ?? ""),
       message: String(data.get("message") ?? ""),
       infolettre: data.get("infolettre") === "on",
+      ...(sujet ? { sujet } : {}),
       site_web_secondaire: String(data.get("site_web_secondaire") ?? ""),
       turnstileToken: token,
     };
@@ -91,6 +93,12 @@ export function ContactForm() {
     <form onSubmit={onSubmit} noValidate className="relative space-y-6">
       <Honeypot />
 
+      {sujet ? (
+        <p className="rounded-card border border-indigo/40 bg-indigo/10 px-4 py-3 text-small text-bone">
+          Votre demande concerne : <strong className="font-semibold">{sujets[sujet].libelle}</strong>
+        </p>
+      ) : null}
+
       <TextField
         label="Nom complet"
         name="nom"
@@ -128,6 +136,7 @@ export function ContactForm() {
         name="message"
         required
         rows={7}
+        defaultValue={sujet ? sujets[sujet].message : undefined}
         error={errors.message}
         placeholder="Ce que vous vendez, à qui, et ce que vous cherchez à régler. Quelques lignes suffisent."
         hint="Ajoutez l'adresse de votre site si vous en avez un : je le regarde avant de répondre."

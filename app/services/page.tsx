@@ -7,6 +7,8 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { ServiceBlock } from "@/components/sections/ServiceBlock";
 import { WebOffer } from "@/components/sections/WebOffer";
+import { CarteAgent } from "@/components/agents/Blocs";
+import { agentsApercu } from "@/content/agents";
 import { mainService, services, servicesPage, supportServices } from "@/content/services";
 import { site } from "@/content/site";
 
@@ -39,6 +41,13 @@ export default function ServicesPage() {
                     },
                   }
                 : {}),
+            }),
+          ),
+          ...agentsApercu.agents.map((agent) =>
+            serviceSchema({
+              name: `${agent.nom} — ${agent.acronyme}`,
+              description: agent.carte,
+              path: `/services/${agent.slug}`,
             }),
           ),
         ]}
@@ -82,6 +91,17 @@ export default function ServicesPage() {
         <p className="mt-16 max-w-2xl border-t border-line pt-8 text-small text-mute">
           {servicesPage.pricingNote}
         </p>
+
+        <h2 id="agents-ia" className="mt-24 flex scroll-mt-28 items-center gap-3 text-small text-mute">
+          <span aria-hidden="true" className="h-px w-8 bg-accent" />
+          {agentsApercu.label}
+        </h2>
+        <p className="mt-3 max-w-2xl text-mist">{agentsApercu.intro}</p>
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          {agentsApercu.agents.map((agent) => (
+            <CarteAgent key={agent.slug} agent={agent} />
+          ))}
+        </div>
       </Section>
 
       <WebOffer />

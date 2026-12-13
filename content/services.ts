@@ -336,9 +336,9 @@ export const servicesPage = {
   h1: "Un produit principal, trois services en appui",
   metaTitle: "Publicité Meta à Montréal — services d'Alpha Marketing",
   metaDescription:
-    "La gestion de publicités Meta pour PME du Grand Montréal, et les trois services qui la rendent moins chère : site web à 500 $, réseaux sociaux, SEO local.",
+    "Publicités Meta pour PME du Grand Montréal, trois services qui les rendent moins chères, et deux agents IA : prospection B2B et réceptionniste 24/7.",
   intro:
-    "Je vends une chose : la gestion de campagnes de publicité Meta. C'est là que je passe mes journées et c'est ce qui produit des résultats en semaines plutôt qu'en mois. Les trois autres services existent parce qu'ils rendent cette publicité moins chère — pas parce qu'il fallait remplir un catalogue.",
+    "Mon produit principal, c'est la gestion de campagnes de publicité Meta. C'est là que je passe mes journées et c'est ce qui produit des résultats en semaines plutôt qu'en mois. Les trois autres services existent parce qu'ils rendent cette publicité moins chère — pas parce qu'il fallait remplir un catalogue. À côté, le studio conçoit deux agents IA : l'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
   mainLabel: "Le produit",
   supportLabel: "Les services en appui",
   supportIntro:

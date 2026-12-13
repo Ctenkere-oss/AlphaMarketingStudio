@@ -8,6 +8,7 @@ import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { ContactForm } from "@/components/ContactForm";
 import { site } from "@/content/site";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { lireSujet, sujets } from "@/content/sujets";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contact — demandez votre audit gratuit, Montréal QC",
@@ -16,7 +17,14 @@ export const metadata: Metadata = buildMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+type Props = { searchParams: Promise<{ plan?: string; service?: string }> };
+
+export default async function ContactPage({ searchParams }: Props) {
+  // `/contact?plan=alfa-essentiel` ou `/contact?service=flair` : le sujet
+  // choisi sur une page d'agent. Hors liste blanche, la page reste la même.
+  const { plan, service } = await searchParams;
+  const sujet = lireSujet(plan) ?? lireSujet(service);
+
   return (
     <>
       <JsonLd
@@ -37,12 +45,21 @@ export default function ContactPage() {
               { name: "Contact", path: "/contact" },
             ]}
           />
-          <h1 className="max-w-2xl text-display-2 text-bone">Demandez votre audit gratuit</h1>
-          <p className="mt-6 max-w-2xl text-lead text-mist">
-            Décrivez votre entreprise en quelques lignes. Je regarde votre compte publicitaire,
-            votre site et votre fiche Google, puis je vous renvoie ce que j&apos;y trouve. Vous
-            gardez le document, que l&apos;on travaille ensemble ou non.
-          </p>
+          {sujet ? (
+            <>
+              <h1 className="max-w-2xl text-display-2 text-bone">{sujets[sujet].titre}</h1>
+              <p className="mt-6 max-w-2xl text-lead text-mist">{sujets[sujet].intro}</p>
+            </>
+          ) : (
+            <>
+              <h1 className="max-w-2xl text-display-2 text-bone">Demandez votre audit gratuit</h1>
+              <p className="mt-6 max-w-2xl text-lead text-mist">
+                Décrivez votre entreprise en quelques lignes. Je regarde votre compte publicitaire,
+                votre site et votre fiche Google, puis je vous renvoie ce que j&apos;y trouve. Vous
+                gardez le document, que l&apos;on travaille ensemble ou non.
+              </p>
+            </>
+          )}
           <p className="mt-3 max-w-2xl text-small text-mute">
             Une autre question, une demande de soumission, ou simplement envie de savoir si je peux
             aider ? Le même formulaire fait l&apos;affaire — il arrive directement dans ma boîte de
@@ -52,7 +69,9 @@ export default function ContactPage() {
       </div>
 
       <Container className="grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16 lg:py-16">
-        <ContactForm />
+        {/* La clé remonte le formulaire quand le sujet change : le message
+            pré-rempli suit le forfait choisi, même sans rechargement. */}
+        <ContactForm key={sujet ?? "general"} sujet={sujet} />
 
         <aside className="lg:sticky lg:top-28 lg:h-fit">
           <div className="mb-5 rounded-frame border border-line bg-ink-raised p-6">

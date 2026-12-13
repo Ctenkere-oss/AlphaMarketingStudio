@@ -37,6 +37,8 @@ export const contactSchema = z.object({
     .min(10, "Quelques mots de plus m'aideraient à préparer ma réponse.")
     .max(4000, "Ce message dépasse 4 000 caractères."),
   infolettre: z.boolean().default(false),
+  /** Forfait ou service pré-rempli par un lien (content/sujets.ts). Filtré par liste blanche. */
+  sujet: z.string().max(40).optional(),
   /**
    * Pot-de-miel : rempli seulement par un robot.
    *

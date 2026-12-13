@@ -15,6 +15,8 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { href: "/services/creation-site-web", label: "Création de site web" },
       { href: "/services/gestion-reseaux-sociaux", label: "Gestion des réseaux sociaux" },
       { href: "/services/seo-local", label: "SEO local" },
+      { href: "/services/alfa-prospection-b2b", label: "ALFA — prospection IA" },
+      { href: "/services/flair-receptionniste-ia", label: "FLAIR — réceptionniste IA" },
     ],
   },
   {

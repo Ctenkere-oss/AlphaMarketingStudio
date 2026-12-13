@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/content/site";
 import { services } from "@/content/services";
+import { agentsApercu } from "@/content/agents";
 import { allArticles } from "@/lib/blog";
 
 export const dynamic = "force-static";
@@ -19,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/conditions-utilisation"), changeFrequency: "yearly", priority: 0.2 },
   ] as const).map((page) => ({ ...page, lastModified: now }));
 
-  const servicePages: MetadataRoute.Sitemap = services.map((service) => ({
+  const servicePages: MetadataRoute.Sitemap = [...services, ...agentsApercu.agents].map((service) => ({
     url: absoluteUrl(`/services/${service.slug}`),
     lastModified: now,
     changeFrequency: "monthly",

@@ -150,6 +150,8 @@ Aucun texte visible n'est codé en dur dans un composant.
 | Menu de navigation, pied de page | `content/nav.ts` |
 | Accueil : accroche, problème, méthode, étude de cas, guide | `content/home.ts` |
 | Services : promesses, livrables, exclusions, pages complètes | `content/services.ts` |
+| Agents IA ALFA et FLAIR : pages, forfaits, prix, FAQ, liens Stripe | `content/agents.ts` |
+| Sujets pré-remplis du formulaire de contact (`?plan=`, `?service=`) | `content/sujets.ts` |
 | Questions de la FAQ | `content/faq.ts` |
 | Page À propos | `content/about.ts` |
 | Biographie, formation, certifications | `content/about.ts` et `content/site.ts` → `founder` |

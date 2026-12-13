@@ -164,6 +164,6 @@ export const finalCta = {
   title: "L'audit est gratuit et vous le gardez",
   body:
     "Envoyez-moi l'adresse de votre site et le nom de votre entreprise. Je regarde votre compte publicitaire, votre fiche Google et vos réseaux, puis je vous renvoie ce que je trouve. Si vous décidez de tout faire vous-même avec ce document, il est à vous.",
-  cta: { href: "/contact", label: "Demander mon audit" },
+  cta: { href: "/reservation", label: "Prendre rendez-vous maintenant" },
   secondary: { href: `mailto:${site.email}`, label: "Ou écrivez-moi directement" },
 } as const;

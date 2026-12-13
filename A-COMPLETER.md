@@ -111,6 +111,22 @@ L'infolettre passe par Microsoft 365 depuis le 13 décembre. Le site envoie seul
 
 ---
 
+## Agents IA (ALFA et FLAIR) — ajoutés le 13 décembre
+
+### Liens de paiement Stripe — ALFA
+
+`content/agents.ts` → champ `checkoutUrl` de chaque forfait (`alfa-essentiel`, `alfa-croissance`), marqué `TODO Stripe`.
+
+Vides aujourd'hui : les boutons « Commencer » mènent au formulaire de contact, forfait pré-rempli (`/contact?plan=alfa-essentiel`). Collez le lien Stripe Checkout de chaque forfait dans son champ : le bouton y mène aussitôt, sans autre changement. FLAIR n'a pas de paiement en ligne : ses boutons mènent toujours à `/contact?service=flair`.
+
+### Trois choses à confirmer sur les pages
+
+1. **FAQ de FLAIR — « Puis-je garder mon numéro actuel ? »** Votre description ne répondait pas à cette question. J'ai écrit que les appels peuvent être acheminés vers FLAIR depuis le numéro actuel, la façon de faire étant choisie avec le fournisseur pendant l'appel de découverte. Vérifiez que c'est bien ce que vous offrez (`content/agents.ts` → `flair.faq`).
+2. **Badge du forfait ALFA Croissance** : j'ai écrit « Recommandé » plutôt que « Le plus populaire ». Sans client encore, « populaire » serait une affirmation fausse. Remplacez le champ `badge` quand ce sera vrai.
+3. **Coordonnées.** Les pages des agents affichent info@alphamarketingstudio.ca et 514 887-8038. Le reste du site affiche encore alphamarketingstudio@outlook.com et aucun téléphone (`content/site.ts` → `email` et `phone`). Dites-moi si l'un doit remplacer l'autre partout.
+
+---
+
 ## Juridique — à faire relire
 
 > **Les textes légaux du site sont des gabarits sérieux, pas des avis juridiques.** Ils ont été rédigés pour une entreprise de services québécoise soumise à la Loi 25 et à la LCAP, mais ils doivent être relus par un professionnel du droit avant d'être considérés comme définitifs. Les quatre passages ci-dessous sont ceux où seul vous — ou votre avocat, ou votre comptable — pouvez trancher.

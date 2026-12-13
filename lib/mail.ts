@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { lireSujet, sujets } from "@/content/sujets";
 import { isGraphConfigured, sendGraphMail } from "./microsoft-graph";
 import type { ContactInput } from "./validation";
 
@@ -30,7 +31,13 @@ export async function sendContactEmail(input: ContactInput): Promise<boolean> {
     return false;
   }
 
+  // Seuls les sujets de la liste blanche passent : une valeur trafiquée
+  // dans l'adresse de la page n'arrive jamais dans le courriel.
+  const cle = lireSujet(input.sujet);
+  const sujet = cle ? sujets[cle].libelle : null;
+
   const rows: [string, string][] = [
+    ...(sujet ? ([["Sujet", sujet]] as [string, string][]) : []),
     ["Nom", input.nom],
     ["Courriel", input.courriel],
     ["Téléphone", input.telephone],
@@ -66,7 +73,7 @@ export async function sendContactEmail(input: ContactInput): Promise<boolean> {
     to: [process.env.CONTACT_TO_EMAIL || site.email],
     // Répondre depuis la boîte de réception écrit directement au prospect.
     replyTo: input.courriel,
-    subject: `Demande — ${input.nom}`,
+    subject: sujet ? `Demande — ${input.nom} — ${sujet}` : `Demande — ${input.nom}`,
     html,
   });
 }
