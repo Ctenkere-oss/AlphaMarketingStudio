@@ -84,7 +84,7 @@ export const privacy: LegalDoc = {
       list: [
         "Vercel — hébergement du site (États-Unis et réseau mondial).",
         "Brevo — envoi de l'infolettre et gestion des contacts (Union européenne).",
-        "Resend — acheminement des messages du formulaire de contact (États-Unis).",
+        "Microsoft (Microsoft 365) — acheminement des messages du formulaire de contact ([[À VALIDER : région de stockage de votre locataire, visible dans le centre d'administration Microsoft 365 → Paramètres → Paramètres de l'organisation → Profil de l'organisation → Emplacement des données]]).",
         "Cloudflare — vérification anti-robot Turnstile, sans témoin de suivi (réseau mondial).",
         "Square (Block, Inc.) — calendrier de prise de rendez-vous sur la page Réservation, chargé uniquement après que vous avez cliqué pour l'afficher (États-Unis).",
         "Google Analytics 4 et Meta (pixel) — mesure d'audience, uniquement après votre consentement (États-Unis).",

@@ -100,7 +100,7 @@ Voir `.env.example`. Sans elles, le site fonctionne mais **l'infolettre et le fo
 |---|---|
 | `BREVO_API_KEY`, `BREVO_LIST_ID` | app.brevo.com → Settings → API keys |
 | `BREVO_DOI_TEMPLATE_ID`, `BREVO_DOI_REDIRECT_URL` | Brevo → Campagnes → Modèles |
-| `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` | resend.com → API keys, après vérification du domaine |
+| `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MS_SENDER` | Microsoft 365 et Entra — pas à pas dans `README.md` § Courriels — Microsoft 365 |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | dash.cloudflare.com → Turnstile |
 | `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID` | Facultatif — chargés seulement après consentement |
 

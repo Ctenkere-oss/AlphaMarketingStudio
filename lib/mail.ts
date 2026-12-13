@@ -1,11 +1,14 @@
-import { Resend } from "resend";
 import { site } from "@/content/site";
+import { isGraphConfigured, sendGraphMail } from "./microsoft-graph";
 import type { ContactInput } from "./validation";
 
 /**
- * Envoi du formulaire de contact par Resend.
- * La clé d'API ne quitte jamais le serveur : le formulaire passe par
+ * Envoi du formulaire de contact par Microsoft 365 (voir microsoft-graph.ts).
+ * Les identifiants ne quittent jamais le serveur : le formulaire passe par
  * un Route Handler, jamais par un appel direct depuis le navigateur.
+ *
+ * Destinataire : `CONTACT_TO_EMAIL` si elle est définie, sinon l'adresse
+ * publique du site. Répondre au courriel reçu écrit directement au prospect.
  */
 
 const escapeHtml = (value: string) =>
@@ -19,12 +22,9 @@ const escapeHtml = (value: string) =>
 const telLink = (value: string) => value.replace(/[^\d+]/g, "");
 
 export async function sendContactEmail(input: ContactInput): Promise<boolean> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.CONTACT_FROM_EMAIL;
-
-  if (!apiKey || !from) {
+  if (!isGraphConfigured()) {
     console.warn(
-      "[contact] RESEND_API_KEY ou CONTACT_FROM_EMAIL absent — message reçu mais non expédié :",
+      "[contact] identifiants Microsoft 365 absents (MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET, MS_SENDER) — message reçu mais non expédié :",
       { nom: input.nom, courriel: input.courriel },
     );
     return false;
@@ -62,32 +62,11 @@ export async function sendContactEmail(input: ContactInput): Promise<boolean> {
       )}</p>
     </div>`;
 
-  const text = [
-    ...rows.map(([key, value]) => `${key} : ${value}`),
-    "",
-    "Demande :",
-    input.message,
-  ].join("\n");
-
-  try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from,
-      to: site.email,
-      // Répondre depuis la boîte de réception écrit directement au prospect.
-      replyTo: input.courriel,
-      subject: `Demande — ${input.nom}`,
-      html,
-      text,
-    });
-
-    if (error) {
-      console.error("[contact] Resend a refusé l'envoi", error);
-      return false;
-    }
-    return true;
-  } catch (error) {
-    console.error("[contact] échec de l'envoi", error);
-    return false;
-  }
+  return sendGraphMail({
+    to: [process.env.CONTACT_TO_EMAIL || site.email],
+    // Répondre depuis la boîte de réception écrit directement au prospect.
+    replyTo: input.courriel,
+    subject: `Demande — ${input.nom}`,
+    html,
+  });
 }

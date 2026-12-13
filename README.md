@@ -44,14 +44,43 @@ Toutes documentées dans [`.env.example`](./.env.example). En production, saisis
 | `BREVO_LIST_ID` | Infolettre | Identifiant numérique de la liste |
 | `BREVO_DOI_TEMPLATE_ID` | Infolettre | Modèle de courriel de double opt-in |
 | `BREVO_DOI_REDIRECT_URL` | Infolettre | Page d'arrivée après confirmation |
-| `RESEND_API_KEY` | Contact | Clé d'API Resend |
-| `CONTACT_FROM_EMAIL` | Contact | Expéditeur, sur un domaine vérifié chez Resend |
+| `MS_TENANT_ID` | Contact | Identifiant du locataire Microsoft 365 |
+| `MS_CLIENT_ID` | Contact | Identifiant de l'application inscrite dans Entra |
+| `MS_CLIENT_SECRET` | Contact | Secret client de cette application |
+| `MS_SENDER` | Contact | Boîte qui expédie, dans votre locataire |
+| `CONTACT_TO_EMAIL` | Facultatif | Où arrivent les demandes (par défaut : l'adresse publique du site) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Recommandé | Clé publique Cloudflare Turnstile |
 | `TURNSTILE_SECRET_KEY` | Recommandé | Clé secrète Turnstile |
 | `NEXT_PUBLIC_GA_ID` | Facultatif | Google Analytics 4 |
 | `NEXT_PUBLIC_META_PIXEL_ID` | Facultatif | Pixel Meta |
 
 > Les scripts de mesure ne sont chargés **qu'après** acceptation de la bannière de consentement. Avant ça, aucun témoin non essentiel n'est déposé (Loi 25).
+
+### Courriels — Microsoft 365
+
+Le formulaire de contact envoie par **Microsoft Graph**, l'API officielle de Microsoft 365. Le site s'authentifie comme une application de votre locataire : aucun mot de passe de boîte n'est stocké. Le code est dans `lib/microsoft-graph.ts`.
+
+> Ces étapes ont été écrites sans accès à la documentation de Microsoft depuis l'environnement de développement. L'étape 4 se termine par une commande de test : si elle répond que l'application est autorisée sur la bonne boîte, le reste est en ordre.
+
+1. **Le domaine.** `alphamarketingstudio.ca` doit être ajouté et vérifié dans le centre d'administration Microsoft 365 (**Paramètres → Domaines**).
+2. **La boîte d'envoi.** Centre d'administration → **Équipes et groupes → Boîtes aux lettres partagées** → créez `site@alphamarketingstudio.ca`. Une boîte partagée sert à envoyer, pas à se connecter. → `MS_SENDER`
+3. **L'application.** [entra.microsoft.com](https://entra.microsoft.com) → **Applications → Inscriptions d'applications → Nouvelle inscription**. Nom : « Site web Alpha Marketing Studio », comptes de cet annuaire uniquement.
+   - Page **Vue d'ensemble** : *ID d'application (client)* → `MS_CLIENT_ID`, *ID de l'annuaire (locataire)* → `MS_TENANT_ID`.
+   - **Certificats et secrets → Nouveau secret client** : copiez la *valeur* tout de suite, elle ne s'affiche qu'une fois → `MS_CLIENT_SECRET`. **Notez la date d'expiration** : ce jour-là, le formulaire cesse d'envoyer, et le journal du serveur affiche `AADSTS7000222`.
+   - **N'ajoutez pas** la permission `Mail.Send` dans *Autorisations d'API*. Accordée là, elle vaut pour **toutes** les boîtes de votre locataire : quiconque obtiendrait le secret pourrait écrire au nom de n'importe lequel de vos comptes. L'étape 4 l'accorde sur la seule boîte du site.
+4. **Restreindre l'application à la boîte du site** (Exchange Online PowerShell). L'*ID d'objet* demandé est celui de **Applications d'entreprise** → votre application, pas celui de la page d'inscription.
+
+   ```powershell
+   Connect-ExchangeOnline
+   New-ServicePrincipal -AppId <MS_CLIENT_ID> -ObjectId <ID d'objet> -DisplayName "Site web Alpha Marketing Studio"
+   New-ManagementScope -Name "Boite du site" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'site@alphamarketingstudio.ca'"
+   New-ManagementRoleAssignment -App <MS_CLIENT_ID> -Role "Application Mail.Send" -CustomResourceScope "Boite du site"
+
+   # Vérification : doit répondre « InScope : True » pour la boîte du site…
+   Test-ServicePrincipalAuthorization -Identity <MS_CLIENT_ID> -Resource site@alphamarketingstudio.ca
+   # … et « False » pour n'importe quelle autre boîte.
+   ```
+5. Saisissez les quatre variables dans Vercel, plus `CONTACT_TO_EMAIL` si les demandes doivent arriver ailleurs qu'à l'adresse publique du site.
 
 ---
 
@@ -158,7 +187,7 @@ Le tunnel est complet et fonctionnel — il ne manque que le fichier.
 
 ```
 app/                    Routes (App Router)
-  api/contact/          Envoi du formulaire — Resend, Turnstile, limitation de débit
+  api/contact/          Envoi du formulaire — Microsoft 365, Turnstile, limitation de débit
   api/subscribe/        Inscription à l'infolettre
   reservation/          Calendrier Square, chargé après consentement
   services/[slug]/      Quatre pages enfants, générées depuis content/services.ts
