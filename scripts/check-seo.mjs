@@ -19,6 +19,7 @@ const paths = [
   "/services/publicite-meta",
   "/services/creation-site-web",
   "/services/gestion-reseaux-sociaux",
+  "/services/tournage-video-marketing",
   "/services/seo-local",
   "/services/alfa-prospection-b2b",
   "/services/flair-receptionniste-ia",

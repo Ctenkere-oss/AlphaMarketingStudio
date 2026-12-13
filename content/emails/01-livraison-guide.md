@@ -12,7 +12,7 @@ Merci d'avoir confirmé votre inscription. Voici le guide :
 
 Il fait une douzaine de pages. Six des sept erreurs se corrigent en moins d'une heure, sans ajouter un dollar à votre budget. Commencez par la troisième, c'est celle qui revient le plus souvent.
 
-Deux mots sur qui vous écrit : Alpha Marketing Studio, le studio fondé par Ibrahima Sory Barry. Nous gérons des campagnes de publicité Meta pour des PME du Grand Montréal — cabinets professionnels, commerces, entreprises de services. Le studio travaille sans intermédiaire : le compte publicitaire, les créas et les réponses à vos courriels sont faits au même endroit.
+Deux mots sur qui vous écrit : Alpha Marketing Studio, le studio fondé par Ibrahima Sory Barry. Nous gérons des campagnes de publicité Meta pour des PME du Grand Montréal — cabinets professionnels, commerces, entreprises de services. Le studio travaille sans intermédiaire : le compte publicitaire, les campagnes et les réponses à vos courriels sont faits au même endroit.
 
 Vous recevrez ensuite l'infolettre deux fois par mois. Si ça ne vous intéresse pas, le lien « Se désabonner » en bas de ce courriel vous retire de la liste, sans question.
 

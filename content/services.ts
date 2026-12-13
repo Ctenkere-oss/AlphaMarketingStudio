@@ -1,9 +1,14 @@
 import { site } from "./site";
+import { tarifsMeta, tarifsReseaux, tarifsTournage } from "./tarifs";
 
 export type ServiceSection = {
   heading: string;
   paragraphs?: string[];
   list?: { term?: string; text: string }[];
+  /** Liste numérotée plutôt qu'à puces (étapes). */
+  ordered?: boolean;
+  /** Paragraphe final avec un lien interne. */
+  link?: { before?: string; label: string; href: string };
 };
 
 export type Service = {
@@ -44,29 +49,28 @@ export const services: Service[] = [
     h1: "Gestion de publicités Meta pour les PME de Montréal",
     metaTitle: "Publicité Facebook et Instagram à Montréal pour PME",
     metaDescription:
-      "Gestion de campagnes Facebook et Instagram pour PME du Grand Montréal : structure de compte, créas testées en continu, optimisation au coût d'acquisition réel.",
+      "Gestion de campagnes Facebook et Instagram pour PME du Grand Montréal : structure de compte, tests en continu, optimisation au coût d'acquisition réel.",
     promise:
-      "Structurer le compte, produire les créas, tester sans arrêt, et juger chaque publicité sur le coût réel d'un client — pas sur le coût d'un clic.",
+      "Structurer le compte, tester sans arrêt, et juger chaque publicité sur le coût réel d'un client — pas sur le coût d'un clic.",
     forWhom:
       "PME qui ont déjà essayé de « booster une publication » et qui veulent savoir ce qu'un client leur coûte vraiment.",
     deliverables: [
       "Montage ou reconstruction complète du compte publicitaire et du gestionnaire d'entreprise",
       "Installation du pixel Meta et de l'API de conversions, avec vérification des événements",
-      "Production de 8 à 12 créas par mois : vidéo courte, image, texte",
-      "Tests d'audiences et d'accroches en continu, arrêt rapide de ce qui ne performe pas",
+      "Tests d'audiences en continu, arrêt rapide de ce qui ne performe pas",
       "Rapport mensuel avec le coût par résultat, et non seulement la portée",
     ],
     measure: [
       "Coût par demande de soumission, par appel ou par vente — selon votre objectif",
       "Nombre de résultats livrés par tranche de 1 000 $ investis",
-      "Taux de rétention des créas : combien survivent au-delà de dix jours",
+      "Durée de vie des publicités : combien tiennent au-delà de dix jours",
     ],
     excluded: [
       "Google Ads et LinkedIn Ads : ce n'est pas notre terrain, nous vous dirons vers qui aller",
       "Le budget publicitaire lui-même, qui est payé directement à Meta depuis votre carte",
-      "La production d'un tournage de type studio avec équipe, éclairage et comédiens",
+      "Le tournage des vidéos : voyez l'offre Tournage vidéo + marketing",
     ],
-    price: "Sur soumission, selon le budget publicitaire et le volume de créas.",
+    price: tarifsMeta.carte,
     intro: [
       "La publicité Meta est la seule ligne de notre offre où nous passons du temps tous les jours. Facebook et Instagram restent, pour une PME du Grand Montréal, la façon la moins chère d'atteindre des gens qui n'ont jamais entendu parler de vous et de les amener à poser un geste dans la même semaine.",
       "Le problème n'est presque jamais la plateforme. Il est dans la façon dont le compte est monté et dans ce qu'on lui demande d'optimiser. Un compte qui court après des clics livrera des clics. Un compte configuré pour livrer des demandes de soumission livrera des demandes de soumission, souvent avec le même budget.",
@@ -75,7 +79,7 @@ export const services: Service[] = [
       {
         heading: "Ce qui ne va pas dans la plupart des comptes que nous ouvrons",
         paragraphs: [
-          "Quand un propriétaire de PME nous donne accès à son gestionnaire d'entreprise, nous retrouvons presque toujours les mêmes quatre choses. Un objectif de campagne réglé sur l'engagement ou le trafic, parce que c'est ce que la plateforme propose par défaut quand on clique sur « Booster ». Le pixel installé mais aucun événement de conversion configuré, donc l'algorithme n'a aucune idée de ce qui compte comme un succès. Huit ensembles de publicités qui se partagent 600 $ par mois, ce qui empêche chacun d'accumuler assez de données pour sortir de la phase d'apprentissage. Et une seule créa, en ligne depuis quatre mois, qui a épuisé son audience.",
+          "Quand un propriétaire de PME nous donne accès à son gestionnaire d'entreprise, nous retrouvons presque toujours les mêmes quatre choses. Un objectif de campagne réglé sur l'engagement ou le trafic, parce que c'est ce que la plateforme propose par défaut quand on clique sur « Booster ». Le pixel installé mais aucun événement de conversion configuré, donc l'algorithme n'a aucune idée de ce qui compte comme un succès. Huit ensembles de publicités qui se partagent 600 $ par mois, ce qui empêche chacun d'accumuler assez de données pour sortir de la phase d'apprentissage. Et une seule publicité, en ligne depuis quatre mois, qui a épuisé son audience.",
           "Aucun de ces problèmes ne demande plus d'argent pour être réglé. Ils demandent que quelqu'un ouvre le compte et remette les choses dans le bon ordre.",
         ],
       },
@@ -87,11 +91,16 @@ export const services: Service[] = [
         ],
       },
       {
-        heading: "Les créas font le gros du travail",
+        heading: "Le contenu de vos publicités",
         paragraphs: [
-          "À budget égal, l'écart de performance entre deux comptes vient presque entièrement des créas. C'est pour ça que la production fait partie du mandat plutôt que d'être facturée à part : nous produisons huit à douze créas par mois, majoritairement de la vidéo verticale de quinze à trente secondes, tournée dans votre commerce ou votre bureau.",
-          "Chaque créa teste un angle, pas une couleur de bouton. Le prix affiché contre le problème évité. Le témoignage contre la démonstration. La question posée en ouverture contre l'affirmation. Les publicités qui ne trouvent pas leur public sont retirées rapidement, et leur budget va à celles qui tiennent. C'est un travail d'élimination, pas de perfection : on ne devine pas d'avance laquelle va gagner, on la trouve.",
+          "Les médias utilisés dans vos publicités sont fournis par vous : au minimum les vidéos, et vos photos si vous en avez. Nous travaillons avec le nombre de vidéos que vous nous remettez.",
+          "Le montage peut être fait par notre équipe. Son prix dépend du nombre de médias fournis, et nous en convenons avec vous avant le début du mandat.",
         ],
+        link: {
+          before: "Vous n'avez pas de vidéos ?",
+          label: "Voyez notre offre Tournage vidéo + marketing.",
+          href: "/services/tournage-video-marketing",
+        },
       },
       {
         heading: "Ce que vous voyez chaque mois",
@@ -109,7 +118,7 @@ export const services: Service[] = [
       },
     ],
     closing:
-      "Réservez une consultation gratuite : on ouvre votre compte publicitaire ensemble, et nous vous disons ce que nous y voyons, sans engagement.",
+      "Réservez une consultation gratuite : vous nous parlez de votre entreprise et de vos objectifs, et nous vous expliquons comment nous travaillerions, sans engagement.",
   },
   {
     slug: "creation-site-web",
@@ -118,7 +127,7 @@ export const services: Service[] = [
     h1: `Création de site web pour PME à ${site.pricing.website.label}`,
     metaTitle: "Site web pour PME à Montréal : 500 $, prêt en 5 jours",
     metaDescription:
-      "Site web pour PME à Montréal : 500 $ forfaitaire, prêt 5 jours ouvrables après vos réponses, entretien 75 $/mois. Ce qui est inclus, ce qui ne l'est pas.",
+      "Site web pour PME à Montréal : 500 $ forfaitaire, prêt 5 jours ouvrables après vos réponses, entretien dès 75 $/mois. Ce qui est inclus, ce qui ne l'est pas.",
     promise:
       "Un site qui charge vite, se lit au téléphone et donne envie d'appeler. Vous voyez une première version avant de payer quoi que ce soit.",
     forWhom:
@@ -130,7 +139,7 @@ export const services: Service[] = [
       "Adapté au téléphone en premier, puis à la tablette et à l'ordinateur",
       "Fiche Google Entreprise créée ou nettoyée, reliée au site",
       "Formulaire de contact fonctionnel qui arrive dans votre boîte courriel",
-      "Mise en ligne, certificat de sécurité, et remise des accès",
+      "Mise en ligne, configuration de l'hébergement et du certificat de sécurité, remise des accès",
     ],
     measure: [
       "La première version est prête 5 jours ouvrables après réception de vos réponses",
@@ -141,9 +150,10 @@ export const services: Service[] = [
       "La boutique en ligne avec paiement, panier et gestion d'inventaire",
       "Le système de réservation ou de prise de rendez-vous sur mesure",
       "La séance photo professionnelle et la production vidéo",
+      "Les frais d'hébergement, de nom de domaine et de tout service propre au site, payés directement par vous",
       "La rédaction de dizaines de pages de contenu SEO — c'est un mandat distinct",
     ],
-    price: `${site.pricing.website.label} forfaitaire, puis ${site.pricing.maintenance.label} par mois pour l'entretien.`,
+    price: `${site.pricing.website.label} forfaitaire. Entretien facultatif à partir de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}). Hébergement et frais propres au site à votre charge.`,
     intro: [
       `Un site web à ${site.pricing.website.label} pour une entreprise, ça fait lever un sourcil. C'est normal : la même chose se facture couramment entre 3 000 $ et 8 000 $ à Montréal. La page qui suit explique exactement ce que vous obtenez pour ce prix, ce que vous n'obtenez pas, et pourquoi ce prix est possible sans que le résultat soit bâclé.`,
       "L'offre existe parce que nous rencontrons trop de PME qui n'ont pas de site du tout. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort là. Pendant ce temps, leurs clients cherchent leur nom sur Google et tombent sur une fiche Facebook incomplète.",
@@ -170,17 +180,19 @@ export const services: Service[] = [
         ],
       },
       {
-        heading: `Ce que couvre l'entretien à ${site.pricing.maintenance.label} par mois`,
+        heading: `Ce que couvre l'entretien, à partir de ${site.pricing.maintenance.label} par mois`,
         list: [
-          { text: "Hébergement et certificat de sécurité" },
-          { text: "Renouvellement du nom de domaine" },
+          { text: "Surveillance du certificat de sécurité" },
+          { text: "Rappel du renouvellement du nom de domaine" },
           { text: "Mises à jour techniques et correctifs de sécurité" },
           { text: "Sauvegardes automatiques, restauration incluse si quelque chose casse" },
           { text: "Petites modifications : heures d'ouverture, prix, coordonnées, ajout d'un service" },
           { text: "Surveillance de la disponibilité du site" },
         ],
         paragraphs: [
-          "L'entretien n'est pas obligatoire. Vous pouvez repartir avec le site et l'héberger vous-même : nous vous remettons les fichiers et les accès. La plupart des clients préfèrent ne pas y penser, et c'est exactement ce que ce montant achète.",
+          `Le tarif de base est de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}). Il peut augmenter selon ${site.pricing.maintenance.criteres}. Vous connaissez le montant exact avant de vous engager.`,
+          "Les frais d'hébergement, de nom de domaine et de tout service lié au site lui-même sont à votre charge, payés directement aux fournisseurs. Les 500 $ couvrent la conception, la rédaction, la mise en place du site et la configuration de l'hébergement.",
+          "L'entretien n'est pas obligatoire. Vous pouvez gérer le site vous-même : nous vous remettons les fichiers et les accès. La plupart des clients préfèrent ne pas y penser, et c'est exactement ce que ce montant achète.",
         ],
       },
       {
@@ -201,17 +213,17 @@ export const services: Service[] = [
     h1: "Gestion de contenu Instagram et TikTok à Montréal",
     metaTitle: "Gestion de réseaux sociaux à Montréal : Instagram, TikTok",
     metaDescription:
-      "Ligne éditoriale, calendrier et production de vidéos courtes pour Instagram et TikTok. Publication régulière pour les PME et professionnels du Grand Montréal.",
+      "Ligne éditoriale, calendrier, publication et gestion de vos pages Instagram, Facebook et TikTok, à partir de 349 $ par mois, pour les PME du Grand Montréal.",
     promise:
-      "Une ligne éditoriale tenue dans la durée, des vidéos courtes tournées et montées, et une publication qui ne s'arrête pas au bout de trois semaines.",
+      "Une ligne éditoriale tenue dans la durée, vos vidéos et vos photos publiées avec régularité, et une présence qui ne s'arrête pas au bout de trois semaines.",
     forWhom:
       "Professionnels et commerces dont les clients se renseignent en ligne avant d'appeler : avocats, cliniques, restaurants, services.",
     deliverables: [
       "Ligne éditoriale écrite : à qui on parle, de quoi on parle, sur quel ton",
       "Calendrier mensuel approuvé d'avance, aucune surprise",
-      "Tournage et montage de vidéos courtes, sous-titres inclus",
-      "Publication et programmation sur Instagram et TikTok",
-      "Réponses aux commentaires et tri des messages privés qui sentent le client",
+      "Rédaction des descriptions, optimisées pour la recherche",
+      "Planification et publication sur Instagram, Facebook et TikTok",
+      "Avec la gestion complète : réponses aux commentaires et aux messages, et gestion de vos pages",
     ],
     measure: [
       "Régularité tenue : le nombre de publications prévues est le nombre de publications faites",
@@ -221,11 +233,12 @@ export const services: Service[] = [
     excluded: [
       "La croissance achetée : aucun abonné payé, aucun échange de suivis",
       "La gestion de LinkedIn, X ou Pinterest",
+      "Le tournage et le montage des vidéos : voyez l'offre Tournage vidéo + marketing",
       "Les promesses de nombres d'abonnés — personne ne peut les garantir honnêtement",
     ],
-    price: "Sur soumission, selon le nombre de publications et de tournages par mois.",
+    price: tarifsReseaux.carte,
     intro: [
-      "Le contenu organique n'est pas là pour faire joli. Il fait deux choses très concrètes : il rassure la personne qui vérifie votre profil avant de vous appeler, et il produit les vidéos que la publicité utilisera ensuite.",
+      "Le contenu organique n'est pas là pour faire joli. Il fait deux choses très concrètes : il rassure la personne qui vérifie votre profil avant de vous appeler, et il fournit les vidéos que la publicité pourra utiliser ensuite.",
       "C'est aussi le levier le plus souvent abandonné, parce qu'il demande de la constance plutôt que du talent. Trois publications enthousiastes en janvier puis plus rien jusqu'en mai, c'est pire que rien : un visiteur qui tombe sur un profil endormi en tire des conclusions sur l'entreprise.",
     ],
     sections: [
@@ -237,17 +250,22 @@ export const services: Service[] = [
         ],
       },
       {
-        heading: "La production, pour vrai",
+        heading: "Votre contenu, publié avec constance",
         paragraphs: [
-          "Une séance de tournage couvre plusieurs semaines de publications. On tourne dans votre bureau, votre clinique ou votre commerce, en vertical, avec un micro-cravate et un éclairage simple. Vous n'avez pas de texte à mémoriser : nous posons les questions, vous répondez comme vous le feriez à un client.",
-          "Le montage suit un format constant : accroche dans les deux premières secondes, sous-titres lisibles sans le son, habillage graphique identique d'une vidéo à l'autre. Cette constance est ce qui rend un compte reconnaissable dans un fil de défilement, bien plus que la qualité de la caméra.",
+          "Le contenu est fourni par vous : vos vidéos et vos photos, tournées avec votre téléphone ou par un professionnel. Nous rédigeons les descriptions, les optimisons pour la recherche, puis planifions et publions.",
+          "La constance compte plus que la qualité de la caméra. Un rythme tenu semaine après semaine est ce qui rend un compte reconnaissable dans un fil de défilement.",
         ],
+        link: {
+          before: "Vous n'avez pas de contenu à publier ?",
+          label: "Voyez notre offre Tournage vidéo + marketing.",
+          href: "/services/tournage-video-marketing",
+        },
       },
       {
-        heading: "Instagram et TikTok, pas partout à la fois",
+        heading: "Instagram, Facebook et TikTok, pas partout à la fois",
         paragraphs: [
-          "Nous travaillons deux plateformes, et les mêmes vidéos servent aux deux, avec des accroches et des durées ajustées. Être présent sur six réseaux avec un contenu tiède est moins utile qu'être solide sur deux.",
-          "La publication est programmée, mais les commentaires et les messages ne sont pas laissés à l'abandon : nous répondons aux commentaires et nous vous transmettons les messages privés qui ressemblent à une demande de service, pour que vous les traitiez vous-même.",
+          "Nous travaillons trois plateformes au plus, et les mêmes vidéos servent partout, avec des durées ajustées. Être présent sur six réseaux avec un contenu tiède est moins utile qu'être solide sur deux ou trois.",
+          "Avec la gestion complète, les commentaires et les messages ne sont pas laissés à l'abandon : nous y répondons, et nous vous transmettons les messages privés qui ressemblent à une demande de service.",
         ],
       },
       {
@@ -259,7 +277,59 @@ export const services: Service[] = [
       },
     ],
     closing:
-      "Montrez-nous votre compte actuel. Nous vous disons en une page ce que nous changerions et à quelle fréquence il faudrait publier dans votre secteur.",
+      "Réservez une consultation gratuite : vous nous présentez votre entreprise, et nous vous expliquons comment fonctionne la gestion de vos réseaux, sans engagement.",
+  },
+  {
+    slug: "tournage-video-marketing",
+    tier: "appui",
+    nav: "Tournage vidéo + marketing",
+    h1: "Tournage vidéo + marketing pour les PME de Montréal",
+    metaTitle: "Tournage vidéo + marketing pour PME du Grand Montréal",
+    metaDescription:
+      "Notre vidéaste partenaire tourne vos vidéos et vos photos sur place, puis nous les publions ou les mettons en publicité Meta. À partir de 1 999 $, taxes en sus.",
+    promise:
+      "Notre vidéaste partenaire tourne vos vidéos et vos photos, puis nous les mettons au travail : sur vos réseaux, en publicité Meta, ou les deux.",
+    forWhom:
+      "PME qui n'ont pas de vidéos à publier ou à mettre en publicité, et qui veulent un seul mandat, du tournage jusqu'aux résultats.",
+    deliverables: [
+      "Appel stratégique et planification du contenu : angles, messages, lieux",
+      "Tournage sur place par notre vidéaste partenaire, vidéos et photos",
+      "Montage en format vertical",
+      "Publication, gestion de vos pages ou campagne de publicité Meta, selon le forfait",
+      "Suivi et rapport",
+    ],
+    measure: [
+      "Les vidéos prévues sont tournées, montées et livrées",
+      "Avec la publication : la régularité tenue tout le mois",
+      "Avec la publicité Meta : le coût par résultat",
+    ],
+    excluded: [
+      "Le budget publicitaire, payé directement à Meta",
+      "La production de type studio, avec comédiens et décors",
+    ],
+    price: tarifsTournage.carte,
+    intro: [
+      "Pas de contenu, pas de résultats. Notre vidéaste partenaire tourne vos vidéos et vos photos dans votre commerce ou votre bureau, puis nous les mettons au travail : publication sur vos réseaux, gestion complète de vos pages, campagne de publicité Meta, ou tout ça ensemble. Un seul mandat, une seule équipe.",
+    ],
+    sections: [
+      {
+        heading: "Comment ça se passe",
+        ordered: true,
+        list: [
+          { term: "Appel stratégique", text: "vos objectifs, vos clients et ce que vos vidéos doivent accomplir." },
+          { term: "Planification du contenu", text: "les angles, les messages et les lieux de tournage." },
+          { term: "Tournage sur place", text: "vidéos et photos, dans votre commerce ou votre bureau." },
+          { term: "Montage", text: "en format vertical, prêt pour Instagram, Facebook, TikTok et la publicité Meta." },
+          {
+            term: "Mise au travail",
+            text: "publication, gestion des pages ou lancement de la campagne, selon le forfait.",
+          },
+          { term: "Suivi et rapport", text: "ce qui a été publié ou dépensé, et ce que ça a donné." },
+        ],
+      },
+    ],
+    closing:
+      "Réservez une consultation gratuite : vous nous parlez de votre entreprise et de vos objectifs, et nous vous proposons le forfait qui vous convient.",
   },
   {
     slug: "seo-local",
@@ -326,7 +396,7 @@ export const services: Service[] = [
       },
     ],
     closing:
-      "Donnez-nous le nom de votre entreprise et votre ville. Nous regardons votre fiche Google et votre site, et nous vous disons ce qui manque.",
+      "Réservez une consultation gratuite : vous nous parlez de votre entreprise et de votre secteur, et nous vous préparons une soumission.",
   },
 ];
 
@@ -336,16 +406,16 @@ export const mainService = services.find((s) => s.tier === "principal")!;
 export const supportServices = services.filter((s) => s.tier === "appui");
 
 export const servicesPage = {
-  h1: "Un produit principal, trois services en appui",
+  h1: "Un produit principal, quatre services en appui",
   metaTitle: "Publicité Meta à Montréal — services d'Alpha Marketing",
   metaDescription:
-    "Publicités Meta pour PME du Grand Montréal, trois services qui les rendent moins chères, et deux agents IA : prospection B2B et réceptionniste 24/7.",
+    "Publicités Meta pour PME du Grand Montréal, quatre services qui les rendent plus efficaces, et deux agents IA : prospection B2B et réceptionniste 24/7.",
   intro:
-    "Notre produit principal, c'est la gestion de campagnes de publicité Meta. C'est là que nous passons nos journées et c'est ce qui produit des résultats en semaines plutôt qu'en mois. Les trois autres services existent parce qu'ils rendent cette publicité moins chère — pas parce qu'il fallait remplir un catalogue. À côté, le studio conçoit deux agents IA : l'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
+    "Notre produit principal, c'est la gestion de campagnes de publicité Meta. C'est là que nous passons nos journées et c'est ce qui produit des résultats en semaines plutôt qu'en mois. Les quatre autres services existent parce qu'ils rendent cette publicité moins chère — pas parce qu'il fallait remplir un catalogue. À côté, le studio conçoit deux agents IA : l'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
   mainLabel: "Le produit",
   supportLabel: "Les services en appui",
   supportIntro:
-    "Chacun règle un problème qui fait monter votre coût par client : une page d'arrivée qui ne convertit pas, un profil social endormi que le prospect consulte avant d'appeler, une absence en recherche locale qui vous rend dépendant du budget média.",
+    "Chacun règle un problème qui fait monter votre coût par client : une page d'arrivée qui ne convertit pas, un profil social endormi que le prospect consulte avant d'appeler, un manque de vidéos pour alimenter vos publicités, une absence en recherche locale qui vous rend dépendant du budget média.",
   pricingNote:
-    "L'offre de site web est affichée en clair parce qu'elle est standardisée. Les mandats de publicité et de contenu ne le sont pas : le budget média, le nombre de tournages et le secteur changent tout. Vous recevez une soumission écrite avant de vous engager à quoi que ce soit.",
+    "Prix en dollars canadiens, taxes en sus. Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Le SEO local et les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.",
 } as const;

@@ -1,7 +1,7 @@
 ---
 title: "Combien coûte vraiment une campagne Meta Ads pour une PME au Québec ?"
 metaTitle: "Combien coûte une campagne Meta Ads pour une PME au Québec"
-description: "Budget média, honoraires, production de créas : les trois montants qu'on confond. Le calcul pour savoir ce qu'une campagne Facebook coûte à une PME."
+description: "Budget média, honoraires, production du contenu : les trois montants qu'on confond. Le calcul pour savoir ce qu'une campagne Facebook coûte à une PME."
 published: "2026-02-11"
 tags: ["Publicité Meta", "Budget"]
 lead: "Trois postes de dépense qu'on confond systématiquement, un seuil en dessous duquel ça ne vaut pas la peine, et un calcul que vous pouvez faire ce soir sans parler à personne."
@@ -27,9 +27,9 @@ C'est ce que vous payez à la personne ou à l'agence qui monte le compte, produ
 
 Le pourcentage a un défaut structurel qu'il faut connaître : il récompense celui qui vous fait dépenser plus. Le montant fixe est plus lisible pour une PME, et il aligne mieux les intérêts. Posez la question directement, et méfiez-vous d'une réponse floue.
 
-### 3. La production des créas
+### 3. La production du contenu publicitaire
 
-C'est le poste que les gens oublient, et c'est celui qui décide le plus du résultat. Une campagne a besoin de nouvelles publicités en continu : les créas s'usent, leur audience finit par les avoir vues, et la performance s'effondre.
+C'est le poste que les gens oublient, et c'est celui qui décide le plus du résultat. Une campagne a besoin de nouvelles publicités en continu : les publicités s'usent, leur audience finit par les avoir vues, et la performance s'effondre.
 
 Certaines agences facturent la production à part, souvent à la vidéo. D'autres l'incluent dans les honoraires. Ni l'un ni l'autre n'est malhonnête — mais comparer deux soumissions sans savoir laquelle inclut la production, c'est comparer deux prix qui ne mesurent pas la même chose.
 
@@ -85,8 +85,8 @@ Pour une PME du Grand Montréal qui démarre sérieusement en publicité Meta, c
 
 - **750 $ à 1 500 $ par mois** de budget média, payés à Meta ;
 - des **honoraires de gestion** en montant fixe ou en pourcentage, à clarifier avant de signer ;
-- une **production de créas** dont vous devez savoir si elle est incluse ou facturée à part.
+- une **production du contenu publicitaire** dont vous devez savoir si elle est incluse ou facturée à part.
 
 Et surtout : un coût par résultat mesuré, comparé à ce que vous pouvez vraiment payer pour un client. Tout le reste est de la décoration.
 
-Si vous voulez que nous regardions vos chiffres réels avant que vous engagiez quoi que ce soit, [réservez une consultation gratuite](/reservation) : on les regarde ensemble, sans engagement.
+Si vous voulez savoir ce que ça donnerait pour votre entreprise avant d'engager quoi que ce soit, [réservez une consultation gratuite](/reservation) : vous nous parlez de vos objectifs, sans engagement.

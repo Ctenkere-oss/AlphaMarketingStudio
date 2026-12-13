@@ -104,11 +104,11 @@ export default async function ArticlePage({ params }: Props) {
 
           <div className="mt-10 max-w-read rounded-frame border border-line bg-ink-raised p-6 sm:p-8">
             <p className="text-lead text-bone">
-              Vous voulez que nous regardions vos chiffres réels plutôt qu&apos;un exemple ?
+              Vous voulez savoir ce que ça donnerait pour votre entreprise ?
             </p>
             <p className="mt-2 text-small text-mist">
-              La consultation est gratuite et sans engagement : on les regarde ensemble, et vous
-              repartez avec au moins une piste concrète.
+              La consultation est gratuite et sans engagement : vous nous parlez de vos objectifs,
+              et nous vous expliquons comment nous travaillerions.
             </p>
             <ButtonLink href="/reservation" size="lg" className="mt-5">
               Prendre un rendez-vous

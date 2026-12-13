@@ -259,7 +259,7 @@ export const alfa = {
  */
 export type ForfaitFlair = {
   /** Clé de la liste blanche content/sujets.ts. */
-  cle: "flair-essentiel" | "flair-professionnel" | "flair-premium";
+  cle: "flair-reseaux-sociaux" | "flair-essentiel" | "flair-professionnel" | "flair-premium";
   nom: string;
   sousTitre: string;
   /** Frais d'installation, « à partir de », paiement unique (CAD). */
@@ -268,9 +268,37 @@ export type ForfaitFlair = {
   maintenance: number;
   badge?: string;
   fonctionnalites: string[];
+  /** Ce que le forfait ne couvre pas, sous la liste. */
+  nonInclus?: string;
+  /** Précision affichée en bas de carte. */
+  note?: string;
 };
 
 export const forfaitsFlair: ForfaitFlair[] = [
+  {
+    cle: "flair-reseaux-sociaux",
+    nom: "Réseaux sociaux",
+    sousTitre: "Votre assistant IA sur Instagram et Facebook.",
+    installation: 950,
+    maintenance: 200,
+    fonctionnalites: [
+      "Réponse aux messages privés Instagram et Facebook Messenger, 24 h/24 et 7 j/7",
+      "Communication bilingue français et anglais",
+      "Réponses aux questions fréquentes",
+      "Présentation des services et des heures d'ouverture",
+      "Collecte des coordonnées des prospects",
+      "Qualification initiale des demandes",
+      "Assistance à la prise de rendez-vous",
+      "Transmission des demandes à l'équipe",
+      "Relais vers un humain lorsque nécessaire",
+      "Réponses approuvées par vous avant le lancement",
+      "Configuration selon les procédures de l'entreprise",
+    ],
+    nonInclus:
+      "Pas inclus : téléphone, texto, WhatsApp, courriel et réponses aux commentaires publics — voyez les autres forfaits.",
+    note:
+      "L'assistant répond aux personnes qui vous écrivent. Il faut une page Facebook et un compte Instagram professionnel reliés ; Meta peut demander une vérification de l'entreprise.",
+  },
   {
     cle: "flair-essentiel",
     nom: "Essentiel",
@@ -343,37 +371,38 @@ export const forfaitsFlair: ForfaitFlair[] = [
   },
 ];
 
-/** « 1 250 $ » — espace insécable comme séparateur de milliers. */
-export const dollars = (n: number) => `${n.toLocaleString("fr-CA")} $`;
+/** « 1 250 $ » — espaces insécables comme séparateur de milliers et devant le $. */
+export const dollars = (n: number) => `${n.toLocaleString("fr-CA").replace(/\s/g, "\u00A0")}\u00A0$`;
 
 /** Tableau comparatif : `true` = inclus, `false` = non inclus, texte = valeur. */
 type Cellule = boolean | string;
-const [ess, pro, prem] = forfaitsFlair;
+type Ligne = [Cellule, Cellule, Cellule, Cellule];
 
-export const tableauFlair: { fonction: string; valeurs: [Cellule, Cellule, Cellule] }[] = [
-  { fonction: "Appels téléphoniques IA", valeurs: [true, true, true] },
-  { fonction: "Français et anglais", valeurs: [true, true, true] },
-  { fonction: "Disponibilité 24/7", valeurs: [true, true, true] },
-  { fonction: "Qualification des prospects", valeurs: [true, true, true] },
-  { fonction: "Assistance aux rendez-vous", valeurs: [true, true, true] },
-  { fonction: "Transfert humain", valeurs: [true, true, true] },
-  { fonction: "SMS", valeurs: [false, true, true] },
-  { fonction: "WhatsApp Business", valeurs: [false, true, true] },
-  { fonction: "Courriels Outlook", valeurs: [false, true, true] },
-  { fonction: "Intégration CRM", valeurs: [false, true, true] },
-  { fonction: "Instagram", valeurs: [false, false, true] },
-  { fonction: "Facebook Messenger", valeurs: [false, false, true] },
-  { fonction: "Automatisations avancées", valeurs: [false, false, true] },
-  { fonction: "Pilote de 30 jours", valeurs: ["Inclus", "Inclus", "Inclus"] },
-  { fonction: "Remise des workflows après paiement complet", valeurs: [true, true, true] },
-  { fonction: "Gestion autonome possible", valeurs: [true, true, true] },
+/** Une valeur par forfait, dans l'ordre : Réseaux sociaux, Essentiel, Professionnel, Premium. */
+export const tableauFlair: { fonction: string; valeurs: Ligne }[] = [
+  { fonction: "Appels téléphoniques IA", valeurs: [false, true, true, true] },
+  { fonction: "Français et anglais", valeurs: [true, true, true, true] },
+  { fonction: "Disponibilité 24/7", valeurs: [true, true, true, true] },
+  { fonction: "Qualification des prospects", valeurs: [true, true, true, true] },
+  { fonction: "Assistance aux rendez-vous", valeurs: [true, true, true, true] },
+  { fonction: "Transfert humain", valeurs: [true, true, true, true] },
+  { fonction: "SMS", valeurs: [false, false, true, true] },
+  { fonction: "WhatsApp Business", valeurs: [false, false, true, true] },
+  { fonction: "Courriels Outlook", valeurs: [false, false, true, true] },
+  { fonction: "Intégration CRM", valeurs: [false, false, true, true] },
+  { fonction: "Instagram", valeurs: [true, false, false, true] },
+  { fonction: "Facebook Messenger", valeurs: [true, false, false, true] },
+  { fonction: "Automatisations avancées", valeurs: [false, false, false, true] },
+  { fonction: "Pilote de 30 jours", valeurs: ["Inclus", "Inclus", "Inclus", "Inclus"] },
+  { fonction: "Remise des workflows après paiement complet", valeurs: [true, true, true, true] },
+  { fonction: "Gestion autonome possible", valeurs: [true, true, true, true] },
   {
     fonction: "Installation à partir de",
-    valeurs: [dollars(ess.installation), dollars(pro.installation), dollars(prem.installation)],
+    valeurs: forfaitsFlair.map((f) => dollars(f.installation)) as Ligne,
   },
   {
     fonction: "Maintenance facultative",
-    valeurs: [`${dollars(ess.maintenance)}/mois`, `${dollars(pro.maintenance)}/mois`, `${dollars(prem.maintenance)}/mois`],
+    valeurs: forfaitsFlair.map((f) => `${dollars(f.maintenance)}/mois`) as Ligne,
   },
 ];
 
@@ -397,7 +426,7 @@ export const flair = {
     "Alpha Marketing Studio conçoit, personnalise et installe votre assistant IA. FLAIR répond à vos clients au téléphone, par texto, sur WhatsApp, par courriel, sur Instagram et sur Facebook Messenger — jour et nuit, en français et en anglais. Une fois l'installation payée, il vous appartient.",
   carte:
     "Un assistant IA sur mesure qui répond 24/7 au téléphone, par texto, WhatsApp, courriel, Instagram et Messenger. Pilote de 30 jours, et l'assistant vous appartient.",
-  prixCarte: `Installation dès ${dollars(1250)}, maintenance facultative`,
+  prixCarte: `À partir de ${dollars(950)}.`,
   boutonConsultation: "Réserver une consultation gratuite",
   boutonForfaits: "Découvrir les forfaits",
 
@@ -442,7 +471,7 @@ export const flair = {
     },
     {
       titre: "Instagram et Facebook Messenger",
-      inclus: "Premium",
+      inclus: "Réseaux sociaux et Premium",
       texte:
         "La même approche conversationnelle, là où vos clients vous écrivent déjà, et la qualification des prospects venus des réseaux sociaux.",
     },
@@ -504,7 +533,7 @@ export const flair = {
     },
   ],
 
-  forfaitsTitre: "Trois forfaits, un pilote de 30 jours",
+  forfaitsTitre: "Quatre forfaits, un pilote de 30 jours",
   forfaitsIntro:
     "Installation en paiement unique, maintenance facultative. Prix en dollars canadiens, taxes en sus.",
   accroches: [

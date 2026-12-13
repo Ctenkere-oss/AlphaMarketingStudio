@@ -157,6 +157,7 @@ Aucun texte visible n'est codé en dur dans un composant.
 | Menu de navigation, pied de page | `content/nav.ts` |
 | Accueil : accroche, problème, méthode, étude de cas, guide | `content/home.ts` |
 | Services : promesses, livrables, exclusions, pages complètes | `content/services.ts` |
+| Prix de Publicités Meta, Réseaux sociaux et Tournage vidéo + marketing (grilles, cartes, données structurées) | `content/tarifs.ts` |
 | Agents IA ALFA et FLAIR : pages, forfaits, prix, FAQ, liens Stripe | `content/agents.ts` |
 | Offre de site web à 500 $ : questions du formulaire, étapes, textes du parcours | `content/site-web.ts` |
 | Sujets pré-remplis du formulaire de contact (`?plan=`, `?service=`) | `content/sujets.ts` |

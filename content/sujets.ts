@@ -26,6 +26,14 @@ export const sujets = {
     message:
       "Bonjour, je souhaite démarrer avec le forfait ALFA Croissance. Nos secteurs et villes cibles : ",
   },
+  "flair-reseaux-sociaux": {
+    libelle: "Pilote FLAIR Réseaux sociaux",
+    titre: "Démarrer mon pilote FLAIR Réseaux sociaux",
+    intro:
+      "Laissez vos coordonnées : nous vous répondons sous 48 h pour fixer la consultation et l'analyse de vos besoins, première étape du pilote.",
+    message:
+      "Bonjour, je souhaite démarrer un pilote FLAIR Réseaux sociaux. Notre entreprise, notre page Facebook et notre compte Instagram : ",
+  },
   "flair-essentiel": {
     libelle: "Pilote FLAIR Essentiel",
     titre: "Démarrer mon pilote FLAIR Essentiel",

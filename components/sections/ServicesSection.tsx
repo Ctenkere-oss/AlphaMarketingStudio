@@ -21,11 +21,12 @@ const structure = [
   { level: 0, label: "Campagne", detail: "un objectif d'affaires, budget géré ici" },
   { level: 1, label: "Audience large", detail: "l'algorithme cherche" },
   { level: 1, label: "Reciblage", detail: "visiteurs et vues de vidéo" },
-  { level: 2, label: "8 à 12 créas par mois", detail: "on garde celles qui tiennent" },
+  { level: 2, label: "Publicités en test", detail: "on garde celles qui tiennent" },
 ];
 
 const meta: Record<string, string> = {
-  "gestion-reseaux-sociaux": "Instagram et TikTok",
+  "gestion-reseaux-sociaux": "Instagram, Facebook et TikTok",
+  "tournage-video-marketing": "Vidéos et photos tournées sur place",
   "creation-site-web": `${site.pricing.website.label} forfaitaire, prêt en ${site.pricing.websiteDeliveryDays} jours`,
   "seo-local": "Montréal, Laval et la Rive-Nord",
 };
@@ -35,7 +36,7 @@ export function ServicesSection() {
     <Container as="section" id="services" className="py-section">
       <SectionHeading
         title={servicesPage.h1}
-        intro="Un seul de ces services est ce que nous vendons. Les trois autres existent parce qu'ils le rendent moins cher — et ils sont présentés comme tels."
+        intro="Un seul de ces services est ce que nous vendons. Les quatre autres existent parce qu'ils le rendent plus efficace — et ils sont présentés comme tels."
       />
 
       <p className="mt-shelf flex items-center gap-3 text-small text-mute">
@@ -115,13 +116,13 @@ export function ServicesSection() {
       </p>
       <p className="mt-4 max-w-read text-mist">{servicesPage.supportIntro}</p>
 
-      {/* Services en appui : trois cartes, décalées verticalement. */}
+      {/* Services en appui : quatre cartes, deux par rangée, décalées verticalement. */}
       <ul className="mt-shelf grid-12 gap-y-gap">
         {supportServices.map((service, i) => (
           <li
             key={service.slug}
             data-reveal
-            className={`col-span-12 md:col-span-6 lg:col-span-4 ${i === 1 ? "lg:translate-y-10" : ""}`}
+            className={`col-span-12 md:col-span-6 ${i % 2 === 1 ? "lg:translate-y-10" : ""}`}
           >
             <Link
               href={`/services/${service.slug}`}

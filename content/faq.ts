@@ -20,14 +20,14 @@ export const faqs: Faq[] = [
   {
     question: "Combien de temps avant de voir des résultats ?",
     answer: [
-      "Pour la publicité Meta, les premières demandes arrivent généralement dans les deux à trois semaines, le temps que les campagnes sortent de leur phase d'apprentissage. Le premier mois sert autant à apprendre qu'à vendre : c'est là qu'on découvre quelles créas et quelles audiences tiennent.",
+      "Pour la publicité Meta, les premières demandes arrivent généralement dans les deux à trois semaines, le temps que les campagnes sortent de leur phase d'apprentissage. Le premier mois sert autant à apprendre qu'à vendre : c'est là qu'on découvre quelles publicités et quelles audiences tiennent.",
       "Pour le SEO local, la fiche Google peut bouger en deux à quatre semaines, tandis que les pages de service demandent trois à six mois. Pour le contenu organique, l'effet se mesure sur six mois de régularité, pas sur trois publications.",
     ],
   },
   {
     question: "Est-ce que le site m'appartient ?",
     answer: [
-      `Oui. Le nom de domaine est enregistré au nom de votre entreprise et le site vous appartient dès qu'il est payé. L'entretien à ${site.pricing.maintenance.label} par mois est un service, pas une location.`,
+      `Oui. Le nom de domaine est enregistré au nom de votre entreprise et le site vous appartient dès qu'il est payé. L'entretien, facultatif, est un service et non une location : à partir de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}). L'hébergement et les frais propres au site sont à votre charge.`,
       "Si vous décidez d'arrêter l'entretien, nous vous remettons les fichiers et les accès, et vous êtes libre de l'héberger où vous voulez ou de le confier à quelqu'un d'autre. Aucune pénalité, aucune clause de sortie.",
     ],
   },
@@ -42,7 +42,7 @@ export const faqs: Faq[] = [
     question: "Pourquoi travailler avec un studio plutôt qu'avec une grande agence ?",
     answer: [
       "Parce que dans une agence, le budget d'une PME arrive rarement sur le bureau du meilleur stratège. Vous parlez à un gestionnaire de compte, qui relaie à un exécutant que vous ne rencontrerez jamais, et une partie de vos honoraires paie cette chaîne.",
-      "Ici, il n'y a pas d'intermédiaire : le studio qui monte votre compte publicitaire est aussi celui qui écrit vos créas, qui répond à vos courriels et qui vous explique votre rapport. La contrepartie honnête : nous prenons un nombre limité de mandats à la fois, et il nous arrive de devoir refuser.",
+      "Ici, il n'y a pas d'intermédiaire : le studio qui monte votre compte publicitaire est aussi celui qui répond à vos courriels et qui vous explique votre rapport. La contrepartie honnête : nous prenons un nombre limité de mandats à la fois, et il nous arrive de devoir refuser.",
     ],
   },
 ];

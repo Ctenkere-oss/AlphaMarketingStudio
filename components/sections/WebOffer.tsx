@@ -41,13 +41,18 @@ export function WebOffer({ surLaPage = false }: { surLaPage?: boolean } = {}) {
             </p>
 
             <p className="mt-8 max-w-read border-t border-line pt-6 text-small text-mist">
-              Puis{" "}
+              Le forfait couvre la conception, la rédaction, la mise en place du site et la
+              configuration de l&apos;hébergement. Les frais d&apos;hébergement, de nom de domaine et
+              de tout service propre au site sont à votre charge, payés directement aux fournisseurs.
+            </p>
+            <p className="mt-4 max-w-read text-small text-mist">
+              Entretien facultatif :{" "}
               <strong className="font-semibold text-bone">
-                {site.pricing.maintenance.label} par mois
+                à partir de {site.pricing.maintenance.label} par mois
               </strong>{" "}
-              pour l&apos;entretien : hébergement, nom de domaine, mises à jour, sauvegardes et les
-              petites modifications que vous nous demandez en cours d&apos;année. L&apos;entretien est
-              facultatif et le site vous appartient.
+              ({site.pricing.maintenance.variable}) pour les mises à jour, les sauvegardes, la sécurité
+              et les petites modifications que vous nous demandez en cours d&apos;année. Le site vous
+              appartient.
             </p>
 
             <div className="mt-shelf flex flex-col gap-4 sm:flex-row">

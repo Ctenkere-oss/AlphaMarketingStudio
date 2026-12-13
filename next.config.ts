@@ -21,6 +21,17 @@ const nextConfig: NextConfig = {
     "/api/infolettre/confirmer": ["./content/emails/01-livraison-guide.md"],
   },
 
+  // Anciennes adresses, redirigées de façon permanente (301/308).
+  async redirects() {
+    return [
+      {
+        source: "/services/publicite-meta-tournage-video",
+        destination: "/services/tournage-video-marketing",
+        permanent: true,
+      },
+    ];
+  },
+
   // En-têtes de sécurité. L'hébergeur ne les ajoute pas tout seul.
   async headers() {
     return [

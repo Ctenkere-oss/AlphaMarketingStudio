@@ -73,11 +73,13 @@ Ce n'est pas la qualité du code. C'est la structure.
 
 **Une ronde de révision, pas quatre.** Chaque ronde supplémentaire coûte du temps réel. En livrer une seule, sur un site complet, est ce qui rend le forfait tenable.
 
-## L'entretien à 75 $ par mois
+## L'entretien, à partir de 75 $ par mois
 
-C'est un service, pas une location. Il couvre l'hébergement, le renouvellement du nom de domaine, les mises à jour techniques, les correctifs de sécurité, les sauvegardes automatiques, la surveillance de la disponibilité, et les petites modifications en cours d'année : heures d'ouverture, prix, coordonnées, ajout d'un service.
+C'est un service, pas une location. Il couvre les mises à jour techniques, les correctifs de sécurité, les sauvegardes automatiques, la surveillance de la disponibilité, et les petites modifications en cours d'année : heures d'ouverture, prix, coordonnées, ajout d'un service.
 
-Il est **facultatif**. Vous pouvez repartir avec les fichiers et les accès et l'héberger vous-même. La plupart des clients préfèrent ne plus avoir à y penser, et c'est exactement ce que ce montant achète.
+Le tarif de base est de 75 $ par mois (tarif variable selon certains critères) : il peut augmenter selon la taille de votre entreprise, le volume de trafic vers votre site, le nombre de pages et la fréquence des modifications demandées. Les frais d'hébergement, de nom de domaine et de tout service propre au site sont à votre charge, payés directement aux fournisseurs. Les 500 $ couvrent la conception, la rédaction, la mise en place du site et la configuration de l'hébergement.
+
+Il est **facultatif**. Vous pouvez repartir avec les fichiers et les accès et gérer le site vous-même. La plupart des clients préfèrent ne plus avoir à y penser, et c'est exactement ce que ce montant achète.
 
 ## Ce que vous devez préparer de votre côté
 

@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/Container";
 import { hero } from "@/content/home";
 
 /**
- * Tableau de test de créas.
+ * Tableau de test de publicités.
  *
  * Il occupait la colonne droite du héros ; la scène WebGL du §2.6 prend
  * cette place en Phase 5, donc il devient sa propre section — validé
@@ -19,13 +19,13 @@ export function TestBoard() {
         <div className="col-span-12 lg:col-span-3">
           <p className="flex items-center gap-3 text-small text-mute">
             <span aria-hidden="true" className="h-px w-8 bg-accent" />
-            {hero.creasTitle}
+            {hero.testsTitle}
           </p>
-          <p className="mt-6 max-w-read text-lead text-mist">{hero.creasCaption}</p>
+          <p className="mt-6 max-w-read text-lead text-mist">{hero.testsCaption}</p>
         </div>
 
         <ul className="col-span-12 mt-shelf grid grid-cols-2 gap-gap lg:col-span-8 lg:col-start-5 lg:mt-0 lg:grid-cols-3">
-          {hero.creas.map((crea, i) => {
+          {hero.tests.map((crea, i) => {
             const active = crea.state === "Active";
             return (
               <li

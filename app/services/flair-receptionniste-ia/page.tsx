@@ -123,7 +123,7 @@ export default function FlairPage() {
             </li>
           ))}
         </ul>
-        <div className="mt-10 grid gap-6 lg:grid-cols-3 lg:items-start">
+        <div className="mt-10 grid gap-6 md:grid-cols-2 md:items-start xl:grid-cols-4">
           {forfaitsFlair.map((forfait) => (
             <CarteForfaitFlair key={forfait.cle} forfait={forfait} />
           ))}

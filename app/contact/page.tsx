@@ -79,7 +79,7 @@ export default async function ContactPage({ searchParams }: Props) {
               Vous préférez parler ?
             </h2>
             <p className="mt-2 text-small text-mist">
-              Choisissez un créneau dans le calendrier et on regarde votre situation en direct.
+              Choisissez un créneau dans le calendrier et on en parle de vive voix.
             </p>
             <ButtonLink href="/reservation" className="mt-5 w-full">
               Réserver une consultation

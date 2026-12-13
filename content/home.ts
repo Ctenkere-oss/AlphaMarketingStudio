@@ -11,11 +11,11 @@ export const hero = {
     "Rapport mensuel transparent",
   ],
   /**
-   * Tableau de test de créas — remplace la grille d'images.
+   * Tableau de test de publicités — remplace la grille d'images.
    * Ce sont des TYPES D'ANGLE, pas des publicités inventées : le bloc
    * décrit une méthode de travail, il n'affirme rien sur des résultats.
    */
-  creas: [
+  tests: [
     { angle: "Le prix affiché", format: "Vidéo 15 s", state: "Retirée" },
     { angle: "Le problème d'abord", format: "Vidéo 30 s", state: "Retirée" },
     { angle: "Arrêter de booster", format: "Vidéo 20 s", state: "Active" },
@@ -23,9 +23,9 @@ export const hero = {
     { angle: "La question à l'écran", format: "Vidéo 15 s", state: "Retirée" },
     { angle: "L'offre datée", format: "Image fixe", state: "Retirée" },
   ],
-  creasTitle: "Test de créas en cours",
-  creasCaption:
-    "Huit à douze créas par mois, chacune testant un angle différent. Celles qui ne trouvent pas leur public sont retirées en quelques jours, et leur budget va à celle qui reste.",
+  testsTitle: "Test de publicités en cours",
+  testsCaption:
+    "Plusieurs publicités en parallèle, chacune testant un angle différent. Celles qui ne trouvent pas leur public sont retirées en quelques jours, et leur budget va à celle qui reste.",
   winnerNote: "reçoit le budget des autres",
 } as const;
 
@@ -68,25 +68,25 @@ export const problem = {
 export const method = {
   title: "Comment ça se passe, concrètement",
   intro:
-    "Quatre étapes. La première est une consultation gratuite : vous repartez avec au moins une piste concrète, même si on ne travaille pas ensemble.",
+    "Quatre étapes. La première est une consultation gratuite : vous repartez avec une idée claire de ce que nous ferions pour vous, même si on ne travaille pas ensemble.",
   steps: [
     {
       name: "Consultation",
       duration: "Semaine 1",
       body:
-        "On regarde ensemble ce qui existe déjà : compte publicitaire, site, fiche Google, réseaux sociaux. Nous vous disons ce qui coûte de l'argent pour rien et ce qui est récupérable. C'est gratuit, et sans engagement.",
+        "Vous nous parlez de votre entreprise, de vos clients et de vos objectifs. Nous vous expliquons comment nous travaillerions, ce que ça coûterait et par quoi commencer. C'est gratuit, et sans engagement.",
     },
     {
       name: "Stratégie",
       duration: "Semaine 1 à 2",
       body:
-        "On choisit un objectif mesurable et un seul : appels, soumissions, réservations, ventes. Nous en déduisons le budget minimum viable, les audiences à tester et les angles de créas. Vous approuvez avant qu'un dollar soit dépensé.",
+        "On choisit un objectif mesurable et un seul : appels, soumissions, réservations, ventes. Nous en déduisons le budget minimum viable, les audiences à tester et les messages à mettre de l'avant. Vous approuvez avant qu'un dollar soit dépensé.",
     },
     {
       name: "Exécution",
       duration: "En continu",
       body:
-        "Montage du compte, production des créas, mise en ligne, puis test après test. Les publicités qui ne performent pas sont coupées vite. Celles qui fonctionnent reçoivent le budget des autres.",
+        "Montage du compte, mise en ligne des publicités, puis test après test. Les publicités qui ne performent pas sont coupées vite. Celles qui fonctionnent reçoivent le budget des autres.",
     },
     {
       name: "Rapport",
@@ -108,10 +108,10 @@ export const caseStudy = {
     "Calendrier de publication récurrent sur Instagram et TikTok, tenu sans interruption.",
     "Tournage et montage des vidéos courtes : cadrage, éclairage, sous-titres, accroche dans les deux premières secondes.",
     "Format signature reconnaissable — décor, habillage graphique et typographie constants d'une vidéo à l'autre.",
-    "Reprise des meilleures publications organiques en publicités, plutôt que de produire des créas à part.",
+    "Reprise des meilleures publications organiques en publicités, plutôt que de produire des publicités à part.",
   ],
   adsLink:
-    "Ce mandat est un mandat de contenu, pas de publicité. Il est ici parce qu'il montre d'où viennent les créas : les publications qui fonctionnent en organique deviennent les publicités qui coûtent le moins cher.",
+    "Ce mandat est un mandat de contenu, pas de publicité. Il est ici parce qu'il montre d'où viennent les meilleures publicités : les publications qui fonctionnent en organique deviennent les publicités qui coûtent le moins cher.",
   outcomeIntro:
     "Les résultats chiffrés de ce mandat appartiennent au client. Ils seront affichés ici une fois qu'il aura donné son accord et que nous aurons extrait les données exactes des comptes.",
   results: [
@@ -139,7 +139,7 @@ export const caseStudy = {
 export const aboutShort = {
   title: "Pas d'intermédiaire. Jamais.",
   body: [
-    "Chez Alpha Marketing Studio, votre compte publicitaire, vos créas, les réponses à vos courriels et votre rapport mensuel sont faits au même endroit, par le studio qui connaît votre dossier.",
+    "Chez Alpha Marketing Studio, votre compte publicitaire, vos campagnes, les réponses à vos courriels et votre rapport mensuel sont faits au même endroit, par le studio qui connaît votre dossier.",
     "Pas de gestionnaire de compte qui relaie vos questions à quelqu'un d'autre. Pas de junior à qui on refile votre budget parce que vous êtes un petit client.",
   ],
   cta: { href: "/a-propos", label: "Lire la suite" },

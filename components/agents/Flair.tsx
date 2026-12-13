@@ -167,6 +167,12 @@ export function CarteForfaitFlair({ forfait }: { forfait: ForfaitFlair }) {
       </ButtonLink>
 
       <Puces items={forfait.fonctionnalites} className="relative mt-7 border-t border-line pt-6" />
+      {forfait.nonInclus ? (
+        <p className="relative mt-5 text-small text-mute">{forfait.nonInclus}</p>
+      ) : null}
+      {forfait.note ? (
+        <p className="relative mt-4 border-t border-line pt-4 text-micro text-mute">{forfait.note}</p>
+      ) : null}
     </article>
   );
 }
@@ -222,15 +228,15 @@ export function TableauForfaits() {
 
       <div className="border-t border-line px-2 pb-4 sm:px-4">
         <p className="px-3 pt-3 text-micro text-mute sm:hidden">
-          Faites glisser le tableau pour voir les trois forfaits.
+          Faites glisser le tableau pour voir les quatre forfaits.
         </p>
         {/* `relative` : les textes réservés aux lecteurs d'écran des cellules
             sont en position absolue ; sans référence ici, ils sortiraient du
             cadre défilant et élargiraient toute la page sur mobile. */}
         <div className="relative overflow-x-auto" tabIndex={0} aria-label={flair.tableauTitre}>
-          <table className="w-full min-w-[34rem] border-collapse text-left">
+          <table className="w-full min-w-[40rem] border-collapse text-left">
             <caption className="sr-only">
-              Comparaison des forfaits Essentiel, Professionnel et Premium de FLAIR
+              Comparaison des forfaits Réseaux sociaux, Essentiel, Professionnel et Premium de FLAIR
             </caption>
             <thead>
               <tr className="border-b border-line">
@@ -384,7 +390,7 @@ export function MaintenanceOptions() {
       >
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-accent" />
         <h3 className="font-display text-title font-bold text-bone">{geree.titre}</h3>
-        <dl className="mt-5 grid grid-cols-3 gap-px overflow-hidden rounded-card border border-line bg-line">
+        <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-4">
           {forfaitsFlair.map((f) => (
             <div key={f.cle} className="bg-ink-raised px-3 py-3.5 text-center">
               <dt className="text-micro text-mute">{f.nom}</dt>

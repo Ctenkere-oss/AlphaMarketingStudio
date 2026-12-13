@@ -8,7 +8,7 @@ import { caseStudy } from "@/content/home";
 /**
  * Étude de cas.
  *
- * Les deux vignettes sont des créas réellement publiées pour le client.
+ * Les deux vignettes sont des publications réellement faites pour le client.
  * Elles sont affichées à environ 300 px de large : leur définition
  * native plafonne à 308 px, les agrandir davantage les ramollirait.
  * C'est la contrainte du matériau, pas un choix de composition.
@@ -16,7 +16,7 @@ import { caseStudy } from "@/content/home";
  * Aucun chiffre n'est affiché tant que le client ne les a pas validés.
  */
 const visuels = [
-  { src: "/images/creas/crea-4.webp", alt: "Créa vidéo produite pour le cabinet, habillage de marque du client" },
+  { src: "/images/creas/crea-4.webp", alt: "Vidéo produite pour le cabinet, habillage de marque du client" },
   { src: "/images/creas/crea-7.webp", alt: "Publication soulignant un an de collaboration avec le cabinet" },
 ];
 

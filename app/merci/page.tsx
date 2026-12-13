@@ -16,7 +16,7 @@ export const metadata: Metadata = buildMetadata({
 const steps = [
   {
     title: "Nous lisons votre demande",
-    body: "Généralement le jour même. Si vous nous avez donné l'adresse de votre site, nous le regardons avant de répondre.",
+    body: "Généralement le jour même, pour bien comprendre ce que vous cherchez avant de répondre.",
   },
   {
     title: "Nous vous répondons sous 48 h ouvrables",
@@ -24,7 +24,7 @@ const steps = [
   },
   {
     title: "On se parle",
-    body: "On regarde votre situation ensemble et nous vous disons par quoi nous commencerions. Si on va de l'avant, vous recevez une soumission écrite avant tout engagement.",
+    body: "On parle de vos objectifs ensemble et nous vous disons par quoi nous commencerions. Si on va de l'avant, vous recevez une soumission écrite avant tout engagement.",
   },
 ];
 

@@ -11,6 +11,7 @@ import { CarteAgent } from "@/components/agents/Blocs";
 import { agentsApercu } from "@/content/agents";
 import { mainService, services, servicesPage, supportServices } from "@/content/services";
 import { site } from "@/content/site";
+import { offresSchema } from "@/content/tarifs";
 
 export const metadata: Metadata = buildMetadata({
   title: servicesPage.metaTitle,
@@ -40,7 +41,9 @@ export default function ServicesPage() {
                       description: `Site web de 3 à 6 pages, prêt en ${site.pricing.websiteDeliveryDays} jours ouvrables`,
                     },
                   }
-                : {}),
+                : offresSchema[service.slug]
+                  ? { offer: { ...offresSchema[service.slug], currency: "CAD" } }
+                  : {}),
             }),
           ),
           ...agentsApercu.agents.map((agent) =>

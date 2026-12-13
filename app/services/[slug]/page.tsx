@@ -14,6 +14,8 @@ import { WebOffer } from "@/components/sections/WebOffer";
 import { BoutonOffre } from "@/components/site-web/BoutonOffre";
 import { barryAvocat } from "@/content/realisations";
 import { TextLink } from "@/components/ui/Button";
+import { tarifsParService } from "@/components/tarifs/Tarifs";
+import { offresSchema } from "@/content/tarifs";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -41,6 +43,8 @@ export default async function ServiceChildPage({ params }: Props) {
   // L'offre de site web se commande par son propre parcours (formulaire),
   // les autres services par la prise de rendez-vous.
   const offreSiteWeb = service.slug === "creation-site-web";
+  const Tarifs = tarifsParService[service.slug];
+  const offreSchema = offresSchema[service.slug];
 
   return (
     <>
@@ -58,7 +62,9 @@ export default async function ServiceChildPage({ params }: Props) {
                     description: `Site web de 3 à 6 pages, prêt en ${site.pricing.websiteDeliveryDays} jours ouvrables`,
                   },
                 }
-              : {}),
+              : offreSchema
+                ? { offer: { ...offreSchema, currency: "CAD" } }
+                : {}),
           }),
           breadcrumbSchema([
             { name: "Accueil", path: "/" },
@@ -94,7 +100,17 @@ export default async function ServiceChildPage({ params }: Props) {
               <section key={section.heading}>
                 <h2 id={slugify(section.heading)}>{section.heading}</h2>
                 {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                {section.list ? (
+                {section.list && section.ordered ? (
+                  <ol>
+                    {section.list.map((item) => (
+                      <li key={item.text}>
+                        {item.term ? <strong>{item.term} : </strong> : null}
+                        {item.text}
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+                {section.list && !section.ordered ? (
                   <ul>
                     {section.list.map((item) => (
                       <li key={item.text}>
@@ -104,9 +120,17 @@ export default async function ServiceChildPage({ params }: Props) {
                     ))}
                   </ul>
                 ) : null}
+                {section.link ? (
+                  <p>
+                    {section.link.before ? <>{section.link.before} </> : null}
+                    <Link href={section.link.href}>{section.link.label}</Link>
+                  </p>
+                ) : null}
               </section>
             ))}
           </div>
+
+          {Tarifs ? <Tarifs /> : null}
 
           {offreSiteWeb ? (
             <section

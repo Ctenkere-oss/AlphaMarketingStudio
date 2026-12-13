@@ -21,9 +21,9 @@ C'est la différence entre publier « 5 conseils pour votre dossier » et répon
 - Un calendrier de publication tenu sans interruption, sur les deux plateformes.
 - Un format signature : décor constant, habillage graphique identique, sous-titres lisibles sans le son, accroche dans les deux premières secondes.
 - Le tournage et le montage faits par le studio, dans les locaux du cabinet.
-- Les meilleures publications organiques reprises en publicités, plutôt que des créas produites à part.
+- Les meilleures publications organiques reprises en publicités, plutôt que des publicités produites à part.
 
-Ce dernier point vaut pour n'importe quel secteur : votre contenu organique est le meilleur laboratoire de créas publicitaires qui existe. Il vous dit gratuitement quels angles fonctionnent, avant que vous payiez pour les diffuser.
+Ce dernier point vaut pour n'importe quel secteur : votre contenu organique est le meilleur laboratoire publicitaire qui existe. Il vous dit gratuitement quels angles fonctionnent, avant que vous payiez pour les diffuser.
 
 **Ce qui compte vraiment ici**
 
@@ -31,4 +31,4 @@ La régularité. Trois publications enthousiastes en janvier puis plus rien jusq
 
 Ibrahima
 
-P.-S. — Vous voulez savoir ce que donnerait cette approche chez vous ? Le prochain courriel explique comment nous le regardons, gratuitement.
+P.-S. — Vous voulez savoir ce que donnerait cette approche chez vous ? Le prochain courriel explique comment en parler avec nous, gratuitement.

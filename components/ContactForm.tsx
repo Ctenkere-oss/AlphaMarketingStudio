@@ -139,7 +139,6 @@ export function ContactForm({ sujet }: { sujet?: CleSujet | null }) {
         defaultValue={sujet ? sujets[sujet].message : undefined}
         error={errors.message}
         placeholder="Ce que vous vendez, à qui, et ce que vous cherchez à régler. Quelques lignes suffisent."
-        hint="Ajoutez l'adresse de votre site si vous en avez un : nous le regardons avant de répondre."
       />
 
       <CheckboxField
