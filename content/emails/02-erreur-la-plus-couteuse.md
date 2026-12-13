@@ -1,12 +1,12 @@
 ---
 envoi: "J+2"
-objet: "L'erreur numéro 3, en détail"
+objet: "L'erreur la plus coûteuse, en détail"
 preheader: "Celle qui vide un budget publicitaire sans que personne ne s'en aperçoive."
 ---
 
 Bonjour,
 
-Dans le guide, l'erreur numéro 3 est celle que nous retrouvons le plus souvent. Elle mérite d'être développée, parce que c'est aussi la plus coûteuse et la plus invisible.
+Dans les comptes publicitaires que nous gérons, une erreur revient plus souvent que toutes les autres. Elle mérite d'être développée, parce que c'est aussi la plus coûteuse et la plus invisible.
 
 **L'objectif de campagne.**
 
@@ -20,7 +20,7 @@ Un objectif de conversion, relié à un événement que vous avez vraiment défi
 
 1. Le pixel Meta installé sur le site, et vérifié — pas seulement collé dans l'en-tête.
 2. Un événement de conversion qui se déclenche au bon moment, testé avec l'outil de diagnostic de Meta.
-3. Assez de volume pour que l'algorithme apprenne : c'est pour ça qu'il vaut mieux deux ensembles de publicités bien nourris que six qui se disputent 600 $.
+3. Assez de volume pour que l'algorithme apprenne : c'est pour ça qu'il vaut mieux deux ensembles de publicités bien nourris que six qui se disputent 600 $.
 
 **Comment vérifier chez vous, en cinq minutes**
 

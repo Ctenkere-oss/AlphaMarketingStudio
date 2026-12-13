@@ -1,22 +1,22 @@
 ---
-title: "Site web à 500 $ : ce qui est inclus, ce qui ne l'est pas, et pourquoi c'est possible"
-metaTitle: "Site web à 500 $ : ce qui est inclus, et ce qui ne l'est pas"
-description: "Un site d'entreprise à 500 $ à Montréal, sans piège : le contenu exact du forfait, ce qui en est exclu, et l'explication honnête de l'écart avec une agence."
+title: "Site web à 500 $ : ce qui est inclus, ce qui ne l'est pas, et pourquoi c'est possible"
+metaTitle: "Site web à 500 $ : ce qui est inclus, et ce qui ne l'est pas"
+description: "Un site d'entreprise à 500 $ à Montréal, sans piège : le contenu exact du forfait, ce qui en est exclu, et l'explication honnête de l'écart avec une agence."
 published: "2026-03-04"
 updated: "2026-12-13"
 tags: ["Site web", "Prix"]
-lead: "La même chose se facture couramment 5 000 $ à Montréal. Voici, ligne par ligne, ce que le prix couvre, ce qu'il ne couvre pas, et d'où vient la différence."
+lead: "La même chose se facture couramment 5 000 $ à Montréal. Voici, ligne par ligne, ce que le prix couvre, ce qu'il ne couvre pas, et d'où vient la différence."
 ---
 
-Un site web d'entreprise à 500 $, ça fait lever un sourcil. C'est normal. À Montréal, la même demande produit couramment des soumissions entre 3 000 $ et 8 000 $, et un prix cinq à dix fois plus bas déclenche à juste titre une question : qu'est-ce qui manque ?
+Un site web d'entreprise à 500 $, ça fait lever un sourcil. C'est normal. À Montréal, la même demande produit couramment des soumissions entre 3 000 $ et 8 000 $, et un prix cinq à dix fois plus bas déclenche à juste titre une question : qu'est-ce qui manque ?
 
 La réponse est précise, et elle tient en trois parties. Ce que vous obtenez. Ce que vous n'obtenez pas. Et pourquoi l'écart n'est pas là où on l'imagine.
 
 ## Pourquoi cette offre existe
 
-Nous rencontrons régulièrement des PME qui n'ont aucun site. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort ce jour-là. Trois ans plus tard, leurs clients cherchent leur nom sur Google et tombent sur une page Facebook aux heures d'ouverture périmées.
+Nous rencontrons régulièrement des PME qui n'ont aucun site. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort ce jour-là. Trois ans plus tard, leurs clients cherchent leur nom sur Google et tombent sur une page Facebook aux heures d'ouverture périmées.
 
-Pour ces entreprises, le choix réel n'est pas entre un site à 500 $ et un site à 5 000 $. Il est entre un site à 500 $ et **rien du tout**. C'est le seul comparatif qui compte, et il rend la décision beaucoup plus simple.
+Pour ces entreprises, le choix réel n'est pas entre un site à 500 $ et un site à 5 000 $. Il est entre un site à 500 $ et **rien du tout**. C'est le seul comparatif qui compte, et il rend la décision beaucoup plus simple.
 
 ## Ce que le forfait comprend
 
@@ -42,7 +42,7 @@ Cette liste est aussi importante que la précédente, et nous préférons la don
 
 **La séance photo et la production vidéo.** Nous utilisons vos photos existantes. Si vous n'en avez aucune de correcte, il faut prévoir ce budget à part — et ça vaut la peine.
 
-**L'identité visuelle créée de zéro.** Logo, palette, système typographique complet : ce n'est pas dans les 500 $. Nous travaillons avec ce que vous avez déjà, et nous le mettons en valeur.
+**L'identité visuelle créée de zéro.** Logo, palette, système typographique complet : ce n'est pas dans les 500 $. Nous travaillons avec ce que vous avez déjà, et nous le mettons en valeur.
 
 **Quarante pages de contenu optimisé.** Une stratégie de contenu SEO complète est un mandat distinct, plus long et plus cher. Le forfait pose des fondations propres ; il ne remplace pas six mois de rédaction.
 
@@ -57,7 +57,7 @@ Le processus ici est fixe :
 - **Le formulaire rapide** — Vous choisissez l'offre et répondez à quelques questions sur votre entreprise. Environ deux minutes.
 - **Le formulaire détaillé** — Vous recevez par courriel le lien vers un second formulaire, d'une dizaine de minutes, surtout des choix en un clic. Vous préférez parler ? On le remplit ensemble pendant un appel de 15 minutes.
 - **La première version** — Une fois vos réponses reçues, votre site est prêt en cinq jours ouvrables. Vous nous donnez vos corrections **en une seule fois**.
-- **Votre accord, puis la mise en ligne** — Vous approuvez, vous réglez les 500 $, et le site est mis en ligne.
+- **Votre accord, puis la mise en ligne** — Vous approuvez, vous réglez les 500 $, et le site est mis en ligne.
 
 Une ronde de révision est incluse, et elle suffit presque toujours, parce que vous corrigez le vrai site plutôt qu'un dessin de site. C'est beaucoup plus facile de dire « ce paragraphe est faux » devant la page réelle que devant une maquette.
 
@@ -73,11 +73,11 @@ Ce n'est pas la qualité du code. C'est la structure.
 
 **Une ronde de révision, pas quatre.** Chaque ronde supplémentaire coûte du temps réel. En livrer une seule, sur un site complet, est ce qui rend le forfait tenable.
 
-## L'entretien, à partir de 75 $ par mois
+## L'entretien, à partir de 75 $ par mois
 
 C'est un service, pas une location. Il couvre les mises à jour techniques, les correctifs de sécurité, les sauvegardes automatiques, la surveillance de la disponibilité, et les petites modifications en cours d'année : heures d'ouverture, prix, coordonnées, ajout d'un service.
 
-Le tarif de base est de 75 $ par mois (tarif variable selon certains critères) : il peut augmenter selon la taille de votre entreprise, le volume de trafic vers votre site, le nombre de pages et la fréquence des modifications demandées. Les frais d'hébergement, de nom de domaine et de tout service propre au site sont à votre charge, payés directement aux fournisseurs. Les 500 $ couvrent la conception, la rédaction, la mise en place du site et la configuration de l'hébergement.
+Le tarif de base est de 75 $ par mois (tarif variable selon certains critères) : il peut augmenter selon la taille de votre entreprise, le volume de trafic vers votre site, le nombre de pages et la fréquence des modifications demandées. Les frais d'hébergement, de nom de domaine et de tout service propre au site sont à votre charge, payés directement aux fournisseurs. Les 500 $ couvrent la conception, la rédaction, la mise en place du site et la configuration de l'hébergement.
 
 Il est **facultatif**. Vous pouvez repartir avec les fichiers et les accès et gérer le site vous-même. La plupart des clients préfèrent ne plus avoir à y penser, et c'est exactement ce que ce montant achète.
 
@@ -99,4 +99,4 @@ Le forfait convient si vous êtes une PME de services, un professionnel ou un co
 
 Il ne convient pas si vous vendez en ligne, si vous avez besoin d'un système de réservation intégré, ou si votre positionnement exige une identité visuelle créée sur mesure. Dans ces cas, une agence traditionnelle fera mieux, et nous vous le dirons plutôt que de vous livrer un compromis que vous paierez quand même.
 
-[Choisissez l'offre à 500 $](/demarrer-mon-site) et répondez à quelques questions : vous verrez une première version de votre site avant de payer quoi que ce soit. Et si votre projet relève plutôt d'une agence, nous vous le dirons honnêtement.
+[Choisissez l'offre à 500 $](/demarrer-mon-site) et répondez à quelques questions : vous verrez une première version de votre site avant de payer quoi que ce soit. Et si votre projet relève plutôt d'une agence, nous vous le dirons honnêtement.

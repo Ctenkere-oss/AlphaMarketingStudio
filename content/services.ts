@@ -62,7 +62,7 @@ export const services: Service[] = [
     ],
     measure: [
       "Coût par demande de soumission, par appel ou par vente — selon votre objectif",
-      "Nombre de résultats livrés par tranche de 1 000 $ investis",
+      "Nombre de résultats livrés par tranche de 1 000 $ investis",
       "Durée de vie des publicités : combien tiennent au-delà de dix jours",
     ],
     excluded: [
@@ -79,7 +79,7 @@ export const services: Service[] = [
       {
         heading: "Ce qui ne va pas dans la plupart des comptes que nous ouvrons",
         paragraphs: [
-          "Quand un propriétaire de PME nous donne accès à son gestionnaire d'entreprise, nous retrouvons presque toujours les mêmes quatre choses. Un objectif de campagne réglé sur l'engagement ou le trafic, parce que c'est ce que la plateforme propose par défaut quand on clique sur « Booster ». Le pixel installé mais aucun événement de conversion configuré, donc l'algorithme n'a aucune idée de ce qui compte comme un succès. Huit ensembles de publicités qui se partagent 600 $ par mois, ce qui empêche chacun d'accumuler assez de données pour sortir de la phase d'apprentissage. Et une seule publicité, en ligne depuis quatre mois, qui a épuisé son audience.",
+          "Quand un propriétaire de PME nous donne accès à son gestionnaire d'entreprise, nous retrouvons presque toujours les mêmes quatre choses. Un objectif de campagne réglé sur l'engagement ou le trafic, parce que c'est ce que la plateforme propose par défaut quand on clique sur « Booster ». Le pixel installé mais aucun événement de conversion configuré, donc l'algorithme n'a aucune idée de ce qui compte comme un succès. Huit ensembles de publicités qui se partagent 600 $ par mois, ce qui empêche chacun d'accumuler assez de données pour sortir de la phase d'apprentissage. Et une seule publicité, en ligne depuis quatre mois, qui a épuisé son audience.",
           "Aucun de ces problèmes ne demande plus d'argent pour être réglé. Ils demandent que quelqu'un ouvre le compte et remette les choses dans le bon ordre.",
         ],
       },
@@ -87,7 +87,7 @@ export const services: Service[] = [
         heading: "La structure de compte que nous montons",
         paragraphs: [
           "Nous travaillons avec une structure volontairement simple, parce qu'un budget de PME ne supporte pas la complexité. Une campagne par objectif d'affaires, rarement plus de deux en même temps. À l'intérieur, deux ou trois ensembles de publicités au maximum : une audience large laissée à l'algorithme, une audience de reciblage sur les visiteurs et les gens qui ont regardé plus de la moitié d'une vidéo, et parfois une audience similaire bâtie sur votre liste de clients.",
-          "Le budget est géré à l'échelle de la campagne plutôt que réparti à la main entre les ensembles. Meta répartit mieux qu'un humain, à condition qu'on lui laisse assez de volume dans un même contenant. En dessous de 1 000 $ par mois, multiplier les ensembles est le moyen le plus rapide de ne jamais sortir de l'apprentissage.",
+          "Le budget est géré à l'échelle de la campagne plutôt que réparti à la main entre les ensembles. Meta répartit mieux qu'un humain, à condition qu'on lui laisse assez de volume dans un même contenant. En dessous de 1 000 $ par mois, multiplier les ensembles est le moyen le plus rapide de ne jamais sortir de l'apprentissage.",
         ],
       },
       {
@@ -112,7 +112,7 @@ export const services: Service[] = [
       {
         heading: "Le budget minimum pour que ça vaille la peine",
         paragraphs: [
-          "En dessous d'environ 750 $ par mois de budget média au Québec, une campagne met tellement de temps à accumuler des conversions que les décisions se prennent sur du bruit statistique. Ce n'est pas une règle absolue — un panier moyen élevé change tout — mais c'est le seuil en dessous duquel nous vous dirons franchement d'investir ailleurs d'abord : dans votre site, ou dans votre fiche Google.",
+          "En dessous d'environ 750 $ par mois de budget média au Québec, une campagne met tellement de temps à accumuler des conversions que les décisions se prennent sur du bruit statistique. Ce n'est pas une règle absolue — un panier moyen élevé change tout — mais c'est le seuil en dessous duquel nous vous dirons franchement d'investir ailleurs d'abord : dans votre site, ou dans votre fiche Google.",
           "C'est exactement le genre de conclusion que la consultation gratuite sert à établir avant que vous engagiez quoi que ce soit.",
         ],
       },
@@ -125,9 +125,9 @@ export const services: Service[] = [
     tier: "appui",
     nav: "Création de site web",
     h1: `Création de site web pour PME à ${site.pricing.website.label}`,
-    metaTitle: "Site web pour PME à Montréal : 500 $, prêt en 5 jours",
+    metaTitle: "Site web pour PME à Montréal : 500 $, prêt en 5 jours",
     metaDescription:
-      "Site web pour PME à Montréal : 500 $ forfaitaire, prêt 5 jours ouvrables après vos réponses, entretien dès 75 $/mois. Ce qui est inclus, ce qui ne l'est pas.",
+      "Site web pour PME à Montréal : 500 $ forfaitaire, prêt 5 jours ouvrables après vos réponses, entretien dès 75 $/mois. Ce qui est inclus, ce qui ne l'est pas.",
     promise:
       "Un site qui charge vite, se lit au téléphone et donne envie d'appeler. Vous voyez une première version avant de payer quoi que ce soit.",
     forWhom:
@@ -155,8 +155,8 @@ export const services: Service[] = [
     ],
     price: `${site.pricing.website.label} forfaitaire. Entretien facultatif à partir de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}). Hébergement et frais propres au site à votre charge.`,
     intro: [
-      `Un site web à ${site.pricing.website.label} pour une entreprise, ça fait lever un sourcil. C'est normal : la même chose se facture couramment entre 3 000 $ et 8 000 $ à Montréal. La page qui suit explique exactement ce que vous obtenez pour ce prix, ce que vous n'obtenez pas, et pourquoi ce prix est possible sans que le résultat soit bâclé.`,
-      "L'offre existe parce que nous rencontrons trop de PME qui n'ont pas de site du tout. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort là. Pendant ce temps, leurs clients cherchent leur nom sur Google et tombent sur une fiche Facebook incomplète.",
+      `Un site web à ${site.pricing.website.label} pour une entreprise, ça fait lever un sourcil. C'est normal : la même chose se facture couramment entre 3 000 $ et 8 000 $ à Montréal. La page qui suit explique exactement ce que vous obtenez pour ce prix, ce que vous n'obtenez pas, et pourquoi ce prix est possible sans que le résultat soit bâclé.`,
+      "L'offre existe parce que nous rencontrons trop de PME qui n'ont pas de site du tout. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort là. Pendant ce temps, leurs clients cherchent leur nom sur Google et tombent sur une fiche Facebook incomplète.",
     ],
     sections: [
       {
@@ -175,7 +175,7 @@ export const services: Service[] = [
         heading: "Pourquoi cinq jours suffisent",
         paragraphs: [
           "Parce que le calendrier n'est pas rempli par les allers-retours. Le délai habituel d'un projet web ne vient pas du montage : il vient des trois semaines d'attente entre l'envoi d'une maquette et le retour du client, multipliées par quatre rondes de révision.",
-          "Ici, le processus est fixe. Vous choisissez l'offre et répondez à un formulaire de deux minutes sur votre entreprise. Vous recevez ensuite par courriel le lien vers un second formulaire, d'une dizaine de minutes et fait surtout de choix en un clic ; si vous préférez parler, on le remplit ensemble pendant un appel de 15 minutes. Une fois vos réponses reçues, votre site est prêt en cinq jours ouvrables. Vous voyez la première version, vous nous donnez vos corrections en une seule fois, vous approuvez, vous réglez les 500 $, et le site est mis en ligne.",
+          "Ici, le processus est fixe. Vous choisissez l'offre et répondez à un formulaire de deux minutes sur votre entreprise. Vous recevez ensuite par courriel le lien vers un second formulaire, d'une dizaine de minutes et fait surtout de choix en un clic ; si vous préférez parler, on le remplit ensemble pendant un appel de 15 minutes. Une fois vos réponses reçues, votre site est prêt en cinq jours ouvrables. Vous voyez la première version, vous nous donnez vos corrections en une seule fois, vous approuvez, vous réglez les 500 $, et le site est mis en ligne.",
           "Une ronde de révision est incluse, et elle suffit dans la grande majorité des cas parce que vous voyez le vrai site, pas un dessin.",
         ],
       },
@@ -191,7 +191,7 @@ export const services: Service[] = [
         ],
         paragraphs: [
           `Le tarif de base est de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}). Il peut augmenter selon ${site.pricing.maintenance.criteres}. Vous connaissez le montant exact avant de vous engager.`,
-          "Les frais d'hébergement, de nom de domaine et de tout service lié au site lui-même sont à votre charge, payés directement aux fournisseurs. Les 500 $ couvrent la conception, la rédaction, la mise en place du site et la configuration de l'hébergement.",
+          "Les frais d'hébergement, de nom de domaine et de tout service lié au site lui-même sont à votre charge, payés directement aux fournisseurs. Les 500 $ couvrent la conception, la rédaction, la mise en place du site et la configuration de l'hébergement.",
           "L'entretien n'est pas obligatoire. Vous pouvez gérer le site vous-même : nous vous remettons les fichiers et les accès. La plupart des clients préfèrent ne pas y penser, et c'est exactement ce que ce montant achète.",
         ],
       },
@@ -213,7 +213,7 @@ export const services: Service[] = [
     h1: "Gestion de contenu Instagram et TikTok à Montréal",
     metaTitle: "Gestion de réseaux sociaux à Montréal : Instagram, TikTok",
     metaDescription:
-      "Ligne éditoriale, calendrier, publication et gestion de vos pages Instagram, Facebook et TikTok, à partir de 349 $ par mois, pour les PME du Grand Montréal.",
+      "Ligne éditoriale, calendrier, publication et gestion de vos pages Instagram, Facebook et TikTok, à partir de 349 $ par mois, pour les PME du Grand Montréal.",
     promise:
       "Une ligne éditoriale tenue dans la durée, vos vidéos et vos photos publiées avec régularité, et une présence qui ne s'arrête pas au bout de trois semaines.",
     forWhom:
@@ -286,7 +286,7 @@ export const services: Service[] = [
     h1: "Tournage vidéo + marketing pour les PME de Montréal",
     metaTitle: "Tournage vidéo + marketing pour PME du Grand Montréal",
     metaDescription:
-      "Notre vidéaste partenaire tourne vos vidéos et vos photos sur place, puis nous les publions ou les mettons en publicité Meta. À partir de 1 999 $, taxes en sus.",
+      "Notre vidéaste partenaire tourne vos vidéos et vos photos sur place, puis nous les publions ou les mettons en publicité Meta. À partir de 1 999 $, taxes en sus.",
     promise:
       "Notre vidéaste partenaire tourne vos vidéos et vos photos, puis nous les mettons au travail : sur vos réseaux, en publicité Meta, ou les deux.",
     forWhom:
@@ -406,16 +406,16 @@ export const mainService = services.find((s) => s.tier === "principal")!;
 export const supportServices = services.filter((s) => s.tier === "appui");
 
 export const servicesPage = {
-  h1: "Un produit principal, quatre services en appui",
+  h1: "La publicité Meta au centre, quatre services autour",
   metaTitle: "Publicité Meta à Montréal — services d'Alpha Marketing",
   metaDescription:
-    "Publicités Meta pour PME du Grand Montréal, quatre services qui les rendent plus efficaces, et deux agents IA : prospection B2B et réceptionniste 24/7.",
+    "Publicités Meta pour PME du Grand Montréal, quatre services qui les rendent plus rentables, et deux agents IA : prospection B2B et réceptionniste 24/7.",
   intro:
-    "Notre produit principal, c'est la gestion de campagnes de publicité Meta. C'est là que nous passons nos journées et c'est ce qui produit des résultats en semaines plutôt qu'en mois. Les quatre autres services existent parce qu'ils rendent cette publicité moins chère — pas parce qu'il fallait remplir un catalogue. À côté, le studio conçoit deux agents IA : l'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
-  mainLabel: "Le produit",
-  supportLabel: "Les services en appui",
+    "Notre produit principal, c'est la gestion de campagnes de publicité Meta : c'est là que nous passons nos journées, et c'est ce qui produit des résultats en semaines plutôt qu'en mois. Autour, quatre services qui se prennent seuls ou avec la publicité, et qui rendent chaque dollar investi plus rentable. À côté, le studio conçoit deux agents IA : l'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
+  mainLabel: "Le produit principal",
+  supportLabel: "Les services complémentaires",
   supportIntro:
-    "Chacun règle un problème qui fait monter votre coût par client : une page d'arrivée qui ne convertit pas, un profil social endormi que le prospect consulte avant d'appeler, un manque de vidéos pour alimenter vos publicités, une absence en recherche locale qui vous rend dépendant du budget média.",
+    "Chacun se prend seul ou avec la publicité, et chacun règle un problème qui fait monter votre coût par client : une page d'arrivée qui ne convertit pas, un profil social endormi que le prospect consulte avant d'appeler, un manque de vidéos pour alimenter vos publicités, une absence en recherche locale qui vous rend dépendant du budget publicitaire.",
   pricingNote:
     "Prix en dollars canadiens, taxes en sus. Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Le SEO local et les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.",
 } as const;

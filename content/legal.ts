@@ -33,7 +33,7 @@ export const privacy: LegalDoc = {
       heading: "Responsable de la protection des renseignements personnels",
       paragraphs: [
         `La Loi 25 exige qu'une personne soit désignée responsable de la protection des renseignements personnels. Chez ${site.legalName}, il s'agit de ${site.founder.name}.`,
-        `Toute demande relative à vos renseignements personnels peut lui être adressée à ${site.email}. [[À VALIDER : si vous obtenez une adresse postale d'entreprise, ajoutez-la ici — la LCAP exige une adresse postale valide dans chaque courriel commercial.]]`,
+        `Toute demande relative à vos renseignements personnels peut lui être adressée à ${site.email}, ou par la poste au ${site.postalAddress}.`,
       ],
     },
     {
@@ -54,7 +54,7 @@ export const privacy: LegalDoc = {
       list: [
         "Vous répondre lorsque vous nous écrivez, et préparer une proposition adaptée à votre situation.",
         "Préparer la première version de votre site web lorsque vous en faites la demande, vous envoyer le lien vers le second formulaire et, si vous l'avez demandé, vous proposer un appel.",
-        "Vous envoyer le guide et l'infolettre auxquels vous vous êtes inscrit, et uniquement s'il y a eu inscription confirmée.",
+        "Vous envoyer l'infolettre à laquelle vous vous êtes inscrit, et uniquement s'il y a eu inscription confirmée.",
         "Comprendre quelles pages du site sont utiles, si et seulement si vous avez consenti à la mesure d'audience.",
         "Protéger les formulaires contre les envois automatisés.",
       ],

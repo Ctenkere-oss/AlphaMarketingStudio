@@ -14,7 +14,7 @@ type State = "idle" | "sending" | "done" | "error";
  */
 export function NewsletterForm({
   source,
-  cta = "Recevoir le guide",
+  cta = "Je m'inscris",
   placeholder = "votre@courriel.com",
   className,
   layout = "row",
@@ -59,7 +59,7 @@ export function NewsletterForm({
     } catch {
       setState("error");
       setMessage(
-        "La connexion a échoué. Vérifiez votre réseau, ou écrivez-nous directement — nous vous envoyons le guide à la main.",
+        "La connexion a échoué. Vérifiez votre réseau, ou écrivez-nous directement — nous vous inscrivons à la main.",
       );
     }
   }

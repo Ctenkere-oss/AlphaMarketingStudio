@@ -1,4 +1,4 @@
-import { ButtonLink, TextLink } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { hero } from "@/content/home";
 
@@ -38,9 +38,6 @@ export function Hero() {
             <ButtonLink href={hero.ctaSecondary.href} size="lg" variant="secondary">
               {hero.ctaSecondary.label}
             </ButtonLink>
-            <TextLink href={hero.guideLink.href} standalone className="text-mute hover:text-mist">
-              {hero.guideLink.label}
-            </TextLink>
           </div>
         </div>
       </Container>

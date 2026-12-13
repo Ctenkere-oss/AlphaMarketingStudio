@@ -36,7 +36,7 @@ export function ServicesSection() {
     <Container as="section" id="services" className="py-section">
       <SectionHeading
         title={servicesPage.h1}
-        intro="Un seul de ces services est ce que nous vendons. Les quatre autres existent parce qu'ils le rendent plus efficace — et ils sont présentés comme tels."
+        intro="La publicité Meta est notre produit principal. Les quatre autres services se prennent seuls ou avec elle, et chacun la rend plus rentable."
       />
 
       <p className="mt-shelf flex items-center gap-3 text-small text-mute">
@@ -103,7 +103,7 @@ export function ServicesSection() {
               ))}
             </ul>
             <p className="mt-6 text-micro text-mute">
-              Simple par choix : sous 1 000 $ par mois, chaque ensemble de publicités
+              Simple par choix : sous 1 000 $ par mois, chaque ensemble de publicités
               supplémentaire retarde la sortie de la phase d&apos;apprentissage.
             </p>
           </div>

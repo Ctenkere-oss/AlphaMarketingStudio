@@ -13,12 +13,11 @@ import { MethodSection } from "@/components/sections/MethodSection";
 import { CaseStudySection } from "@/components/sections/CaseStudySection";
 import { AboutShort } from "@/components/sections/AboutShort";
 import { FaqSection } from "@/components/sections/FaqSection";
-import { GuideSection } from "@/components/sections/GuideSection";
 
 export const metadata: Metadata = buildMetadata({
   title: "Publicités Meta pour PME à Montréal | Alpha Marketing",
   description:
-    "Gestion de campagnes Facebook et Instagram pour PME du Grand Montréal. Sites web à 500 $ et réseaux sociaux en appui. Vous parlez au studio, sans intermédiaire.",
+    "Publicité Facebook et Instagram pour PME du Grand Montréal, avec site web à 500 $, réseaux sociaux, tournage vidéo et agents IA. Sans intermédiaire.",
   path: "/",
 });
 
@@ -48,7 +47,6 @@ export default function HomePage() {
       <WebOffer />
       <AboutShort />
       <FaqSection />
-      <GuideSection />
     </>
   );
 }

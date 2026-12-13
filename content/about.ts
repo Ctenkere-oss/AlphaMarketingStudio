@@ -21,7 +21,7 @@ export const about = {
   difference: {
     heading: "Ce qu'une grosse agence fait autrement",
     paragraphs: [
-      "Dans une agence, le budget d'une PME de 1 500 $ par mois n'arrive pas sur le bureau du meilleur stratège. Il arrive chez un gestionnaire de compte, qui relaie vos questions à un exécutant que vous ne rencontrerez jamais. Une partie de ce que vous payez sert à faire tourner cette chaîne.",
+      "Dans une agence, le budget d'une PME de 1 500 $ par mois n'arrive pas sur le bureau du meilleur stratège. Il arrive chez un gestionnaire de compte, qui relaie vos questions à un exécutant que vous ne rencontrerez jamais. Une partie de ce que vous payez sert à faire tourner cette chaîne.",
       "Ici, il n'y a pas de chaîne. Le studio qui monte votre compte publicitaire est aussi celui qui répond à vos courriels et qui vous explique votre rapport. Quand quelque chose ne fonctionne pas, vous le savez le jour où nous le voyons.",
       "La contrepartie honnête : nous prenons un nombre limité de mandats à la fois, et il nous arrive de refuser du travail. Une agence de trente personnes ne vous dira jamais non.",
     ],

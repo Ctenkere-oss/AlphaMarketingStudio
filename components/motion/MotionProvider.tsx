@@ -51,7 +51,7 @@ export function MotionProvider() {
   const pathname = usePathname();
   const lenis = useRef<LenisType | null>(null);
 
-  // Fenêtre surgissante ouverte (formulaire de l'offre à 500 $) : la page
+  // Fenêtre surgissante ouverte (formulaire de l'offre à 500 $) : la page
   // derrière ne doit plus défiler. Lenis s'arrête, puis reprend.
   useEffect(() => {
     const basculer = (e: Event) => {

@@ -56,7 +56,7 @@ export const alfa = {
     "Dans le respect des règles canadiennes anti-pourriel. ALFA trouve des entreprises qui correspondent à votre cible, vérifie chacune, leur envoie un premier courriel personnalisé depuis votre propre boîte, et remet à votre équipe une liste de numéros d'entreprise à appeler. Côté courriel, vous n'avez rien à faire.",
   carte:
     "Un agent IA qui trouve des prospects B2B, vérifie chacun, leur écrit depuis votre boîte et livre à votre équipe des numéros à appeler.",
-  prixCarte: "À partir de 650 $ / mois",
+  prixCarte: "À partir de 650 $ / mois",
   boutonHero: "Choisir mon forfait",
 
   etapesTitre: "Comment fonctionne ALFA",
@@ -371,7 +371,7 @@ export const forfaitsFlair: ForfaitFlair[] = [
   },
 ];
 
-/** « 1 250 $ » — espaces insécables comme séparateur de milliers et devant le $. */
+/** « 1 250 $ » — espaces insécables comme séparateur de milliers et devant le $. */
 export const dollars = (n: number) => `${n.toLocaleString("fr-CA").replace(/\s/g, "\u00A0")}\u00A0$`;
 
 /** Tableau comparatif : `true` = inclus, `false` = non inclus, texte = valeur. */
@@ -623,7 +623,7 @@ export const flair = {
     "Après votre pilote de 30 jours, vous êtes libre de gérer votre solution vous-même ou de nous en confier la gestion.",
   autonome: {
     titre: "Option 1 — Gestion autonome",
-    prix: `0 $/mois de maintenance auprès d'Alpha Marketing Studio`,
+    prix: `0 $/mois de maintenance auprès d'Alpha Marketing Studio`,
     points: [
       "Vous gérez votre assistant IA",
       "Vous conservez vos workflows personnalisés après paiement complet",

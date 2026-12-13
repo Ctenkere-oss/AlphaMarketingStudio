@@ -155,7 +155,7 @@ Aucun texte visible n'est codé en dur dans un composant.
 | Courriel, téléphone, ville, liens sociaux, **prix** | `content/site.ts` |
 | **Palier d'un service** (produit principal ou service en appui) | `content/services.ts`, champ `tier` |
 | Menu de navigation, pied de page | `content/nav.ts` |
-| Accueil : accroche, problème, méthode, étude de cas, guide | `content/home.ts` |
+| Accueil : accroche, problème, méthode, étude de cas | `content/home.ts` |
 | Services : promesses, livrables, exclusions, pages complètes | `content/services.ts` |
 | Prix de Publicités Meta, Réseaux sociaux et Tournage vidéo + marketing (grilles, cartes, données structurées) | `content/tarifs.ts` |
 | Agents IA ALFA et FLAIR : pages, forfaits, prix, FAQ, liens Stripe | `content/agents.ts` |
@@ -194,7 +194,7 @@ Le sommaire, la page, l'entrée dans l'index, le sitemap et l'image Open Graph s
 
 ## Infolettre — Microsoft 365
 
-**Comment ça marche.** Une inscription crée un contact dans la boîte `infolettre@`, dossier **Infolettre**, avec la catégorie *Infolettre — en attente*, et envoie un courriel de confirmation. Le clic sur « Confirmer » le fait passer à *Infolettre — confirmé* et envoie le guide. Les notes de chaque contact gardent l'historique daté (inscription, source, confirmation, désabonnement) : c'est votre preuve de consentement au sens de la LCAP.
+**Comment ça marche.** Une inscription crée un contact dans la boîte `infolettre@`, dossier **Infolettre**, avec la catégorie *Infolettre — en attente*, et envoie un courriel de confirmation. Le clic sur « Confirmer » le fait passer à *Infolettre — confirmé* et envoie le courriel de bienvenue. Les notes de chaque contact gardent l'historique daté (inscription, source, confirmation, désabonnement) : c'est votre preuve de consentement au sens de la LCAP.
 
 Les liens des courriels ouvrent une page avec un bouton ; c'est le bouton qui agit. Les filtres de sécurité des messageries ouvrent souvent les liens tout seuls : un lien qui confirmerait directement inscrirait des gens qui n'ont rien demandé.
 
@@ -286,16 +286,6 @@ FORM1_WEBHOOK_URL=http://localhost:3902/webhook npm run build && npm start
 ```
 
 Ouvrez http://localhost:3000/services/creation-site-web, cliquez « Choisir l'offre à 500 $ », remplissez avec des données fictives. Pour l'échec, arrêtez le faux webhook et renvoyez : le message d'échec doit s'afficher. Pour tester avec n8n, utilisez l'adresse *Test URL* du nœud Webhook (bouton « Listen for test event »).
-
----
-
-## Le guide en PDF (aimant principal)
-
-Le tunnel est complet et fonctionnel — il ne manque que le fichier.
-
-1. Rédigez le PDF « Les 7 erreurs qui font brûler un budget Meta Ads ».
-2. Déposez-le dans `public/`, par exemple `public/guide-meta-ads.pdf`, ou dans OneDrive avec un lien de partage public.
-3. Mettez ce chemin (`/guide-meta-ads.pdf`) ou ce lien dans `content/site.ts` → `newsletter.guideUrl`. Tant que le marqueur y est, les inscriptions fonctionnent mais le guide ne part pas.
 
 ---
 

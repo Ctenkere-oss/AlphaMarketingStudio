@@ -14,7 +14,7 @@ export const sujets = {
     libelle: "ALFA Essentiel",
     titre: "Démarrer avec ALFA Essentiel",
     intro:
-      "Laissez vos coordonnées : nous vous répondons sous 48 h pour fixer votre appel d'accueil de 30 minutes.",
+      "Laissez vos coordonnées : nous vous répondons sous 48 h ouvrables pour fixer votre appel d'accueil de 30 minutes.",
     message:
       "Bonjour, je souhaite démarrer avec le forfait ALFA Essentiel. Nos secteurs et villes cibles : ",
   },
@@ -22,7 +22,7 @@ export const sujets = {
     libelle: "ALFA Croissance",
     titre: "Démarrer avec ALFA Croissance",
     intro:
-      "Laissez vos coordonnées : nous vous répondons sous 48 h pour fixer votre appel d'accueil de 30 minutes.",
+      "Laissez vos coordonnées : nous vous répondons sous 48 h ouvrables pour fixer votre appel d'accueil de 30 minutes.",
     message:
       "Bonjour, je souhaite démarrer avec le forfait ALFA Croissance. Nos secteurs et villes cibles : ",
   },
@@ -30,7 +30,7 @@ export const sujets = {
     libelle: "Pilote FLAIR Réseaux sociaux",
     titre: "Démarrer mon pilote FLAIR Réseaux sociaux",
     intro:
-      "Laissez vos coordonnées : nous vous répondons sous 48 h pour fixer la consultation et l'analyse de vos besoins, première étape du pilote.",
+      "Laissez vos coordonnées : nous vous répondons sous 48 h ouvrables pour fixer la consultation et l'analyse de vos besoins, première étape du pilote.",
     message:
       "Bonjour, je souhaite démarrer un pilote FLAIR Réseaux sociaux. Notre entreprise, notre page Facebook et notre compte Instagram : ",
   },
@@ -38,7 +38,7 @@ export const sujets = {
     libelle: "Pilote FLAIR Essentiel",
     titre: "Démarrer mon pilote FLAIR Essentiel",
     intro:
-      "Laissez vos coordonnées : nous vous répondons sous 48 h pour fixer la consultation et l'analyse de vos besoins, première étape du pilote.",
+      "Laissez vos coordonnées : nous vous répondons sous 48 h ouvrables pour fixer la consultation et l'analyse de vos besoins, première étape du pilote.",
     message:
       "Bonjour, je souhaite démarrer un pilote FLAIR Essentiel. Notre entreprise et les canaux qui nous intéressent : ",
   },
@@ -46,7 +46,7 @@ export const sujets = {
     libelle: "Pilote FLAIR Professionnel",
     titre: "Démarrer mon pilote FLAIR Professionnel",
     intro:
-      "Laissez vos coordonnées : nous vous répondons sous 48 h pour fixer la consultation et l'analyse de vos besoins, première étape du pilote.",
+      "Laissez vos coordonnées : nous vous répondons sous 48 h ouvrables pour fixer la consultation et l'analyse de vos besoins, première étape du pilote.",
     message:
       "Bonjour, je souhaite démarrer un pilote FLAIR Professionnel. Notre entreprise et les canaux qui nous intéressent : ",
   },
@@ -54,7 +54,7 @@ export const sujets = {
     libelle: "Pilote FLAIR Premium",
     titre: "Démarrer mon pilote FLAIR Premium",
     intro:
-      "Laissez vos coordonnées : nous vous répondons sous 48 h pour fixer la consultation et l'analyse de vos besoins, première étape du pilote.",
+      "Laissez vos coordonnées : nous vous répondons sous 48 h ouvrables pour fixer la consultation et l'analyse de vos besoins, première étape du pilote.",
     message:
       "Bonjour, je souhaite démarrer un pilote FLAIR Premium. Notre entreprise et les canaux qui nous intéressent : ",
   },

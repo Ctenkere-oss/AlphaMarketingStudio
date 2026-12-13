@@ -87,7 +87,7 @@ export const site = {
      */
     directUrl: "[[À COMPLÉTER : URL publique de votre page de réservation Square]]" as string,
   },
-  responseTime: "48 h",
+  responseTime: "48 h ouvrables",
 
   /**
    * Réseaux sociaux. L'ordre ici est celui des icônes affichées.
@@ -114,13 +114,6 @@ export const site = {
       // le chemin de navigation d'où le lien a été copié.
       url: "https://www.facebook.com/profile.php?id=61581637425216",
     },
-    /** TikTok : mettre l'identifiant exact. Le lien reste masqué tant qu'il est vide. */
-    tiktok: {
-      owner: "studio",
-      label: "TikTok",
-      handle: "[[À COMPLÉTER : identifiant TikTok]]",
-      url: "",
-    },
     /** Profil personnel du fondateur, paramètres de partage retirés. */
     linkedin: {
       owner: "fondateur",
@@ -139,23 +132,14 @@ export const site = {
    * incomplète, le pied de page n'affiche que la ville et le serveur le
    * signale. Un marqueur n'est jamais envoyé à un abonné.
    */
-  postalAddress: "294, chemin de la Plucheraie, [[À COMPLÉTER : ville (QC) et code postal]]" as string,
+  postalAddress: "294, chemin de la Plucheraie, Sainte-Marthe-sur-le-Lac (QC) J0N 1P0" as string,
 
   /** Infolettre — voir lib/infolettre.ts. */
-  newsletter: {
-    /**
-     * Le guide PDF promis à l'inscription. Une URL complète, ou un chemin
-     * vers un fichier placé dans `public/` (par exemple `/guide-meta-ads.pdf`).
-     * Tant que le marqueur est en place, l'inscription fonctionne mais le
-     * guide n'est pas envoyé.
-     */
-    guideUrl: "[[À COMPLÉTER : URL du guide PDF « Les 7 erreurs qui font brûler un budget Meta Ads »]]" as string,
-  },
   languages: ["fr-CA", "en-CA"],
 
   /** Tarifs affichés publiquement. Modifier ici, jamais dans les composants. */
   pricing: {
-    website: { amount: 500, currency: "CAD", label: "500 $" },
+    website: { amount: 500, currency: "CAD", label: "500 $" },
     /**
      * Entretien du site, facultatif. Prix de base minimum : il peut
      * augmenter selon la taille de l'entreprise, le trafic, etc.
@@ -164,7 +148,7 @@ export const site = {
     maintenance: {
       amount: 75,
       currency: "CAD",
-      label: "75 $",
+      label: "75 $",
       variable: "tarif variable selon certains critères",
       criteres:
         "la taille de votre entreprise, le volume de trafic vers votre site, le nombre de pages et la fréquence des modifications demandées",

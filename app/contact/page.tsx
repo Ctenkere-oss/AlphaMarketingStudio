@@ -13,7 +13,7 @@ import { lireSujet, sujets } from "@/content/sujets";
 export const metadata: Metadata = buildMetadata({
   title: "Contact — Alpha Marketing Studio, agence à Montréal",
   description:
-    "Écrivez-nous : publicités Meta, site web à 500 $, réseaux sociaux, SEO local ou agents IA pour PME du Québec. Réponse sous 48 h ouvrables, sans engagement.",
+    "Écrivez-nous : publicités Meta, site web à 500 $, réseaux sociaux, SEO local ou agents IA pour PME du Québec. Réponse sous 48 h ouvrables, sans engagement.",
   path: "/contact",
 });
 
@@ -55,7 +55,7 @@ export default async function ContactPage({ searchParams }: Props) {
               <h1 className="max-w-2xl text-display-2 text-bone">Parlons de votre entreprise</h1>
               <p className="mt-6 max-w-2xl text-lead text-mist">
                 Décrivez en quelques lignes ce que vous vendez, à qui, et ce que vous cherchez à
-                régler : publicité, site web, réseaux sociaux ou agent IA. Nous vous répondons sous 48 h
+                régler : publicité, site web, réseaux sociaux, tournage vidéo ou agent IA. Nous vous répondons sous 48 h
                 ouvrables, avec des questions précises ou une proposition d&apos;appel.
               </p>
             </>
@@ -126,7 +126,7 @@ export default async function ContactPage({ searchParams }: Props) {
               <div>
                 <dt className="text-micro text-mute">Délai de réponse</dt>
                 <dd className="mt-1 text-mist">
-                  {site.responseTime} ouvrables
+                  {site.responseTime}
                   <span className="mt-0.5 block text-micro text-mute">{site.hours}</span>
                 </dd>
               </div>

@@ -13,6 +13,7 @@ import { slugify } from "@/lib/slug";
 import { WebOffer } from "@/components/sections/WebOffer";
 import { BoutonOffre } from "@/components/site-web/BoutonOffre";
 import { barryAvocat } from "@/content/realisations";
+import { caseStudy } from "@/content/home";
 import { TextLink } from "@/components/ui/Button";
 import { tarifsParService } from "@/components/tarifs/Tarifs";
 import { offresSchema } from "@/content/tarifs";
@@ -129,6 +130,42 @@ export default async function ServiceChildPage({ params }: Props) {
               </section>
             ))}
           </div>
+
+          {service.slug === "publicite-meta" ? (
+            <section
+              aria-labelledby="realisation"
+              className="relative mt-12 overflow-hidden rounded-frame border border-indigo/40 bg-ink-raised p-6 sm:p-8"
+            >
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-accent" />
+              <p className="text-micro text-mute">Une réalisation · {caseStudy.client}</p>
+              <h2 id="realisation" className="mt-2 font-display text-title font-bold text-bone">
+                {caseStudy.title}
+              </h2>
+              <p className="mt-2 text-small text-mist">
+                Campagne Loi C-12, Facebook et Instagram, 30 jours, au Québec.
+              </p>
+              <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-4">
+                {caseStudy.chiffres.map((c) => (
+                  <div key={c.libelle} className="bg-ink-raised p-4">
+                    <dt className="sr-only">{c.libelle}</dt>
+                    <dd>
+                      <span className="text-gradient block font-display text-subtitle font-bold whitespace-nowrap">
+                        {c.valeur}
+                      </span>
+                      <span aria-hidden="true" className="mt-1.5 block text-micro text-mist">
+                        {c.libelle}
+                      </span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-5">
+                <TextLink href="/#etude-de-cas" standalone>
+                  Voir l&apos;étude de cas complète
+                </TextLink>
+              </p>
+            </section>
+          ) : null}
 
           {Tarifs ? <Tarifs /> : null}
 

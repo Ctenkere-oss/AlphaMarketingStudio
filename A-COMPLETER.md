@@ -14,12 +14,11 @@ npm run todos
 
 ## Bloquant — visible sur le site public
 
-### 1. Chiffres de l'étude de cas — Barry Avocat
+### 1. Chiffres de l'étude de cas — Barry Avocat — réglé
 
-`content/home.ts` lignes **112**, **116**, **120**
+Les chiffres viennent du bilan de la campagne Loi C-12 (15 octobre 2026) : `content/home.ts` → `caseStudy`, repris sur la page Publicités Meta. Le bilan porte la mention « Confidentiel » : **confirmez par écrit avec Me Barry qu'il accepte la publication de ces chiffres** (un courriel suffit).
 
-| Emplacement | Ce qu'il faut |
-|---|---|
+---|---|
 | Croissance de l'audience | Abonnés gagnés sur la période, Instagram et TikTok |
 | Portée des publications | Comptes atteints par mois, moyenne sur trois mois |
 | Demandes de consultation | Demandes attribuées aux réseaux sociaux |
@@ -62,25 +61,13 @@ Tant que le champ contient le marqueur, le repli n'affiche que votre courriel �
 
 > **À vérifier après le déploiement.** Je n'ai pas pu tester l'intégration : le réseau de cet environnement de développement bloque `square.site`. Le code est écrit pour les deux comportements possibles du script d'intégration, mais ouvrez `/reservation` sur le site en ligne, cliquez « Afficher le calendrier », et confirmez que le calendrier apparaît. S'il ne s'affiche pas au bout de huit secondes, la page bascule d'elle-même sur le repli — dites-le-moi et j'ajusterai.
 
-### 3. Le guide en PDF
+### 3. Guide gratuit — retiré
 
-Le tunnel complet est en place : formulaire → double opt-in → courriel de livraison. Il ne manque que le fichier.
+L'offre de guide gratuit a été retirée du site. L'infolettre reste : à la confirmation, l'abonné reçoit `content/emails/01-bienvenue.md`.
 
-1. Rédigez **« Les 7 erreurs qui font brûler un budget Meta Ads »**.
-2. Déposez-le dans `public/` (par exemple `public/guide-meta-ads.pdf`), ou dans OneDrive avec un lien de partage public.
-3. Mettez ce chemin ou ce lien dans `content/site.ts` → `newsletter.guideUrl`, à la place du marqueur.
+### 4. TikTok — retiré
 
-Tant que le marqueur est en place, les inscriptions et les confirmations fonctionnent, mais **le guide ne part pas** — alors que le site le promet.
-
-### 4. Identifiant TikTok
-
-`content/site.ts` → `social.tiktok`
-
-Le lien est **automatiquement masqué** tant que le champ `url` est vide — le site ne montre donc aucun lien mort aujourd'hui. Remplissez-le pour le faire apparaître dans le pied de page, sur la page À propos, sur la page Contact et dans les données structurées.
-
-Votre profil Instagram a une story à la une « TIKTOK » : l'identifiant est probablement déjà actif.
-
-> **LinkedIn — réglé le 13 décembre.** Votre profil personnel est branché. Comme c'est le vôtre et non celui du studio, il est rattaché à vous seul (`Person`) dans les données structurées, pas à l'entreprise.
+Le studio n'affiche pas de compte TikTok sur le site.
 
 ### 5. Nom de domaine — réglé le 13 décembre
 
@@ -105,7 +92,7 @@ Voir `.env.example`. Sans elles, le site fonctionne mais **l'infolettre et le fo
 
 ### 8. Infolettre — premiers envois depuis Outlook
 
-L'infolettre passe par Microsoft 365 depuis le 13 décembre. Le site envoie seul la confirmation et le guide ; les courriels 2 à 4 de `content/emails/` ne sont plus automatiques et deviennent de la matière pour vos premières infolettres. Mode d'emploi, et **pied de page obligatoire** à coller dans chaque envoi : `content/emails/00-lisez-moi.md`.
+L'infolettre passe par Microsoft 365 depuis le 13 décembre. Le site envoie seul la confirmation et le courriel de bienvenue ; les courriels 2 à 4 de `content/emails/` ne sont plus automatiques et deviennent de la matière pour vos premières infolettres. Mode d'emploi, et **pied de page obligatoire** à coller dans chaque envoi : `content/emails/00-lisez-moi.md`.
 
 ---
 
@@ -138,12 +125,9 @@ Le formulaire 1 est en place, tel que décrit dans « Website service ($500) —
 
 > **Les textes légaux du site sont des gabarits sérieux, pas des avis juridiques.** Ils ont été rédigés pour une entreprise de services québécoise soumise à la Loi 25 et à la LCAP, mais ils doivent être relus par un professionnel du droit avant d'être considérés comme définitifs. Les quatre passages ci-dessous sont ceux où seul vous — ou votre avocat, ou votre comptable — pouvez trancher.
 
-### 9. Adresse postale d'entreprise
-`content/legal.ts` ligne **36**, `content/site.ts` → `postalAddress`, et le pied de page de `content/emails/00-lisez-moi.md`
+### 9. Adresse postale d'entreprise — réglé
 
-**La LCAP exige une adresse postale valide dans chaque courriel commercial.** Une case postale convient. Sans elle, votre infolettre n'est pas conforme, même avec le double opt-in.
-
-> **En partie réglé le 13 décembre** : la rue est enregistrée (294, chemin de la Plucheraie). Il manque **la ville et le code postal**. D'ici là, les courriels automatiques n'affichent que « Montréal (QC) » et le serveur le signale à chaque envoi.
+294, chemin de la Plucheraie, Sainte-Marthe-sur-le-Lac (QC) J0N 1P0 : dans `content/site.ts` → `postalAddress`, dans la politique de confidentialité, dans le pied de page des courriels automatiques et dans `content/emails/00-lisez-moi.md`. Si vous préférez ne pas afficher cette adresse sur le site, une case postale convient aussi.
 
 ### 10. Durée de conservation des documents de mandat
 `content/legal.ts` ligne **75** — à faire confirmer par votre comptable.
@@ -166,11 +150,9 @@ Vide, donc non affiché. Si vous êtes immatriculé au registre des entreprises 
 
 ## Décisions commerciales à trancher
 
-### 14. Prix de la gestion publicitaire et du contenu social
+### 14. Prix des services — réglé
 
-Affichés « sur soumission » sur la page Services (`content/services.ts` → champ `price` de chaque service). **Je n'ai fabriqué aucun montant.**
-
-Si vous voulez afficher un « à partir de », c'est un avantage réel face aux agences qui cachent tout — mais c'est votre décision, et elle doit être tenable.
+Les prix de Publicités Meta, Gestion des réseaux sociaux et Tournage vidéo + marketing sont affichés : `content/tarifs.ts`. Le SEO local reste « sur soumission ».
 
 ### 15. Seuil de budget publicitaire
 
@@ -201,7 +183,7 @@ Puis, une fois le site déployé (voir `README.md` § Déploiement sur Netlify) 
 - [ ] Netlify → Functions : `menage-infolettre` porte le badge *Scheduled*, et **Run now** affiche `HTTP 200`.
 
 - [ ] Testez le formulaire de contact de bout en bout — vous devez **recevoir le courriel** et atterrir sur `/merci`.
-- [ ] Testez l'inscription à l'infolettre — vous devez **recevoir le courriel de confirmation**, puis le guide.
+- [ ] Testez l'inscription à l'infolettre — vous devez **recevoir le courriel de confirmation**, puis le courriel de bienvenue.
 - [ ] Vérifiez que le lien de désabonnement fonctionne en un clic.
 - [ ] Passez le site au [validateur de résultats enrichis de Google](https://search.google.com/test/rich-results).
 - [ ] Soumettez `sitemap.xml` dans la Google Search Console.

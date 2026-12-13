@@ -26,7 +26,7 @@ export function WebOffer({ surLaPage = false }: { surLaPage?: boolean } = {}) {
 
         <div className="relative grid-12 gap-y-shelf p-8 sm:p-12 lg:p-16">
           <div className="col-span-12 lg:col-span-6">
-            <p className="text-small text-mute">Service en appui</p>
+            <p className="text-small text-mute">Service complémentaire</p>
             <h2 className="mt-5 text-display-2 text-bone">Votre site, vu avant de payer</h2>
             <p className="mt-6 max-w-read text-mist">
               Une publicité qui envoie vers une page d&apos;arrivée molle coûte plus cher, quel que

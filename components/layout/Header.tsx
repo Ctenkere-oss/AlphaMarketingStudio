@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { primaryCta, primaryNav } from "@/content/nav";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { primaryCta, primaryNav, servicesMenu } from "@/content/nav";
 import { ButtonLink } from "@/components/ui/Button";
 import { Wordmark } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
@@ -20,6 +20,32 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+
+  // Sous-menu « Services » (grand écran) : même principe, il se referme
+  // de lui-même au changement de page.
+  const [servicesOuvertSur, setServicesOuvertSur] = useState<string | null>(null);
+  const servicesOuvert = servicesOuvertSur === pathname;
+  const servicesRef = useRef<HTMLDivElement>(null);
+  const servicesBoutonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!servicesOuvert) return;
+    const fermer = (e: Event) => {
+      if (e instanceof KeyboardEvent) {
+        if (e.key !== "Escape") return;
+        setServicesOuvertSur(null);
+        servicesBoutonRef.current?.focus();
+        return;
+      }
+      if (!servicesRef.current?.contains(e.target as Node)) setServicesOuvertSur(null);
+    };
+    document.addEventListener("keydown", fermer);
+    document.addEventListener("pointerdown", fermer);
+    return () => {
+      document.removeEventListener("keydown", fermer);
+      document.removeEventListener("pointerdown", fermer);
+    };
+  }, [servicesOuvert]);
 
   // L'en-tête ne se densifie qu'une fois le héros dépassé.
   useEffect(() => {
@@ -91,19 +117,98 @@ export function Header() {
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
-          {primaryNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              className={cn(
-                "rounded-md px-3 py-2 text-small font-medium transition-colors",
-                isActive(item.href) ? "text-bone" : "text-mist hover:text-bone",
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {primaryNav.map((item) =>
+            item.href === "/services" ? (
+              <div
+                key={item.href}
+                ref={servicesRef}
+                className="relative"
+                onMouseEnter={() => setServicesOuvertSur(pathname)}
+                onMouseLeave={() => setServicesOuvertSur(null)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node)) setServicesOuvertSur(null);
+                }}
+              >
+                <button
+                  ref={servicesBoutonRef}
+                  type="button"
+                  aria-expanded={servicesOuvert}
+                  aria-controls="sous-menu-services"
+                  onClick={(e) => {
+                    // À la souris, le survol a déjà ouvert le menu : le clic le
+                    // garde ouvert. Au clavier ou au doigt, il bascule.
+                    if ((e.nativeEvent as PointerEvent).pointerType === "mouse") setServicesOuvertSur(pathname);
+                    else setServicesOuvertSur((c) => (c === pathname ? null : pathname));
+                  }}
+                  className={cn(
+                    "flex items-center gap-1 rounded-md px-3 py-2 text-small font-medium transition-colors",
+                    isActive(item.href) ? "text-bone" : "text-mist hover:text-bone",
+                  )}
+                >
+                  {item.label}
+                  <ChevronDown
+                    size={15}
+                    aria-hidden="true"
+                    className={cn("transition-transform", servicesOuvert && "rotate-180")}
+                  />
+                </button>
+
+                {/* Le panneau commence au ras du bouton : le pointeur passe de
+                    l'un à l'autre sans traverser de vide qui refermerait le menu. */}
+                <div
+                  id="sous-menu-services"
+                  hidden={!servicesOuvert}
+                  className="absolute top-full left-1/2 w-[38rem] -translate-x-1/2 pt-3"
+                >
+                  <div className="overflow-hidden rounded-frame border border-line bg-ink-raised shadow-[0_24px_60px_-24px_rgb(0_0_0/0.8)]">
+                    <span aria-hidden="true" className="block h-px bg-accent" />
+                    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-6 gap-y-5 p-6">
+                      {servicesMenu.map((groupe, g) => (
+                        <div key={groupe.title} className={g === 1 ? "row-span-2" : ""}>
+                          <p className="text-micro text-mute">{groupe.title}</p>
+                          <ul className="mt-1.5">
+                            {groupe.items.map((lien) => (
+                              <li key={lien.href}>
+                                <Link
+                                  href={lien.href}
+                                  aria-current={pathname === lien.href ? "page" : undefined}
+                                  className={cn(
+                                    "flex min-h-10 items-center rounded-md text-small transition-colors",
+                                    pathname === lien.href ? "text-bone" : "text-mist hover:text-bone",
+                                  )}
+                                >
+                                  {lien.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                    <Link
+                      href="/services"
+                      className="flex min-h-12 items-center justify-between border-t border-line px-6 text-small font-semibold text-link transition-colors hover:text-bone"
+                    >
+                      Voir tous les services et les prix
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                className={cn(
+                  "rounded-md px-3 py-2 text-small font-medium transition-colors",
+                  isActive(item.href) ? "text-bone" : "text-mist hover:text-bone",
+                )}
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="hidden lg:block">
@@ -145,6 +250,24 @@ export function Header() {
                 >
                   {item.label}
                 </Link>
+                {item.href === "/services" ? (
+                  <ul className="-mt-1 pb-4">
+                    {servicesMenu.flatMap((groupe) => groupe.items).map((lien) => (
+                      <li key={lien.href}>
+                        <Link
+                          href={lien.href}
+                          aria-current={pathname === lien.href ? "page" : undefined}
+                          className={cn(
+                            "flex min-h-11 items-center pl-4 text-body transition-colors",
+                            pathname === lien.href ? "text-bone" : "text-mist",
+                          )}
+                        >
+                          {lien.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </li>
             ))}
           </ul>

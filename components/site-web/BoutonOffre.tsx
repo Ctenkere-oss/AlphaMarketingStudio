@@ -7,7 +7,7 @@ import { formulaire1, siteWeb } from "@/content/site-web";
 import { cn } from "@/lib/cn";
 
 /*
- * Offre de site web à 500 $ : bouton + fenêtre surgissante du formulaire 1.
+ * Offre de site web à 500 $ : bouton + fenêtre surgissante du formulaire 1.
  *
  * Une seule fenêtre pour tout le site (<FenetreOffre />, montée dans le
  * gabarit racine). Chaque <BoutonOffre /> l'ouvre par un événement : les

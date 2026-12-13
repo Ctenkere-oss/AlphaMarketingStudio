@@ -16,7 +16,7 @@ import { graph, isGraphConfigured, mailbox, sendGraphMail } from "./microsoft-gr
  * preuve exigée par la LCAP.
  *
  *   inscription  →  « Infolettre — en attente »  + courriel de confirmation
- *   clic         →  « Infolettre — confirmé »    + courriel du guide
+ *   clic         →  « Infolettre — confirmé »    + courriel de bienvenue
  *   désabonnement → « Infolettre — désabonné »
  *
  * L'infolettre elle-même s'envoie depuis Outlook, aux seuls contacts
@@ -176,32 +176,22 @@ function courrielConfirmation(email: string) {
   return gabarit(
     email,
     `<p>Bonjour,</p>
-<p>Vous avez demandé à recevoir l'infolettre d'${echapper(site.name)} et le guide « Les 7 erreurs qui font brûler un budget Meta Ads ». Il reste une étape : confirmer que cette adresse est bien la vôtre.</p>
+<p>Vous avez demandé à recevoir l'infolettre d'${echapper(site.name)}. Il reste une étape : confirmer que cette adresse est bien la vôtre.</p>
 <p style="margin:28px 0"><a href="${lien}" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#4f46e5;color:#ffffff;font-weight:600;text-decoration:none">Confirmer mon inscription</a></p>
 <p style="font-size:14px;color:#52525b">Le lien est valable ${VALIDITE_CONFIRMATION_JOURS} jours. Si vous n'avez rien demandé, ignorez ce courriel : sans confirmation, cette adresse ne recevra rien d'autre.</p>`,
-    "Un clic pour confirmer, et le guide part.",
+    "Un clic pour confirmer votre inscription.",
   );
 }
 
-/** Le courriel du guide, rédigé dans content/emails/01-livraison-guide.md. */
-async function courrielGuide(email: string, guide: string) {
-  const fichier = path.join(process.cwd(), "content/emails/01-livraison-guide.md");
+/** Le courriel de bienvenue, rédigé dans content/emails/01-bienvenue.md. */
+async function courrielBienvenue(email: string) {
+  const fichier = path.join(process.cwd(), "content/emails/01-bienvenue.md");
   const { data, content } = matter(await fs.readFile(fichier, "utf8"));
-  const html = (await marked.parse(content.replaceAll("LIEN_VERS_LE_PDF", guide))).replace(
-    /<a href=/g,
-    '<a style="color:#4f46e5" href=',
-  );
+  const html = (await marked.parse(content)).replace(/<a href=/g, '<a style="color:#4f46e5" href=');
   return {
-    objet: String(data.objet ?? "Votre guide est prêt"),
+    objet: String(data.objet ?? "Bienvenue dans l'infolettre"),
     html: gabarit(email, html, String(data.preheader ?? "")),
   };
-}
-
-/** URL du guide, ou `null` tant que le marqueur est en place. */
-function urlGuide(): string | null {
-  const url = site.newsletter.guideUrl;
-  if (!url || url.startsWith("[[")) return null;
-  return url.startsWith("/") ? absoluteUrl(url) : url;
 }
 
 // ---------------------------------------------------------------------------
@@ -250,15 +240,7 @@ export async function confirmer(jeton: string): Promise<Confirmation> {
 
   await enregistrer(c, email, STATUT.confirme, "inscription confirmée par le lien du courriel");
 
-  const guide = urlGuide();
-  if (!guide) {
-    console.warn(
-      "[infolettre] inscription confirmée, mais le guide n'est pas envoyé : `newsletter.guideUrl` n'est pas encore renseigné dans content/site.ts.",
-    );
-    return "confirme";
-  }
-
-  const { objet, html } = await courrielGuide(email, guide);
+  const { objet, html } = await courrielBienvenue(email);
   const parti = await sendGraphMail({
     from: boiteInfolettre(),
     to: [email],
@@ -268,7 +250,7 @@ export async function confirmer(jeton: string): Promise<Confirmation> {
     // vous lisez vraiment, pas dans la boîte d'expédition de l'infolettre.
     replyTo: site.email,
   });
-  if (!parti) console.error("[infolettre] inscription confirmée, mais le courriel du guide n'est pas parti");
+  if (!parti) console.error("[infolettre] inscription confirmée, mais le courriel de bienvenue n'est pas parti");
   return "confirme";
 }
 

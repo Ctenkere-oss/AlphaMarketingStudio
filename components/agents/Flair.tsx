@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Puces } from "@/components/agents/Blocs";
+import { OngletsFlair } from "@/components/agents/OngletsFlair";
 import {
   dollars,
   flair,
@@ -227,13 +228,17 @@ export function TableauForfaits() {
       </summary>
 
       <div className="border-t border-line px-2 pb-4 sm:px-4">
-        <p className="px-3 pt-3 text-micro text-mute sm:hidden">
-          Faites glisser le tableau pour voir les quatre forfaits.
-        </p>
+        {/* Petit écran : un onglet par forfait, sans défilement de côté. */}
+        <div className="md:hidden">
+          <OngletsFlair
+            forfaits={forfaitsFlair.map((f) => ({ cle: f.cle, nom: f.nom, badge: f.badge }))}
+            lignes={tableauFlair}
+          />
+        </div>
         {/* `relative` : les textes réservés aux lecteurs d'écran des cellules
             sont en position absolue ; sans référence ici, ils sortiraient du
             cadre défilant et élargiraient toute la page sur mobile. */}
-        <div className="relative overflow-x-auto" tabIndex={0} aria-label={flair.tableauTitre}>
+        <div className="relative hidden overflow-x-auto md:block" tabIndex={0} aria-label={flair.tableauTitre}>
           <table className="w-full min-w-[40rem] border-collapse text-left">
             <caption className="sr-only">
               Comparaison des forfaits Réseaux sociaux, Essentiel, Professionnel et Premium de FLAIR
@@ -377,7 +382,7 @@ export function MaintenanceOptions() {
         <h3 className="font-display text-title font-bold text-bone">{autonome.titre}</h3>
         <p className="mt-5 flex flex-wrap items-baseline gap-x-2">
           <span className="text-gradient font-display text-[clamp(2.4rem,1.9rem+2vw,3.2rem)] leading-none font-bold">
-            0 $
+            0 $
           </span>
           <span className="text-small text-mist">/mois de maintenance auprès d&apos;Alpha Marketing Studio</span>
         </p>

@@ -22,10 +22,10 @@ export interface NewsletterProvider {
 }
 
 const CONFIRMATION =
-  "Presque terminé. Ouvrez le courriel de confirmation que nous venons de vous envoyer — le guide part dès que vous aurez cliqué.";
+  "Presque terminé. Ouvrez le courriel de confirmation que nous venons de vous envoyer — l'inscription sera active dès que vous aurez cliqué.";
 
 const DEJA_INSCRIT =
-  "Vous êtes déjà sur la liste. Le guide vous a été envoyé lors de votre inscription ; écrivez-nous si vous ne le trouvez plus.";
+  "Vous êtes déjà sur la liste. Merci : la prochaine infolettre arrivera dans votre boîte de réception.";
 
 /**
  * Microsoft 365 — voir infolettre.ts. Double opt-in : le contact reste

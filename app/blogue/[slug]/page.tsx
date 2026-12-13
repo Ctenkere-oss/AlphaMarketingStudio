@@ -8,7 +8,6 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
-import { ExitIntent } from "@/components/ExitIntent";
 import { allArticles, allSlugs, formatDate, getArticle } from "@/lib/blog";
 import { site } from "@/content/site";
 
@@ -96,10 +95,10 @@ export default async function ArticlePage({ params }: Props) {
               Ce genre d&apos;analyse, deux fois par mois
             </h2>
             <p className="mt-2 text-small text-mist">
-              Vous recevez d&apos;abord le guide sur les sept erreurs qui font brûler un budget
-              Meta Ads, puis l&apos;infolettre. Désabonnement en un clic.
+              Le nouvel article, et une observation tirée des comptes publicitaires que nous
+              gérons. Désabonnement en un clic.
             </p>
-            <NewsletterForm source={`blogue:${article.slug}`} cta="Recevoir le guide" className="mt-5" />
+            <NewsletterForm source={`blogue:${article.slug}`} cta="Je m'inscris" className="mt-5" />
           </div>
 
           <div className="mt-10 max-w-read rounded-frame border border-line bg-ink-raised p-6 sm:p-8">
@@ -158,7 +157,6 @@ export default async function ArticlePage({ params }: Props) {
       </Container>
 
       {/* Intention de sortie : sur les articles seulement, jamais sur l'accueil. */}
-      <ExitIntent source={`blogue-sortie:${article.slug}`} />
     </>
   );
 }

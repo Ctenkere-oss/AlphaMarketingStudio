@@ -7,6 +7,30 @@ export const primaryNav: NavItem[] = [
   { href: "/contact", label: "Contact" },
 ];
 
+/** Sous-menu « Services » de l'en-tête, regroupé comme la page Services. */
+export const servicesMenu: { title: string; items: NavItem[] }[] = [
+  {
+    title: "Le produit principal",
+    items: [{ href: "/services/publicite-meta", label: "Publicités Meta" }],
+  },
+  {
+    title: "Services complémentaires",
+    items: [
+      { href: "/services/creation-site-web", label: "Création de site web" },
+      { href: "/services/gestion-reseaux-sociaux", label: "Gestion des réseaux sociaux" },
+      { href: "/services/tournage-video-marketing", label: "Tournage vidéo + marketing" },
+      { href: "/services/seo-local", label: "SEO local" },
+    ],
+  },
+  {
+    title: "Agents IA",
+    items: [
+      { href: "/services/alfa-prospection-b2b", label: "ALFA — prospection B2B" },
+      { href: "/services/flair-receptionniste-ia", label: "FLAIR — réceptionniste IA" },
+    ],
+  },
+];
+
 export const footerNav: { title: string; items: NavItem[] }[] = [
   {
     title: "Services",

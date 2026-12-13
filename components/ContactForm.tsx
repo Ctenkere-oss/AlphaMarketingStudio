@@ -163,7 +163,7 @@ export function ContactForm({ sujet }: { sujet?: CleSujet | null }) {
           {status === "sending" ? "Envoi en cours…" : "Envoyer ma demande"}
         </Button>
         <p aria-live="polite" className="text-micro text-mute">
-          {status === "sending" ? "Un instant, nous transmettons votre message." : "Réponse sous 48 h."}
+          {status === "sending" ? "Un instant, nous transmettons votre message." : "Réponse sous 48 h ouvrables."}
         </p>
       </div>
     </form>

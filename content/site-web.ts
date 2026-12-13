@@ -1,14 +1,14 @@
 import { site } from "./site";
 
 /**
- * Offre de site web à 500 $ : parcours et formulaire 1.
+ * Offre de site web à 500 $ : parcours et formulaire 1.
  *
  * Source : « Website service ($500) — Client intake forms » (13 décembre
  * 2026). Le site ne gère que le formulaire 1 (fenêtre surgissante) et son
  * envoi au webhook n8n. Le reste — enregistrement des réponses, courriels
  * d'alerte, courriel de suivi, formulaire 2 — est construit dans n8n.
  *
- *   bouton « Choisir l'offre à 500 $ » → fenêtre du formulaire 1
+ *   bouton « Choisir l'offre à 500 $ » → fenêtre du formulaire 1
  *   → envoi multipart/form-data à FORM1_WEBHOOK_URL (n8n)
  *   → message de confirmation dans la fenêtre
  *
@@ -109,9 +109,9 @@ export const siteWeb = {
   chemin: "/demarrer-mon-site",
   bouton: `Choisir l'offre à ${site.pricing.website.label}`,
 
-  metaTitle: "Démarrer votre site web à 500 $ — Alpha Marketing Studio",
+  metaTitle: "Démarrer votre site web à 500 $ — Alpha Marketing Studio",
   metaDescription:
-    "Un formulaire de 2 minutes pour démarrer votre site web à 500 $ : votre entreprise, votre style, votre objectif. La suite arrive par courriel.",
+    "Un formulaire de 2 minutes pour démarrer votre site web à 500 $ : votre entreprise, votre style, votre objectif. La suite arrive par courriel.",
   etiquette: `Site web à ${site.pricing.website.label}`,
   h1: "Démarrons votre site web",
   lead: "Deux minutes de questions sur votre entreprise. La suite arrive par courriel, et vous voyez une première version de votre site avant de payer quoi que ce soit.",

@@ -68,7 +68,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         message:
-          "Le service d'envoi ne répond pas. Écrivez-nous directement à l'adresse affichée à côté du formulaire — nous répondons sous 48 h.",
+          "Le service d'envoi ne répond pas. Écrivez-nous directement à l'adresse affichée à côté du formulaire — nous répondons sous 48 h ouvrables.",
       },
       { status: 502 },
     );

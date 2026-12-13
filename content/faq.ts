@@ -1,4 +1,5 @@
 import { site } from "./site";
+import { prix } from "./tarifs";
 
 export type Faq = { question: string; answer: string[] };
 
@@ -6,8 +7,22 @@ export const faqs: Faq[] = [
   {
     question: "Combien dois-je investir en publicité pour commencer ?",
     answer: [
-      "Comptez environ 750 $ à 1 500 $ par mois de budget média pour une PME du Grand Montréal, payés directement à Meta depuis votre carte. En dessous de ce seuil, les campagnes accumulent trop peu de conversions pour que les décisions reposent sur autre chose que du hasard.",
+      "Comptez environ 750 $ à 1 500 $ par mois de budget média pour une PME du Grand Montréal, payés directement à Meta depuis votre carte. En dessous de ce seuil, les campagnes accumulent trop peu de conversions pour que les décisions reposent sur autre chose que du hasard.",
       "Ce montant est distinct de nos honoraires de gestion. Si votre budget ne permet pas encore ce niveau, nous vous le dirons dès notre premier appel et nous vous orienterons plutôt vers votre site ou votre fiche Google, qui coûtent moins cher à corriger.",
+    ],
+  },
+  {
+    question: "Combien coûtent vos services ?",
+    answer: [
+      `Nos prix sont affichés sur la page de chaque service. La gestion des publicités Meta commence à ${prix(950)} par mois, la gestion des réseaux sociaux à ${prix(349)} par mois, le tournage vidéo avec sa mise en marché à ${prix(1999)}, et le site web est à ${prix(site.pricing.website.amount)}. L'assistant IA FLAIR s'installe à partir de ${prix(950)}, et l'agent de prospection ALFA commence à ${prix(650)} par mois.`,
+      "Les prix sont en dollars canadiens, taxes en sus. Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Le SEO local et les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.",
+    ],
+  },
+  {
+    question: "Qui fournit les vidéos et les photos de mes publicités ?",
+    answer: [
+      "Vous, en principe : au minimum les vidéos, et vos photos si vous en avez. Nous travaillons avec ce que vous nous remettez. Le montage peut être fait par notre équipe, à un prix convenu avec vous avant le début du mandat.",
+      "Vous n'avez pas de vidéos ? Notre offre Tournage vidéo + marketing s'en charge : notre vidéaste partenaire tourne vos vidéos et vos photos sur place, puis nous les publions sur vos réseaux ou les mettons en publicité.",
     ],
   },
   {

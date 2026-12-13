@@ -22,7 +22,7 @@ export default async function ConfirmerPage({ searchParams }: Props) {
       <Cadre surtitre="Inscription confirmée" titre="C'est confirmé, merci">
         <p>
           {etat === "confirme"
-            ? "Votre adresse est sur la liste. Le guide part dans votre boîte de réception — vérifiez les indésirables s'il n'y est pas d'ici quelques minutes."
+            ? "Votre adresse est sur la liste. Un courriel de bienvenue part dans votre boîte de réception — vérifiez les indésirables s'il n'y est pas d'ici quelques minutes."
             : "Votre inscription était déjà confirmée. Rien d'autre à faire."}
         </p>
         <ButtonLink href="/" variant="secondary">
@@ -63,7 +63,7 @@ export default async function ConfirmerPage({ searchParams }: Props) {
 
   return (
     <Cadre surtitre="Inscription à l'infolettre" titre="Une dernière étape">
-      <p>Confirmez que vous voulez recevoir l&apos;infolettre et le guide. Un clic suffit.</p>
+      <p>Confirmez que vous voulez recevoir l&apos;infolettre. Un clic suffit.</p>
       <form method="post" action="/api/infolettre/confirmer">
         <input type="hidden" name="jeton" value={jeton} />
         <Button type="submit" size="lg">
