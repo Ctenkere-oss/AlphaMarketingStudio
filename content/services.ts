@@ -1,4 +1,4 @@
-import { site } from "./site";
+import { mentionPrix, site } from "./site";
 import { tarifsMeta, tarifsReseaux, tarifsTournage } from "./tarifs";
 
 export type ServiceSection = {
@@ -286,7 +286,7 @@ export const services: Service[] = [
     h1: "Tournage vidéo + marketing pour les PME de Montréal",
     metaTitle: "Tournage vidéo + marketing pour PME du Grand Montréal",
     metaDescription:
-      "Notre vidéaste partenaire tourne vos vidéos et vos photos sur place, puis nous les publions ou les mettons en publicité Meta. À partir de 1 999 $, taxes en sus.",
+      "Notre vidéaste partenaire tourne vos vidéos et vos photos sur place, puis nous les publions ou les mettons en publicité Meta. Forfaits à partir de 1 999 $.",
     promise:
       "Notre vidéaste partenaire tourne vos vidéos et vos photos, puis nous les mettons au travail : sur vos réseaux, en publicité Meta, ou les deux.",
     forWhom:
@@ -417,5 +417,5 @@ export const servicesPage = {
   supportIntro:
     "Chacun se prend seul ou avec la publicité, et chacun règle un problème qui fait monter votre coût par client : une page d'arrivée qui ne convertit pas, un profil social endormi que le prospect consulte avant d'appeler, un manque de vidéos pour alimenter vos publicités, une absence en recherche locale qui vous rend dépendant du budget publicitaire.",
   pricingNote:
-    "Prix en dollars canadiens, taxes en sus. Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Le SEO local et les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.",
+    `${mentionPrix} Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Le SEO local et les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.`,
 } as const;

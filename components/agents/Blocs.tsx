@@ -6,6 +6,7 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 import { Accordion } from "@/components/ui/Accordion";
 import { agentsContact, type Etape, type Forfait, type Qa } from "@/content/agents";
 import { cn } from "@/lib/cn";
+import { suffixeTaxes } from "@/content/site";
 
 /**
  * Briques des pages des agents IA (ALFA, FLAIR). Elles reprennent les
@@ -197,7 +198,7 @@ export function CarteForfait({
         <span className="text-gradient font-display text-[clamp(2.6rem,2rem+2.4vw,3.6rem)] leading-none font-bold">
           {montant(forfait.prix)}
         </span>
-        <span className="text-small text-mist">/ mois, taxes en sus</span>
+        <span className="text-small text-mist">/ mois{suffixeTaxes}</span>
       </p>
 
       <Puces items={forfait.inclus} className="relative mt-7 flex-1 border-t border-line pt-7" />

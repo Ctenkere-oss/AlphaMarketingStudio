@@ -16,7 +16,12 @@ export type LegalDoc = {
 };
 
 /** Date de dernière révision affichée sur les deux documents. */
-const UPDATED = "2026-03-15";
+const UPDATED = "2026-12-13";
+
+/** Statut fiscal, repris dans les conditions d'utilisation. */
+const clauseTaxes = site.taxes.inscrit
+  ? `Ils s'entendent avant les taxes applicables (TPS no ${site.taxes.tps}, TVQ no ${site.taxes.tvq}).`
+  : "Alpha Marketing Studio n'est pas inscrit aux fichiers de la TPS et de la TVQ, à titre de petit fournisseur : aucune de ces taxes n'est facturée. Si l'entreprise s'inscrit, les taxes applicables s'ajouteront aux nouvelles factures, et le client en sera avisé à l'avance.";
 
 export const privacy: LegalDoc = {
   h1: "Politique de confidentialité",
@@ -75,7 +80,7 @@ export const privacy: LegalDoc = {
         "Contacts de l'infolettre : jusqu'à votre désabonnement, puis suppression dans les douze mois qui suivent. Une inscription jamais confirmée est supprimée au bout de trente jours.",
         "Données de mesure d'audience : quatorze mois, la durée maximale configurée dans Google Analytics 4.",
         "Journaux techniques de protection des formulaires : moins de vingt-quatre heures.",
-        "Documents liés à un mandat en cours ou terminé : la durée exigée par les obligations fiscales et comptables applicables. [[À VALIDER : faites confirmer ce délai par votre comptable.]]",
+        "Documents liés à un mandat en cours ou terminé (soumissions, contrats, factures) : six ans après la fin de l'année d'imposition à laquelle ils se rapportent, comme l'exigent Revenu Québec et l'Agence du revenu du Canada, puis suppression.",
       ],
     },
     {
@@ -85,9 +90,9 @@ export const privacy: LegalDoc = {
       ],
       list: [
         "Netlify — hébergement du site (États-Unis et réseau mondial).",
-        "Microsoft (Microsoft 365) — acheminement des messages du formulaire de contact, envoi de l'infolettre et conservation de sa liste de contacts ([[À VALIDER : région de stockage de votre locataire, visible dans le centre d'administration Microsoft 365 → Paramètres → Paramètres de l'organisation → Profil de l'organisation → Emplacement des données]]).",
-        "n8n — réception et traitement des demandes de site web ([[À VALIDER : lieu d'hébergement de votre instance n8n et, si le workflow utilise un modèle d'intelligence artificielle pour préparer la première version, le nom de ce fournisseur]]).",
-        "Google (Google Sheets et Google Drive) — enregistrement des réponses aux formulaires de demande de site web et des logos transmis ([[À VALIDER : confirmez ces outils une fois le workflow n8n construit]]) (États-Unis).",
+        "Microsoft (Microsoft 365) — acheminement des messages du formulaire de contact, envoi de l'infolettre et conservation de sa liste de contacts, dans la région de données du compte Microsoft 365 d'Alpha Marketing Studio.",
+        "n8n (n8n GmbH, Allemagne) — réception et traitement des demandes de site web, sur le compte infonuagique d'Alpha Marketing Studio (serveurs hors du Québec).",
+        "Google (Google Sheets et Google Drive) — enregistrement des réponses aux formulaires de demande de site web et des logos transmis (États-Unis et réseau mondial).",
         "Cloudflare — vérification anti-robot Turnstile, sans témoin de suivi (réseau mondial).",
         "Square (Block, Inc.) — calendrier de prise de rendez-vous sur la page Réservation, chargé uniquement après que vous avez cliqué pour l'afficher (États-Unis).",
         "Google Analytics 4 et Meta (pixel) — mesure d'audience, uniquement après votre consentement (États-Unis).",
@@ -152,11 +157,11 @@ export const terms: LegalDoc = {
     {
       heading: "Tarifs affichés",
       paragraphs: [
-        `Le forfait de création de site web est affiché à ${site.pricing.website.label} ; il couvre la conception, la rédaction, la mise en place du site et la configuration de l'hébergement. Les frais d'hébergement, de nom de domaine et de tout service propre au site sont à la charge du client. L'entretien mensuel est facultatif, à partir de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}) : il peut augmenter selon la taille de l'entreprise, le volume de trafic vers le site, le nombre de pages et la fréquence des modifications demandées, et son montant exact est confirmé par écrit avant l'engagement. Ces montants sont en dollars canadiens et s'entendent avant les taxes applicables (TPS et TVQ). [[À VALIDER : indiquez si vous êtes inscrit aux fichiers de la TPS et de la TVQ, et si oui, ajoutez vos numéros d'inscription.]]`,
+        `Le forfait de création de site web est affiché à ${site.pricing.website.label} ; il couvre la conception, la rédaction, la mise en place du site et la configuration de l'hébergement. Les frais d'hébergement, de nom de domaine et de tout service propre au site sont à la charge du client. L'entretien mensuel est facultatif, à partir de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}) : il peut augmenter selon la taille de l'entreprise, le volume de trafic vers le site, le nombre de pages et la fréquence des modifications demandées, et son montant exact est confirmé par écrit avant l'engagement. Ces montants sont en dollars canadiens. ${clauseTaxes}`,
         "Ces prix couvrent exactement la portée décrite sur la page du service. Tout élément hors de cette portée fait l'objet d'une soumission écrite distincte, acceptée avant le début des travaux.",
-        "Les frais de gestion des publicités Meta, les forfaits de gestion des réseaux sociaux et les forfaits de tournage vidéo sont affichés sur la page de chaque service, en dollars canadiens, avant les taxes applicables. Le budget publicitaire versé aux plateformes est payé directement par le client et ne fait pas partie des honoraires. Le référencement local, les mandats de tournage continus sur plusieurs mois et les structures publicitaires sur mesure sont établis sur soumission.",
-        "Les forfaits de l'agent ALFA sont des abonnements mensuels, avec un engagement minimal de trois mois, puis de mois en mois ; ils ne comportent pas de frais d'installation. Ces montants sont en dollars canadiens et s'entendent avant les taxes applicables.",
-        "Les forfaits de l'assistant FLAIR comportent des frais d'installation, affichés « à partir de », payables en deux versements de 50 % : le premier au démarrage, pour la conception et l'installation ; le second à la fin d'un pilote de 30 jours, seulement si le client décide de conserver la solution. Si le client ne poursuit pas, le premier versement demeure acquis pour le travail réalisé, la solution est désactivée et les workflows ne lui sont pas transférés. Après le paiement intégral, l'assistant, ses configurations et ses workflows sont remis au client selon les modalités du contrat ; les licences, logiciels et services de fournisseurs tiers demeurent soumis à leurs propres conditions. La maintenance mensuelle est facultative. Les frais d'utilisation des services technologiques tiers (téléphonie, SMS, plateformes d'automatisation, hébergement, modèles d'intelligence artificielle) sont distincts et varient selon la consommation. Ces montants sont en dollars canadiens et s'entendent avant les taxes applicables.",
+        "Les frais de gestion des publicités Meta, les forfaits de gestion des réseaux sociaux et les forfaits de tournage vidéo sont affichés sur la page de chaque service, en dollars canadiens. Le budget publicitaire versé aux plateformes est payé directement par le client et ne fait pas partie des honoraires. Le référencement local, les mandats de tournage continus sur plusieurs mois et les structures publicitaires sur mesure sont établis sur soumission.",
+        "Les forfaits de l'agent ALFA sont des abonnements mensuels, avec un engagement minimal de trois mois, puis de mois en mois ; ils ne comportent pas de frais d'installation. Ces montants sont en dollars canadiens.",
+        "Les forfaits de l'assistant FLAIR comportent des frais d'installation, affichés « à partir de », payables en deux versements de 50 % : le premier au démarrage, pour la conception et l'installation ; le second à la fin d'un pilote de 30 jours, seulement si le client décide de conserver la solution. Si le client ne poursuit pas, le premier versement demeure acquis pour le travail réalisé, la solution est désactivée et les workflows ne lui sont pas transférés. Après le paiement intégral, l'assistant, ses configurations et ses workflows sont remis au client selon les modalités du contrat ; les licences, logiciels et services de fournisseurs tiers demeurent soumis à leurs propres conditions. La maintenance mensuelle est facultative. Les frais d'utilisation des services technologiques tiers (téléphonie, SMS, plateformes d'automatisation, hébergement, modèles d'intelligence artificielle) sont distincts et varient selon la consommation. Ces montants sont en dollars canadiens.",
         "Les tarifs peuvent être modifiés en tout temps pour les nouveaux mandats. Un mandat en cours conserve les conditions acceptées au moment de sa signature.",
       ],
     },
@@ -190,7 +195,10 @@ export const terms: LegalDoc = {
       paragraphs: [
         "Les résultats d'une campagne publicitaire ou d'une démarche de référencement dépendent de facteurs qui échappent en partie à notre contrôle : offre du client, concurrence, saisonnalité, décisions des plateformes et modifications de leurs algorithmes. Aucun résultat chiffré n'est garanti, et toute affirmation contraire d'un fournisseur devrait être considérée avec méfiance.",
         "Alpha Marketing Studio ne peut être tenue responsable de la suspension ou de la fermeture d'un compte publicitaire décidée par une plateforme tierce, ni de l'interruption d'un service tiers d'hébergement ou d'envoi.",
-        "La responsabilité totale d'Alpha Marketing Studio, tous chefs de réclamation confondus, est limitée aux sommes effectivement versées par le client au cours des trois mois précédant l'événement en cause. [[À VALIDER : faites relire cette clause par un avocat — une limitation de responsabilité doit être adaptée à votre situation réelle pour être opposable.]]",
+        "Sauf faute intentionnelle ou faute lourde, la responsabilité totale d'Alpha Marketing Studio envers un client, pour l'ensemble des réclamations liées à un mandat, est limitée aux honoraires effectivement versés par ce client pour ce mandat au cours des trois mois précédant l'événement qui donne lieu à la réclamation.",
+        "Alpha Marketing Studio n'est pas responsable des pertes indirectes, notamment la perte de revenus, de profits ou de clientèle, ni du budget publicitaire dépensé sur les plateformes selon les paramètres approuvés par le client.",
+        "Le client demeure responsable du contenu qu'il fournit (textes, photos, vidéos, logos, offres et prix) et garantit qu'il détient les droits nécessaires à son utilisation. Il répond aussi du respect des règles propres à sa profession et à son secteur, notamment en matière de publicité.",
+        "Ces limites ne s'appliquent pas au préjudice corporel ou moral, dont la responsabilité ne peut être exclue ni limitée (article 1474 du Code civil du Québec). Lorsque le client est un consommateur au sens de la Loi sur la protection du consommateur, elles s'appliquent seulement dans la mesure permise par cette loi.",
       ],
     },
     {

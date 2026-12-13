@@ -11,10 +11,12 @@
  * partenaire. On écrit toujours « notre vidéaste partenaire ».
  */
 
+import { mentionPrix, phraseTaxes } from "./site";
+
 /** « 2 349 $ » : espaces insécables comme séparateur de milliers et devant le $. */
 export const prix = (n: number) => `${n.toLocaleString("fr-CA").replace(/\s/g, " ")} $`;
 
-export const NOTE_TAXES = "Prix en dollars canadiens, taxes en sus.";
+export const NOTE_TAXES = mentionPrix;
 
 /** Une ligne de grille : un forfait (ou une formule) et ses prix, colonne par colonne. */
 export type LigneTarif = {
@@ -202,15 +204,15 @@ export const offresSchema: Record<string, { price: number; description: string }
   "publicite-meta": {
     price: 950,
     description:
-      "Frais de gestion à partir de 950 $ par mois en gestion continue. Budget publicitaire en sus, payé directement à Meta. Taxes en sus.",
+      `Frais de gestion à partir de 950 $ par mois en gestion continue. Budget publicitaire en sus, payé directement à Meta.${phraseTaxes}`,
   },
   "gestion-reseaux-sociaux": {
     price: 349,
-    description: "Forfaits mensuels à partir de 349 $ pour 5 publications. Taxes en sus.",
+    description: `Forfaits mensuels à partir de 349 $ pour 5 publications.${phraseTaxes}`,
   },
   "tournage-video-marketing": {
     price: 1999,
     description:
-      "Tournage vidéo et photo, puis publication, gestion des réseaux sociaux ou publicité Meta. À partir de 1 999 $. Taxes en sus.",
+      `Tournage vidéo et photo, puis publication, gestion des réseaux sociaux ou publicité Meta. À partir de 1 999 $.${phraseTaxes}`,
   },
 };

@@ -15,6 +15,7 @@ import {
   Transparence,
 } from "@/components/agents/Flair";
 import { dollars, flair, forfaitsFlair } from "@/content/agents";
+import { phraseTaxes } from "@/content/site";
 
 const PATH = `/services/${flair.slug}`;
 const TRAIL = [
@@ -44,7 +45,7 @@ export default function FlairPage() {
               name: `FLAIR ${f.nom}`,
               price: f.installation,
               currency: "CAD",
-              description: `Installation à partir de ${dollars(f.installation)}, paiement unique en deux versements de 50 %. Maintenance facultative : ${dollars(f.maintenance)} par mois. Taxes en sus.`,
+              description: `Installation à partir de ${dollars(f.installation)}, paiement unique en deux versements de 50 %. Maintenance facultative : ${dollars(f.maintenance)} par mois.${phraseTaxes}`,
             })),
           }),
           breadcrumbSchema(TRAIL),

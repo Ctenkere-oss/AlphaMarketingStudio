@@ -129,14 +129,14 @@ Le formulaire 1 est en place, tel que décrit dans « Website service ($500) —
 
 294, chemin de la Plucheraie, Sainte-Marthe-sur-le-Lac (QC) J0N 1P0 : dans `content/site.ts` → `postalAddress`, dans la politique de confidentialité, dans le pied de page des courriels automatiques et dans `content/emails/00-lisez-moi.md`. Si vous préférez ne pas afficher cette adresse sur le site, une case postale convient aussi.
 
-### 10. Durée de conservation des documents de mandat
-`content/legal.ts` ligne **75** — à faire confirmer par votre comptable.
+### 10. Durée de conservation des documents de mandat — réglé
+Six ans après la fin de l'année d'imposition à laquelle ils se rapportent (exigence de Revenu Québec et de l'Agence du revenu du Canada). Faites-le simplement confirmer par votre comptable au passage.
 
-### 11. Inscription à la TPS et à la TVQ
-`content/legal.ts` ligne **150** — indiquez si vous êtes inscrit, et si oui, ajoutez vos numéros.
+### 11. TPS et TVQ — réglé
+Vous n'êtes pas inscrit (petit fournisseur) : le site n'écrit plus « taxes en sus » nulle part, et les conditions d'utilisation le précisent. **L'inscription devient obligatoire dès que vos ventes taxables dépassent 30 000 $ sur quatre trimestres consécutifs.** Ce jour-là, dans `content/site.ts` → `taxes`, passez `inscrit` à `true` et ajoutez vos deux numéros : toutes les mentions du site suivent d'elles-mêmes.
 
-### 12. Clause de limitation de responsabilité
-`content/legal.ts` — **à faire relire par un avocat.** Une limitation de responsabilité mal rédigée n'est pas opposable, et c'est précisément la clause qui sert le jour où vous en avez besoin.
+### 12. Clause de limitation de responsabilité — rédigée
+`content/legal.ts` → « Limites de responsabilité ». Rédigée pour une entreprise de services québécoise qui travaille surtout avec des entreprises : plafond égal aux honoraires des trois derniers mois, sauf faute intentionnelle ou lourde ; exclusion des pertes indirectes et du budget publicitaire ; responsabilité du client pour son contenu ; respect de l'article 1474 du Code civil et de la Loi sur la protection du consommateur. Une relecture par un avocat reste recommandée avant votre premier gros mandat, sans être bloquante pour la mise en ligne.
 
 ### 12 b. Conditions des agents IA
 `content/legal.ts` → « Tarifs affichés ». Les conditions d'ALFA (engagement de 3 mois) et surtout de FLAIR (deux versements de 50 %, premier versement acquis si le client ne poursuit pas, remise de l'assistant et des workflows après paiement complet, frais de tiers distincts) y sont écrites telles que présentées sur la page. **Faites-les relire avec votre modèle de contrat** : la page renvoie « aux modalités du contrat », il faut que ce contrat existe et dise la même chose.

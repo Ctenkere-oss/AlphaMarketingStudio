@@ -1,4 +1,4 @@
-import { site } from "./site";
+import { mentionPrix, site } from "./site";
 import { prix } from "./tarifs";
 
 export type Faq = { question: string; answer: string[] };
@@ -15,7 +15,7 @@ export const faqs: Faq[] = [
     question: "Combien coûtent vos services ?",
     answer: [
       `Nos prix sont affichés sur la page de chaque service. La gestion des publicités Meta commence à ${prix(950)} par mois, la gestion des réseaux sociaux à ${prix(349)} par mois, le tournage vidéo avec sa mise en marché à ${prix(1999)}, et le site web est à ${prix(site.pricing.website.amount)}. L'assistant IA FLAIR s'installe à partir de ${prix(950)}, et l'agent de prospection ALFA commence à ${prix(650)} par mois.`,
-      "Les prix sont en dollars canadiens, taxes en sus. Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Le SEO local et les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.",
+      `${mentionPrix} Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Le SEO local et les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.`,
     ],
   },
   {

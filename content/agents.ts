@@ -9,7 +9,7 @@
  * qui est réellement en service.
  */
 
-import { site } from "./site";
+import { mentionPrix, site } from "./site";
 
 /** Coordonnées affichées sur les pages des agents : celles du site. */
 export const agentsContact = {
@@ -149,7 +149,7 @@ export const alfa = {
   ],
 
   forfaitsTitre: "Deux forfaits, sans frais d'installation",
-  forfaitsIntro: "Prix en dollars canadiens, taxes en sus.",
+  forfaitsIntro: mentionPrix,
   forfaits: [
     {
       cle: "alfa-essentiel",
@@ -535,7 +535,7 @@ export const flair = {
 
   forfaitsTitre: "Quatre forfaits, un pilote de 30 jours",
   forfaitsIntro:
-    "Installation en paiement unique, maintenance facultative. Prix en dollars canadiens, taxes en sus.",
+    `Installation en paiement unique, maintenance facultative. ${mentionPrix}`,
   accroches: [
     "Pilote de 30 jours avec maintenance offerte",
     "50 % aujourd'hui, 50 % seulement si vous décidez de conserver votre assistant",

@@ -138,6 +138,15 @@ export const site = {
   languages: ["fr-CA", "en-CA"],
 
   /** Tarifs affichés publiquement. Modifier ici, jamais dans les composants. */
+  /**
+   * TPS et TVQ. `inscrit: false` : petit fournisseur, aucune taxe n'est
+   * facturée, et le site n'écrit jamais « taxes en sus ». Le jour de
+   * l'inscription (obligatoire au-delà de 30 000 $ de ventes sur quatre
+   * trimestres consécutifs), passez `inscrit` à true et ajoutez les
+   * numéros : toutes les mentions du site suivent.
+   */
+  taxes: { inscrit: false as boolean, tps: "", tvq: "" },
+
   pricing: {
     website: { amount: 500, currency: "CAD", label: "500 $" },
     /**
@@ -156,6 +165,15 @@ export const site = {
     websiteDeliveryDays: 5,
   },
 } as const;
+
+/** « Prix en dollars canadiens[, taxes en sus]. » selon l'inscription aux taxes. */
+export const mentionPrix = site.taxes.inscrit
+  ? "Prix en dollars canadiens, taxes en sus."
+  : "Prix en dollars canadiens.";
+/** Suffixe après un prix : « , taxes en sus » ou rien. */
+export const suffixeTaxes = site.taxes.inscrit ? ", taxes en sus" : "";
+/** Phrase finale des descriptions d'offres (données structurées). */
+export const phraseTaxes = site.taxes.inscrit ? " Taxes en sus." : "";
 
 export type SocialLink = {
   owner: "studio" | "fondateur";

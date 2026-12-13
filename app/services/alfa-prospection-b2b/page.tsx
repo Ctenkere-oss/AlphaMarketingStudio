@@ -14,6 +14,7 @@ import {
   Puces,
 } from "@/components/agents/Blocs";
 import { alfa } from "@/content/agents";
+import { suffixeTaxes } from "@/content/site";
 
 const PATH = `/services/${alfa.slug}`;
 const TRAIL = [
@@ -41,7 +42,7 @@ export default function AlfaPage() {
               name: f.nom,
               price: f.prix,
               currency: "CAD",
-              description: "Par mois, taxes en sus. Engagement minimal de 3 mois, puis de mois en mois.",
+              description: `Par mois${suffixeTaxes}. Engagement minimal de 3 mois, puis de mois en mois.`,
             })),
           }),
           breadcrumbSchema(TRAIL),
