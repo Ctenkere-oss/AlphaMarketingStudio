@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import type LenisType from "lenis";
 import type SplitTypeType from "split-type";
@@ -50,6 +50,18 @@ const delaiFilet = 2500;
 export function MotionProvider() {
   const pathname = usePathname();
   const lenis = useRef<LenisType | null>(null);
+
+  // Fenêtre surgissante ouverte (formulaire de l'offre à 500 $) : la page
+  // derrière ne doit plus défiler. Lenis s'arrête, puis reprend.
+  useEffect(() => {
+    const basculer = (e: Event) => {
+      const ouverte = (e as CustomEvent<{ ouverte: boolean }>).detail?.ouverte;
+      if (ouverte) lenis.current?.stop();
+      else lenis.current?.start();
+    };
+    window.addEventListener("ams:fenetre", basculer);
+    return () => window.removeEventListener("ams:fenetre", basculer);
+  }, []);
 
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return;

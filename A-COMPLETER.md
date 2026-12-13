@@ -123,15 +123,14 @@ Les trois forfaits (Essentiel, Professionnel, Premium), le pilote de 30 jours, l
 
 ---
 
-## Offre de site web à 500 $ — ajoutée le 13 décembre
+## Offre de site web à 500 $ — formulaire 1 (13 décembre)
 
-Le parcours est en place : bouton de l'offre → `/demarrer-mon-site` (court formulaire) → workflow n8n → page de remerciement. Mode d'emploi : `README.md` § Offre de site web à 500 $.
+Le formulaire 1 est en place, tel que décrit dans « Website service ($500) — Client intake forms » : les 13 questions, dans une fenêtre surgissante qui s'ouvre au clic sur « Choisir l'offre à 500 $ ». Mode d'emploi, tableau des clés et tests : `README.md` § Offre de site web à 500 $.
 
-1. **Les questions du formulaire sont provisoires.** Sept questions de base (nom de l'entreprise, activité, région, services, présence en ligne, ambiance, couleurs) en attendant les vôtres. Envoyez-moi votre liste : elle remplace `questionsSiteWeb` dans `content/site-web.ts`.
-2. **Le workflow n8n.** Créez le webhook, puis renseignez `N8N_SITE_WEB_WEBHOOK_URL` et `N8N_WEBHOOK_SECRET`. D'ici là, les demandes arrivent par courriel.
-3. **Le courriel de questions plus précises.** La page de remerciement l'annonce : il doit partir du workflow n8n. Envoyez-moi ces questions aussi, je les rédige.
-4. **Le délai de cinq jours** court désormais à partir de votre accord sur l'aperçu (et non plus d'un premier appel). Confirmez que c'est bien votre fonctionnement.
-5. **Politique de confidentialité** : n8n est ajouté aux sous-traitants, avec un marqueur pour son lieu d'hébergement et, si le workflow utilise une IA pour préparer l'aperçu, le nom de ce fournisseur.
+1. **Le workflow n8n.** Créez le nœud Webhook, collez son adresse de production dans Netlify (`FORM1_WEBHOOK_URL`), puis **redéployez**. Tant qu'elle est vide, le formulaire affiche le message d'échec avec votre courriel et votre téléphone : aucune demande n'est perdue en silence, mais aucune n'est reçue non plus.
+2. **Le courriel de suivi.** Le message de succès promet un courriel « d'ici quelques minutes avec la prochaine étape ». C'est le workflow n8n qui l'envoie, avec le lien vers le formulaire 2. Ne branchez le webhook qu'une fois ce courriel prêt.
+3. **Google Sheets.** La politique de confidentialité mentionne Google (Sheets et Drive) pour l'enregistrement des réponses et des logos, avec un marqueur : confirmez ou corrigez une fois le workflow construit.
+4. **Le délai de cinq jours** court à partir de la réception des réponses aux deux formulaires (ou de l'appel de 15 minutes), comme le dit le document. Les pages du service, l'article de blogue et les conditions d'utilisation ont été alignés.
 
 ---
 

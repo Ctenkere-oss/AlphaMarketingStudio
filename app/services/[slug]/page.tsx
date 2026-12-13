@@ -11,7 +11,7 @@ import { services, servicesBySlug } from "@/content/services";
 import { site } from "@/content/site";
 import { slugify } from "@/lib/slug";
 import { WebOffer } from "@/components/sections/WebOffer";
-import { siteWeb } from "@/content/site-web";
+import { BoutonOffre } from "@/components/site-web/BoutonOffre";
 import { barryAvocat } from "@/content/realisations";
 import { TextLink } from "@/components/ui/Button";
 
@@ -41,9 +41,6 @@ export default async function ServiceChildPage({ params }: Props) {
   // L'offre de site web se commande par son propre parcours (formulaire),
   // les autres services par la prise de rendez-vous.
   const offreSiteWeb = service.slug === "creation-site-web";
-  const action = offreSiteWeb
-    ? { href: siteWeb.chemin, label: siteWeb.bouton }
-    : { href: "/reservation", label: "Prendre un rendez-vous" };
 
   return (
     <>
@@ -58,7 +55,7 @@ export default async function ServiceChildPage({ params }: Props) {
                   offer: {
                     price: site.pricing.website.amount,
                     currency: site.pricing.website.currency,
-                    description: `Site web de 3 à 6 pages livré en ${site.pricing.websiteDeliveryDays} jours ouvrables`,
+                    description: `Site web de 3 à 6 pages, prêt en ${site.pricing.websiteDeliveryDays} jours ouvrables`,
                   },
                 }
               : {}),
@@ -136,9 +133,13 @@ export default async function ServiceChildPage({ params }: Props) {
 
           <div className="mt-12 rounded-frame border border-line bg-ink-raised p-6 sm:p-8">
             <p className="max-w-xl text-lead text-bone">{service.closing}</p>
-            <ButtonLink href={action.href} size="lg" className="mt-6">
-              {action.label}
-            </ButtonLink>
+            {offreSiteWeb ? (
+              <BoutonOffre className="mt-6" />
+            ) : (
+              <ButtonLink href="/reservation" size="lg" className="mt-6">
+                Prendre un rendez-vous
+              </ButtonLink>
+            )}
           </div>
         </div>
 
@@ -162,9 +163,7 @@ export default async function ServiceChildPage({ params }: Props) {
               {service.price}
             </p>
             {offreSiteWeb ? (
-              <ButtonLink href={siteWeb.chemin} className="mt-5 w-full">
-                {siteWeb.bouton}
-              </ButtonLink>
+              <BoutonOffre size="md" className="mt-5 w-full" />
             ) : null}
           </div>
 

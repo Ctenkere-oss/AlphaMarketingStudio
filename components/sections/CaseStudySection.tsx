@@ -55,7 +55,7 @@ export function CaseStudySection() {
                   height={616}
                   sizes="(min-width: 1024px) 300px, 45vw"
                   data-media
-                  className="w-full max-w-[300px] rounded-card border border-line object-cover"
+                  className="w-full min-w-0 max-w-[300px] flex-1 rounded-card border border-line object-cover"
                 />
               ))}
             </div>

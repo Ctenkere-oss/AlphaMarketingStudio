@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { questionsSiteWeb, type QuestionSiteWeb } from "@/content/site-web";
+import { formulaire1 } from "@/content/site-web";
 
 /**
  * Schémas partagés par le navigateur et le serveur.
@@ -55,46 +55,76 @@ export const contactSchema = z.object({
 
 export type ContactInput = z.infer<typeof contactSchema>;
 
-/**
- * Formulaire de l'offre de site web (/demarrer-mon-site).
- * Construit à partir de la liste de questions : remplacer les questions
- * dans content/site-web.ts suffit, la validation suit.
- */
-const reponse = (q: QuestionSiteWeb) => {
-  const max = q.max ?? 500;
-  const texte = z
-    .string({ error: "Réponse illisible." })
-    .trim()
-    .max(max, `Cette réponse dépasse ${max.toLocaleString("fr-CA")} caractères.`);
+/** Ajoute https:// quand il manque, puis vérifie que c'est une vraie adresse web. */
+export const normaliserUrl = (valeur: string) => {
+  const v = valeur.trim();
+  if (!v) return "";
+  return /^https?:\/\//i.test(v) ? v : `https://${v}`;
+};
 
-  if (q.type === "choix") {
-    const choix = q.choix ?? [];
-    const valide = texte.refine(
-      (v) => v === "" || choix.includes(v),
-      "Choisissez une des options proposées.",
-    );
-    return q.requis ? valide.refine((v) => v !== "", "Choisissez une option.") : valide;
+const urlValide = (v: string) => {
+  if (!v) return true;
+  try {
+    const u = new URL(v);
+    return /^https?:$/.test(u.protocol) && u.hostname.includes(".");
+  } catch {
+    return false;
   }
-  return q.requis
-    ? texte.min(1, "J'ai besoin de cette information pour préparer l'aperçu.")
-    : texte;
 };
 
-export const siteWebSchema = z.object({
-  ...Object.fromEntries(questionsSiteWeb.map((q) => [q.id, reponse(q)])),
-  nom: contactSchema.shape.nom,
-  courriel: contactSchema.shape.courriel,
-  telephone: contactSchema.shape.telephone,
-  site_web_secondaire: contactSchema.shape.site_web_secondaire,
-  turnstileToken: contactSchema.shape.turnstileToken,
-});
+const url = z
+  .string()
+  .trim()
+  .max(300, "Cette adresse dépasse 300 caractères.")
+  .transform(normaliserUrl)
+  .refine(urlValide, "Cette adresse ne semble pas valide, par exemple https://monentreprise.ca");
 
-export type SiteWebInput = Record<string, string> & {
-  nom: string;
-  courriel: string;
-  telephone: string;
-  site_web_secondaire: string;
-};
+const dans = (options: readonly { valeur: string }[], message: string) =>
+  z.string().refine((v) => v === "" || options.some((o) => o.valeur === v), message);
+
+/**
+ * Formulaire 1 de l'offre de site web (fenêtre surgissante).
+ * Validé dans le navigateur : l'envoi part directement au webhook n8n.
+ * Le logo (fichier) est vérifié à part, dans le composant.
+ */
+export const formulaire1Schema = z
+  .object({
+    business_name: z
+      .string()
+      .trim()
+      .min(1, "Indiquez le nom de votre entreprise.")
+      .max(120, "Ce nom dépasse 120 caractères."),
+    contact_name: contactSchema.shape.nom,
+    email: contactSchema.shape.courriel,
+    phone: contactSchema.shape.telephone,
+    business_type: z
+      .string()
+      .trim()
+      .min(1, "Décrivez votre entreprise en une ligne.")
+      .max(200, "Cette description dépasse 200 caractères."),
+    website_url: url,
+    social_links: z.array(url).max(formulaire1.q5.maximum),
+    brand_colors: z
+      .array(z.string().regex(/^#[0-9a-f]{6}$/i, "Couleur illisible."))
+      .max(formulaire1.q7.maximum),
+    use_existing_colors: z.boolean(),
+    style: dans(formulaire1.q8.options, "Choisissez un des styles proposés."),
+    goal: z
+      .string()
+      .min(1, "Choisissez l'objectif principal de votre site.")
+      .pipe(dans(formulaire1.q9.options, "Choisissez un des objectifs proposés.")),
+    language: dans(formulaire1.q10.options, "Choisissez une des langues proposées."),
+    call_requested: z.enum(["", "yes", "no"], { error: "Choisissez une des réponses proposées." }),
+    call_availability: z.array(dans(formulaire1.q12.options, "Disponibilité illisible.")),
+    call_preferred_times: z.string().trim().max(200, "Cette précision dépasse 200 caractères."),
+    consent: z.literal(true, { error: "Cochez cette case pour que nous puissions vous contacter." }),
+  })
+  // Les disponibilités ne comptent que si un appel est demandé.
+  .transform((d) =>
+    d.call_requested === "yes" ? d : { ...d, call_availability: [], call_preferred_times: "" },
+  );
+
+export type Formulaire1 = z.input<typeof formulaire1Schema>;
 
 export const subscribeSchema = z.object({
   email: z

@@ -6,10 +6,10 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { TextLink } from "@/components/ui/Button";
-import { SiteWebForm } from "@/components/SiteWebForm";
+import { Formulaire1 } from "@/components/site-web/Formulaire1";
 import { servicesBySlug } from "@/content/services";
 import { site } from "@/content/site";
-import { siteWeb } from "@/content/site-web";
+import { formulaire1, siteWeb } from "@/content/site-web";
 
 const offre = servicesBySlug["creation-site-web"];
 const TRAIL = [
@@ -46,7 +46,10 @@ export default function DemarrerMonSitePage() {
       </div>
 
       <Container className="grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16 lg:py-16">
-        <SiteWebForm />
+        <div>
+          <p className="mb-8 text-small text-mist">{formulaire1.intro}</p>
+          <Formulaire1 />
+        </div>
 
         <aside className="space-y-5 lg:sticky lg:top-28 lg:h-fit">
           <div className="relative overflow-hidden rounded-frame border border-line bg-ink-raised p-6">
@@ -56,7 +59,7 @@ export default function DemarrerMonSitePage() {
               {site.pricing.website.label}
             </p>
             <p className="mt-2 text-small text-mist">
-              Site complet, payé seulement après votre accord sur l&apos;aperçu.
+              Site complet, payé seulement après votre accord sur la première version.
             </p>
             <ul className="mt-5 space-y-2.5 border-t border-line pt-5">
               {offre.deliverables.map((item) => (

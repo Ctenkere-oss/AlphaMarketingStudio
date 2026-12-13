@@ -11,6 +11,7 @@ import { Cursor } from "@/components/motion/Cursor";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { Analytics } from "@/components/Analytics";
+import { FenetreOffre } from "@/components/site-web/BoutonOffre";
 import "./globals.css";
 
 /* Polices auto-hébergées : aucune requête vers Google, un aller-retour
@@ -109,6 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionProvider />
         <Cursor />
         <PageTransition />
+        <FenetreOffre />
         <ConsentBanner />
         <Analytics />
       </body>

@@ -48,8 +48,7 @@ Toutes documentées dans [`.env.example`](./.env.example). En production, saisis
 | `MS_NEWSLETTER_SENDER` | Infolettre | Boîte de l'infolettre : elle expédie et garde la liste |
 | `NEWSLETTER_SECRET` | Infolettre | Clé qui signe les liens de confirmation et de désabonnement |
 | `CRON_SECRET` | Infolettre | Protège le ménage quotidien de la liste |
-| `N8N_SITE_WEB_WEBHOOK_URL` | Offre site web | Webhook du workflow n8n qui reçoit les demandes de site web |
-| `N8N_WEBHOOK_SECRET` | Offre site web | Secret partagé, envoyé dans l'en-tête `X-AMS-Secret` |
+| `FORM1_WEBHOOK_URL` | Offre site web | Webhook n8n du formulaire 1. Fixé au **build** : redéployez après l'avoir changé |
 | `NEXT_PUBLIC_SITE_URL` | Phase de test | Adresse provisoire (netlify.app) tant que le domaine n'est pas branché. **À retirer ensuite.** |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Recommandé | Clé publique Cloudflare Turnstile |
 | `TURNSTILE_SECRET_KEY` | Recommandé | Clé secrète Turnstile |
@@ -214,36 +213,78 @@ Les liens des courriels ouvrent une page avec un bouton ; c'est le bouton qui ag
 
 ---
 
-## Offre de site web à 500 $ — formulaire et n8n
+## Offre de site web à 500 $ — formulaire 1 et n8n
 
-**Le parcours.** Le bouton « Choisir l'offre à 500 $ » (carte de l'offre, page du service, page Services) mène à `/demarrer-mon-site` : quelques questions sur l'entreprise, puis le nom, le courriel et le téléphone. À l'envoi, la demande part au workflow n8n, puis la personne arrive sur `/demarrer-mon-site/merci`.
+Source : le document « Website service ($500) — Client intake forms ». Le site ne gère **que le formulaire 1** et son envoi. Le reste (enregistrement dans Google Sheets, courriels d'alerte, courriel de suivi avec le lien vers le formulaire 2, formulaire 2 lui-même) se construit dans n8n. Le site n'envoie **aucun courriel** pour cette offre.
 
-**Si n8n n'est pas branché ou ne répond pas,** la demande arrive par courriel (Microsoft 365) à `CONTACT_TO_EMAIL`, ou à l'adresse publique du site. Elle n'est jamais perdue en silence. Si ni n8n ni Microsoft 365 ne sont configurés, la personne voit un message l'invitant à écrire ou à appeler.
+**Le parcours.** Chaque bouton « Choisir l'offre à 500 $ » (accueil, page Services, page du service) ouvre le formulaire 1 dans une fenêtre surgissante, sans quitter la page. Le bouton reste un vrai lien vers `/demarrer-mon-site` : sans JavaScript, ou avec un Ctrl/Cmd-clic, cette page affiche le même formulaire (elle est exclue de la recherche Google). Fermer la fenêtre ne perd pas les réponses.
 
-**Les questions** sont dans [`content/site-web.ts`](./content/site-web.ts) → `questionsSiteWeb`. Les remplacer là suffit : formulaire, validation, courriel de secours et données envoyées à n8n suivent. Chaque question a un `id` stable : c'est la clé que reçoit n8n, ne le changez pas sans adapter le workflow.
+**Les fichiers**
 
-**Brancher n8n**
+| Fichier | Rôle |
+|---|---|
+| [`content/site-web.ts`](./content/site-web.ts) | Libellés des 13 questions, options et **valeurs envoyées**, messages de succès et d'échec, étapes du parcours |
+| [`components/site-web/Formulaire1.tsx`](./components/site-web/Formulaire1.tsx) | Le formulaire et l'envoi au webhook |
+| [`components/site-web/BoutonOffre.tsx`](./components/site-web/BoutonOffre.tsx) | Le bouton de l'offre et la fenêtre surgissante (une seule pour tout le site) |
+| [`components/site-web/Vignettes.tsx`](./components/site-web/Vignettes.tsx) | Les 5 vignettes de style (dessins SVG, aucune image protégée) |
+| [`lib/validation.ts`](./lib/validation.ts) → `formulaire1Schema` | Validation (messages en français) |
 
-1. Dans n8n, un nœud **Webhook**, méthode `POST`. Authentication : **Header Auth**, nom `X-AMS-Secret`, valeur = un secret généré une fois (`openssl rand -base64 32`).
-2. Copiez l'adresse de production du webhook → `N8N_SITE_WEB_WEBHOOK_URL`, et le secret → `N8N_WEBHOOK_SECRET`, dans Netlify.
-3. Le workflow doit répondre par un code 2xx. Tout autre code (ou aucune réponse en 10 secondes) déclenche le courriel de secours.
+**L'envoi.** Un seul `POST` en `multipart/form-data`, **directement du navigateur** vers `FORM1_WEBHOOK_URL`. Pourquoi pas via le serveur du site : un logo peut peser 10 Mo, et une fonction Netlify n'accepte qu'environ 4,5 Mo de fichier binaire (le webhook n8n, lui, accepte 16 Mo). Conséquence : l'adresse du webhook est visible dans le code du navigateur. Ce n'est pas un secret, mais réglez n8n comme décrit plus bas.
 
-**Ce que reçoit le webhook** (JSON) :
+**Ce que reçoit le webhook** (clés exactes) :
 
-```json
-{
-  "type": "site-web-500",
-  "recuLe": "2026-12-13T15:04:05.000Z",
-  "site": "https://alphamarketingstudio.ca",
-  "contact": { "nom": "Marie Tremblay", "courriel": "marie@exemple.ca", "telephone": "514 555 0199" },
-  "reponses": { "entreprise": "Plomberie Tremblay", "activite": "…", "region": "…", "services": "…", "presence": "", "ambiance": "…", "couleurs": "" },
-  "questions": [ { "id": "entreprise", "question": "Nom de votre entreprise", "reponse": "Plomberie Tremblay" } ]
-}
+| Clé | Question | Valeur |
+|---|---|---|
+| `business_name` | 1 | Texte (obligatoire) |
+| `contact_name` | 2 | Texte (obligatoire) |
+| `email` | 2 | Courriel valide (obligatoire) |
+| `phone` | 2 | Téléphone (obligatoire) |
+| `business_type` | 3 | Texte, une ligne (obligatoire) |
+| `website_url` | 4 | URL complète (`https://` ajouté au besoin) ou vide |
+| `social_links[]` | 5 | Répétée une fois par lien (0 à 5), URL complètes |
+| `logo` | 6 | Fichier image ou PDF, 10 Mo au plus. **Absente** s'il n'y a pas de logo |
+| `brand_colors` | 7 | Couleurs hexadécimales séparées par une virgule, ex. `#4f46e5, #ff8800`, ou vide |
+| `use_existing_colors` | 7 | `yes` ou `no` |
+| `style` | 8 | `Moderne et épuré` · `Audacieux et coloré` · `Élégant et haut de gamme` · `Chaleureux et convivial` · `Je vous laisse choisir` · vide |
+| `goal` | 9 | `Recevoir des appels` · `Recevoir des réservations` · `Recevoir des demandes de soumission` · `Présenter mes réalisations` (obligatoire) |
+| `language` | 10 | `Français` · `Anglais` · `Les deux` · vide |
+| `call_requested` | 11 | `yes` · `no` · vide |
+| `call_availability[]` | 12 | Répétée une fois par choix, seulement si `call_requested` = `yes` : `Cette semaine, en matinée` · `Cette semaine, en après-midi` · `Cette semaine, en soirée` · `La semaine prochaine, en matinée` · `La semaine prochaine, en après-midi` · `La semaine prochaine, en soirée` |
+| `call_preferred_times` | 12 | Texte libre ou vide (vidé si `call_requested` ≠ `yes`) |
+| `consent` | 13 | Toujours `yes` (le formulaire refuse l'envoi sans la case cochée) |
+| `page_url` | auto | Adresse de la page d'où le formulaire a été envoyé |
+| `submitted_at` | auto | Date et heure ISO 8601 (UTC), ex. `2026-12-13T15:04:05.000Z` |
+
+Les valeurs sont en français, telles qu'affichées au client. Elles vivent dans `content/site-web.ts` (`valeur`) : ne les changez pas sans adapter le workflow. Dans n8n, les champs arrivent dans `{{ $json.body.business_name }}`, etc., et le logo dans les données binaires du nœud Webhook.
+
+**Où coller l'adresse du webhook**
+
+1. Dans n8n : nœud **Webhook**, méthode `POST`, *Respond* : **Immediately** (le navigateur attend la réponse). Copiez l'adresse de **production**.
+2. Dans Netlify : **Site configuration → Environment variables → Add a variable** : `FORM1_WEBHOOK_URL` = cette adresse.
+3. **Redéployez** (Deploys → Trigger deploy). L'adresse est inscrite dans le code au moment du build : la changer sans redéployer n'a aucun effet.
+
+Tant qu'elle est vide, le formulaire se valide normalement mais affiche, à l'envoi, le message d'échec avec le courriel et le téléphone du studio. **Il n'affiche jamais « Merci » sans que n8n ait répondu par un code 2xx.**
+
+**Réglages recommandés dans n8n** (nœud Webhook → Options) :
+
+- **Allowed Origins (CORS)** : `https://alphamarketingstudio.ca,https://www.alphamarketingstudio.ca`, plus l'adresse netlify.app pendant la phase de test. Par défaut (`*`), ça fonctionne aussi.
+- **Ignore Bots** : activé.
+- Premier nœud après le webhook : ignorer toute soumission dont `consent` ≠ `yes`.
+- Le site a un champ pot-de-miel contre les robots (sans clé tierce). Pas de limitation de débit côté site : si le formulaire attire du pourriel, ajoutez un filtre dans le workflow.
+
+**Le message de succès** promet un courriel « d'ici quelques minutes avec la prochaine étape » : c'est le workflow n8n qui doit l'envoyer (lien vers le formulaire 2, avec `?business=`, `?email=` et `?call=`). Tant qu'il n'existe pas, laissez `FORM1_WEBHOOK_URL` vide.
+
+**Tester en local**
+
+```bash
+# 1. Un faux webhook qui affiche ce qu'il reçoit (données fictives seulement)
+node -e "require('http').createServer((q,r)=>{let n=0;q.on('data',c=>n+=c.length);q.on('end',()=>{console.log(q.method,q.headers['content-type'],n+' octets');r.writeHead(200,{'Access-Control-Allow-Origin':'*'});r.end('ok')})}).listen(3902)"
+
+# 2. Dans un autre terminal : le site, branché sur ce faux webhook
+FORM1_WEBHOOK_URL=http://localhost:3902/webhook npm run build && npm start
 ```
 
-`reponses` sert à brancher les valeurs dans le workflow (`{{ $json.body.reponses.entreprise }}`), `questions` à les afficher avec leur libellé dans une alerte ou un courriel.
-
-**Ce que la page de remerciement promet :** un premier aperçu, puis un courriel avec quelques questions plus précises. C'est le workflow n8n qui doit les envoyer : tant qu'il n'existe pas, faites-le à la main.
+Ouvrez http://localhost:3000/services/creation-site-web, cliquez « Choisir l'offre à 500 $ », remplissez avec des données fictives. Pour l'échec, arrêtez le faux webhook et renvoyez : le message d'échec doit s'afficher. Pour tester avec n8n, utilisez l'adresse *Test URL* du nœud Webhook (bouton « Listen for test event »).
 
 ---
 

@@ -22,7 +22,7 @@ Pour ces entreprises, le choix réel n'est pas entre un site à 500 $ et un site
 
 **Trois à six pages.** Accueil, services, à propos, contact, plus une ou deux pages selon votre métier. Assez pour couvrir ce qu'un client cherche avant de vous appeler.
 
-**Les textes rédigés.** C'est le point le plus important, et celui qui bloque le plus de projets ailleurs. Un court formulaire, puis quelques questions par courriel, suffisent : je vous pose les questions que vos clients vous posent, j'écris à partir de vos réponses, vous corrigez une fois. Vous n'avez pas de « contenu à fournir ».
+**Les textes rédigés.** C'est le point le plus important, et celui qui bloque le plus de projets ailleurs. Deux courts formulaires suffisent (ou un appel de 15 minutes, si vous préférez parler) : je vous pose les questions que vos clients vous posent, j'écris à partir de vos réponses, vous corrigez une fois. Vous n'avez pas de « contenu à fournir ».
 
 **Une conception pensée pour le téléphone d'abord.** Plus de la moitié de vos visiteurs seront sur mobile, souvent en réseau cellulaire. Le site est construit à 390 pixels de large, puis élargi vers la tablette et l'ordinateur — jamais l'inverse.
 
@@ -54,10 +54,10 @@ Le scénario classique : maquette envoyée, trois semaines d'attente, retour par
 
 Le processus ici est fixe :
 
-- **Le formulaire** — Vous choisissez l'offre et répondez à quelques questions sur votre entreprise.
-- **Un premier aperçu** — À partir de vos réponses, je prépare un premier aperçu de votre site. Vous recevez aussi par courriel quelques questions plus précises.
-- **Un court appel** — On regarde l'aperçu ensemble, et vous me donnez vos corrections **en une seule fois**.
-- **Votre accord, puis la mise en ligne** — Vous approuvez, vous réglez les 500 $, et le site est en ligne au plus tard cinq jours ouvrables après votre accord.
+- **Le formulaire rapide** — Vous choisissez l'offre et répondez à quelques questions sur votre entreprise. Environ deux minutes.
+- **Le formulaire détaillé** — Vous recevez par courriel le lien vers un second formulaire, d'une dizaine de minutes, surtout des choix en un clic. Vous préférez parler ? On le remplit ensemble pendant un appel de 15 minutes.
+- **La première version** — Une fois vos réponses reçues, votre site est prêt en cinq jours ouvrables. Vous me donnez vos corrections **en une seule fois**.
+- **Votre accord, puis la mise en ligne** — Vous approuvez, vous réglez les 500 $, et le site est mis en ligne.
 
 Une ronde de révision est incluse, et elle suffit presque toujours, parce que vous corrigez le vrai site plutôt qu'un dessin de site. C'est beaucoup plus facile de dire « ce paragraphe est faux » devant la page réelle que devant une maquette.
 
@@ -81,7 +81,7 @@ Il est **facultatif**. Vous pouvez repartir avec les fichiers et les accès et l
 
 ## Ce que vous devez préparer de votre côté
 
-Le forfait tient en cinq jours parce que la préparation est légère, mais elle n'est pas nulle. Voici exactement ce que je vous demande avant notre appel :
+Le forfait tient en cinq jours parce que la préparation est légère, mais elle n'est pas nulle. Voici exactement ce que je vous demande au départ, la plupart dans les deux formulaires :
 
 - **Votre liste de services**, dans vos mots, même en vrac. Pas besoin de rédiger : une liste à puces suffit.
 - **Vos coordonnées définitives** : adresse si vous recevez des clients, téléphone, courriel, heures d'ouverture réelles y compris les congés fériés.
@@ -97,4 +97,4 @@ Le forfait convient si vous êtes une PME de services, un professionnel ou un co
 
 Il ne convient pas si vous vendez en ligne, si vous avez besoin d'un système de réservation intégré, ou si votre positionnement exige une identité visuelle créée sur mesure. Dans ces cas, une agence traditionnelle fera mieux, et je vous le dirai plutôt que de vous livrer un compromis que vous paierez quand même.
 
-[Choisissez l'offre à 500 $](/demarrer-mon-site) et répondez à quelques questions : vous verrez un premier aperçu de votre site avant de payer quoi que ce soit. Et si votre projet relève plutôt d'une agence, je vous le dirai honnêtement.
+[Choisissez l'offre à 500 $](/demarrer-mon-site) et répondez à quelques questions : vous verrez une première version de votre site avant de payer quoi que ce soit. Et si votre projet relève plutôt d'une agence, je vous le dirai honnêtement.

@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Adresse du webhook n8n du formulaire 1 (offre de site web à 500 $).
+  // Le navigateur y envoie directement : elle est fixée dans le code au
+  // moment du build. Après l'avoir changée dans Netlify, redéployez.
+  env: {
+    FORM1_WEBHOOK_URL: process.env.FORM1_WEBHOOK_URL ?? "",
+  },
+
   // Les icônes Lucide sont importées une par une plutôt qu'en bloc :
   // seules celles réellement utilisées atteignent le navigateur.
   experimental: {

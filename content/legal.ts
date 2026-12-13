@@ -43,7 +43,7 @@ export const privacy: LegalDoc = {
       ],
       list: [
         "Formulaire de contact : votre nom, votre adresse courriel, votre numéro de téléphone et le contenu de votre message, ainsi que le forfait choisi lorsque vous arrivez depuis une page de service.",
-        "Demande de site web : votre nom, votre adresse courriel, votre numéro de téléphone et vos réponses aux questions sur votre entreprise (par exemple son activité, sa région et ses services).",
+        "Demande de site web : le nom de votre entreprise, votre nom, votre adresse courriel, votre numéro de téléphone et vos réponses aux questions sur votre projet — activité, site actuel et liens vers vos réseaux sociaux s'il y a lieu, logo si vous le transmettez, couleurs, style, objectif et langue du site, ainsi que vos disponibilités si vous demandez un appel.",
         "Infolettre : votre adresse courriel, la date de votre inscription, la confirmation de votre consentement et le point du site depuis lequel vous vous êtes inscrit.",
         "Mesure d'audience : uniquement si vous avez accepté les témoins, des données d'utilisation agrégées (pages consultées, provenance, type d'appareil) recueillies par Google Analytics 4 et le pixel Meta.",
         "Journaux techniques : votre adresse IP et l'horodatage de vos requêtes, conservés brièvement pour limiter les envois automatisés et protéger les formulaires.",
@@ -53,7 +53,7 @@ export const privacy: LegalDoc = {
       heading: "Pourquoi ces renseignements sont recueillis",
       list: [
         "Vous répondre lorsque vous m'écrivez, et préparer une proposition adaptée à votre situation.",
-        "Préparer un premier aperçu de votre site web lorsque vous en faites la demande, puis vous envoyer les questions nécessaires pour le terminer.",
+        "Préparer la première version de votre site web lorsque vous en faites la demande, vous envoyer le lien vers le second formulaire et, si vous l'avez demandé, vous proposer un appel.",
         "Vous envoyer le guide et l'infolettre auxquels vous vous êtes inscrit, et uniquement s'il y a eu inscription confirmée.",
         "Comprendre quelles pages du site sont utiles, si et seulement si vous avez consenti à la mesure d'audience.",
         "Protéger les formulaires contre les envois automatisés.",
@@ -86,7 +86,8 @@ export const privacy: LegalDoc = {
       list: [
         "Netlify — hébergement du site (États-Unis et réseau mondial).",
         "Microsoft (Microsoft 365) — acheminement des messages du formulaire de contact, envoi de l'infolettre et conservation de sa liste de contacts ([[À VALIDER : région de stockage de votre locataire, visible dans le centre d'administration Microsoft 365 → Paramètres → Paramètres de l'organisation → Profil de l'organisation → Emplacement des données]]).",
-        "n8n — automatisation du traitement des demandes de site web ([[À VALIDER : lieu d'hébergement de votre instance n8n et, si le workflow utilise un modèle d'intelligence artificielle pour préparer l'aperçu, le nom de ce fournisseur]]).",
+        "n8n — réception et traitement des demandes de site web ([[À VALIDER : lieu d'hébergement de votre instance n8n et, si le workflow utilise un modèle d'intelligence artificielle pour préparer la première version, le nom de ce fournisseur]]).",
+        "Google (Google Sheets et Google Drive) — enregistrement des réponses aux formulaires de demande de site web et des logos transmis ([[À VALIDER : confirmez ces outils une fois le workflow n8n construit]]) (États-Unis).",
         "Cloudflare — vérification anti-robot Turnstile, sans témoin de suivi (réseau mondial).",
         "Square (Block, Inc.) — calendrier de prise de rendez-vous sur la page Réservation, chargé uniquement après que vous avez cliqué pour l'afficher (États-Unis).",
         "Google Analytics 4 et Meta (pixel) — mesure d'audience, uniquement après votre consentement (États-Unis).",
@@ -162,7 +163,7 @@ export const terms: LegalDoc = {
     {
       heading: "Délais",
       paragraphs: [
-        `Le délai de ${site.pricing.websiteDeliveryDays} jours ouvrables annoncé pour la création d'un site court à partir du moment où le client a fourni l'ensemble des éléments demandés : textes ou réponses à l'appel initial, photos, logo, coordonnées et accès au nom de domaine.`,
+        `Le délai de ${site.pricing.websiteDeliveryDays} jours ouvrables annoncé pour la création d'un site court à partir du moment où le client a fourni l'ensemble des éléments demandés : réponses aux deux formulaires (ou à l'appel de 15 minutes), logo et photos s'il y a lieu, et coordonnées. L'accès au nom de domaine est requis pour la mise en ligne.`,
         "Un retard dans la fourniture de ces éléments, ou une demande de révision au-delà de la ronde incluse, décale le délai d'autant.",
       ],
     },

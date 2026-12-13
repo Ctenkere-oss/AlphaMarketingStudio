@@ -274,6 +274,44 @@ html.curseur-perso [contenteditable] {
   cursor: auto;
 }
 
+/* ---- Fenêtre surgissante (formulaire de l'offre à 500 $) ----
+   Le disque du curseur vit sous la couche supérieure du <dialog> : tant
+   que la fenêtre est ouverte, on le cache et on rend le curseur natif. */
+html.fenetre-ouverte {
+  overflow: hidden;
+}
+
+html.curseur-perso.fenetre-ouverte,
+html.curseur-perso.fenetre-ouverte body,
+html.curseur-perso dialog {
+  cursor: auto;
+}
+
+html.curseur-perso dialog :is(a[href], button, label, summary, [role="button"]) {
+  cursor: pointer;
+}
+
+html.fenetre-ouverte .curseur {
+  display: none;
+}
+
+.fenetre-offre[open] {
+  animation: fenetre-entree 0.22s ease-out;
+}
+
+@keyframes fenetre-entree {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fenetre-offre[open] {
+    animation: none;
+  }
+}
+
 /* ---- Voile de transition entre pages ---- */
 .voile-transition {
   position: fixed;

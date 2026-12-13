@@ -26,7 +26,7 @@ const structure = [
 
 const meta: Record<string, string> = {
   "gestion-reseaux-sociaux": "Instagram et TikTok",
-  "creation-site-web": `${site.pricing.website.label} forfaitaire, livré en ${site.pricing.websiteDeliveryDays} jours`,
+  "creation-site-web": `${site.pricing.website.label} forfaitaire, prêt en ${site.pricing.websiteDeliveryDays} jours`,
   "seo-local": "Montréal, Laval et la Rive-Nord",
 };
 

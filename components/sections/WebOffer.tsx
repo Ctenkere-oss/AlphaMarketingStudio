@@ -2,7 +2,7 @@ import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { servicesBySlug } from "@/content/services";
 import { site } from "@/content/site";
-import { siteWeb } from "@/content/site-web";
+import { BoutonOffre } from "@/components/site-web/BoutonOffre";
 
 const offer = servicesBySlug["creation-site-web"];
 
@@ -37,7 +37,7 @@ export function WebOffer({ surLaPage = false }: { surLaPage?: boolean } = {}) {
               {site.pricing.website.label}
             </p>
             <p className="mt-4 text-title text-bone">
-              forfaitaire, en ligne {site.pricing.websiteDeliveryDays} jours ouvrables après votre accord
+              forfaitaire, prêt {site.pricing.websiteDeliveryDays} jours ouvrables après vos réponses
             </p>
 
             <p className="mt-8 max-w-read border-t border-line pt-6 text-small text-mist">
@@ -51,9 +51,7 @@ export function WebOffer({ surLaPage = false }: { surLaPage?: boolean } = {}) {
             </p>
 
             <div className="mt-shelf flex flex-col gap-4 sm:flex-row">
-              <ButtonLink href={siteWeb.chemin} size="lg">
-                {siteWeb.bouton}
-              </ButtonLink>
+              <BoutonOffre />
               {surLaPage ? null : (
                 <ButtonLink href={`/services/${offer.slug}`} size="lg" variant="secondary">
                   Le détail complet

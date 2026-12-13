@@ -37,7 +37,7 @@ export default function ServicesPage() {
                     offer: {
                       price: site.pricing.website.amount,
                       currency: site.pricing.website.currency,
-                      description: `Site web de 3 à 6 pages livré en ${site.pricing.websiteDeliveryDays} jours ouvrables`,
+                      description: `Site web de 3 à 6 pages, prêt en ${site.pricing.websiteDeliveryDays} jours ouvrables`,
                     },
                   }
                 : {}),
