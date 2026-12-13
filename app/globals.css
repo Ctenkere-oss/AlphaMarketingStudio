@@ -10,6 +10,13 @@
     border-color: var(--color-line);
   }
 
+  /* Tailwind 4 rend aux boutons la flèche du système : on leur redonne
+     la main, comme aux liens. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
   html {
     scroll-behavior: smooth;
     /* L'en-tête collant mesure 68px : on décale les ancres d'autant. */
@@ -192,7 +199,7 @@
   to   { opacity: 1; transform: none; }
 }
 
-/* Révélation au défilement, curseur et transitions.
+/* Révélation au défilement et transitions.
 
    Aucun état caché n'est écrit ici. C'est GSAP qui masque, depuis le
    JavaScript, dans un effet exécuté avant le premier affichage. Si le
@@ -222,77 +229,10 @@ html.mouvement-arme [data-split] {
   opacity: 0;
 }
 
-/* ---- Curseur personnalisé (pointeur fin uniquement) ---- */
-
-/* Le nœud est toujours dans le document ; c'est la classe posée par le
-   composant sur <html> qui l'allume. Sur tactile ou sous mouvement
-   réduit, elle n'arrive jamais et le disque reste invisible. */
-.curseur {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 200;
-  width: 18px;
-  height: 18px;
-  border-radius: 999px;
-  background: var(--color-bone);
-  mix-blend-mode: difference;
-  pointer-events: none;
-  will-change: transform;
-}
-
-/* L'étiquette ne grandit pas avec le disque : elle reste lisible. */
-.curseur::after {
-  content: attr(data-label);
-  position: absolute;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%) scale(0.3);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--color-ink);
-  mix-blend-mode: normal;
-  white-space: nowrap;
-}
-
-html.curseur-perso .curseur {
-  display: block;
-}
-
-html.curseur-perso,
-html.curseur-perso body {
-  cursor: none;
-}
-
-/* Jamais dans un champ de saisie : on y rend la main au curseur natif. */
-html.curseur-perso input,
-html.curseur-perso textarea,
-html.curseur-perso select,
-html.curseur-perso [contenteditable] {
-  cursor: auto;
-}
-
 /* ---- Fenêtre surgissante (formulaire de l'offre à 500 $) ----
-   Le disque du curseur vit sous la couche supérieure du <dialog> : tant
-   que la fenêtre est ouverte, on le cache et on rend le curseur natif. */
+   Tant que la fenêtre est ouverte, la page derrière ne défile pas. */
 html.fenetre-ouverte {
   overflow: hidden;
-}
-
-html.curseur-perso.fenetre-ouverte,
-html.curseur-perso.fenetre-ouverte body,
-html.curseur-perso dialog {
-  cursor: auto;
-}
-
-html.curseur-perso dialog :is(a[href], button, label, summary, [role="button"]) {
-  cursor: pointer;
-}
-
-html.fenetre-ouverte .curseur {
-  display: none;
 }
 
 .fenetre-offre[open] {

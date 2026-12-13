@@ -308,7 +308,6 @@ export function CarteAgent({
   return (
     <article
       data-reveal
-      data-cursor="Voir"
       className="group relative flex flex-col overflow-hidden rounded-frame border border-line bg-ink-raised p-7 transition-colors hover:border-indigo/45 has-[a:focus-visible]:border-link sm:p-9"
     >
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-accent/60" />

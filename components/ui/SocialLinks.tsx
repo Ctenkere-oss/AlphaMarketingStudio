@@ -88,7 +88,6 @@ export function SocialLinks({
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              data-cursor="Voir"
               className="grid size-11 place-items-center rounded-pill border border-line
                          text-mist transition-colors hover:border-line-strong hover:bg-white/6
                          hover:text-bone"

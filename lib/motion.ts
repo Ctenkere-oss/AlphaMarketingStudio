@@ -20,9 +20,6 @@ export const motion = {
   /** Parallaxe. Le §2.5 borne le déplacement à ±8 % de la hauteur. */
   parallax: { amount: 0.07 },
 
-  /** Curseur : lissage du suivi. */
-  cursor: { lerp: 0.14 },
-
   /** Voile de transition entre pages. */
   transition: { duration: 0.38 },
 } as const;
@@ -31,10 +28,4 @@ export const motion = {
 export function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") return true;
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-/** Vrai sur un pointeur fin — souris ou pavé tactile, pas un doigt. */
-export function hasFinePointer(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(pointer: fine)").matches;
 }
