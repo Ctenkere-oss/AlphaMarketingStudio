@@ -16,7 +16,7 @@ npm run todos
 
 ### 1. Chiffres de l'étude de cas — Barry Avocat — réglé
 
-Les chiffres viennent du bilan de la campagne Loi C-12 (15 octobre 2026) : `content/home.ts` → `caseStudy`, repris sur la page Publicités Meta. Le bilan porte la mention « Confidentiel » : **confirmez par écrit avec Me Barry qu'il accepte la publication de ces chiffres** (un courriel suffit).
+Les chiffres viennent du bilan de la campagne Loi C-12 (15 octobre 2026) : `content/home.ts` → `caseStudy`, repris sur la page Publicités Meta. Le bilan porte la mention « Confidentiel » : **l'accord écrit de Me Barry pour la publication de ces chiffres a été obtenu par courriel** (confirmé le 14 décembre). Gardez ce courriel dans vos dossiers.
 
 ---|---|
 | Croissance de l'audience | Abonnés gagnés sur la période, Instagram et TikTok |
@@ -49,9 +49,11 @@ Il reste une chose que je ne peux pas écrire à votre place : **l'anecdote fond
 
 ## Important — pas encore visible, mais attendu
 
-### 2. URL de repli de votre page de réservation Square
+### 2. URL de repli de votre page de réservation Square — fournie le 14 décembre
 
 `content/site.ts` → `booking.directUrl`
+
+**État :** l'adresse publique Square est ajoutée dans la demande de fusion #1 (`ameliorations-audit`), à fusionner. Le courriel de suivi n8n de l'offre à 500 $ l'utilise déjà. Le calendrier intégré a été testé le 14 décembre : il s'affiche bien sur `/reservation`. Seul reste à régler dans Square : la langue de la page de réservation (sa bannière de témoins s'affiche en anglais).
 
 Le calendrier Square est intégré sur `/reservation`. S'il ne se charge pas — un bloqueur de publicités suffit — la page bascule sur un repli. Il lui manque une valeur : l'adresse publique de votre page de réservation Square.
 
@@ -98,9 +100,9 @@ L'infolettre passe par Microsoft 365 depuis le 13 décembre. Le site envoie seul
 
 ## Agents IA (ALFA et FLAIR) — ajoutés le 13 décembre
 
-### Liens de paiement Stripe — ALFA
+### Liens de paiement Stripe — ALFA — en attente
 
-`content/agents.ts` → champ `checkoutUrl` de chaque forfait (`alfa-essentiel`, `alfa-croissance`), marqué `TODO Stripe`.
+`content/agents.ts` → champ `checkoutUrl` de chaque forfait (`alfa-essentiel`, `alfa-croissance`), marqué `TODO Stripe`. **Toujours vides au 14 décembre.**
 
 Vides aujourd'hui : les boutons « Commencer » mènent au formulaire de contact, forfait pré-rempli (`/contact?plan=alfa-essentiel`). Collez le lien Stripe Checkout de chaque forfait dans son champ : le bouton y mène aussitôt, sans autre changement. FLAIR n'a pas de paiement en ligne : ses boutons mènent toujours à `/contact?service=flair`.
 
