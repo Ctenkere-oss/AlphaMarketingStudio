@@ -70,10 +70,8 @@ Tant que le champ contient le marqueur, le repli n'affiche que votre courriel �
 
 ### 2 bis. Chiffres à confirmer par Ibrahima
 
-Ces deux affirmations sont en ligne. Confirmez-les, ou dites quoi changer :
-
-- **Budget publicitaire de 750 $ à 1 500 $ par mois** : `content/faq.ts` (ligne 10) et `content/services.ts` (ligne 115, seuil de 750 $).
-- **« Engagement moral de trois mois »** au début d'un mandat publicitaire : `content/faq.ts` (ligne 53).
+- **Budget publicitaire — réglé le 14 décembre.** Règle de base : au moins 20 $ par jour (environ 300 $ pour deux semaines, 600 $ par mois), le minimum pouvant varier selon l'objectif de demandes. Mis à jour dans la FAQ (`content/faq.ts`), la page Publicités Meta (`content/services.ts`) et l'article sur le coût d'une campagne Meta.
+- **« Engagement moral de trois mois »** au début d'un mandat publicitaire : `content/faq.ts` (ligne 53). **À confirmer.**
 
 ### 3. Guide gratuit — retiré
 

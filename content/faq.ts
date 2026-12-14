@@ -7,7 +7,7 @@ export const faqs: Faq[] = [
   {
     question: "Combien dois-je investir en publicité pour commencer ?",
     answer: [
-      "Comptez environ 750 $ à 1 500 $ par mois de budget média pour une PME du Grand Montréal, payés directement à Meta depuis votre carte. En dessous de ce seuil, les campagnes accumulent trop peu de conversions pour que les décisions reposent sur autre chose que du hasard.",
+      "Comptez au minimum 20 $ par jour de budget média, payés directement à Meta depuis votre carte : environ 300 $ pour une campagne de deux semaines, ou 600 $ par mois. Nous calculons le budget par jour parce que certaines campagnes durent moins d'un mois. Ce minimum peut varier selon votre objectif de demandes (leads), mais 20 $ par jour est la règle de base. En dessous, les campagnes accumulent trop peu de conversions pour que les décisions reposent sur autre chose que du hasard.",
       "Ce montant est distinct de nos honoraires de gestion. Si votre budget ne permet pas encore ce niveau, nous vous le dirons dès notre premier appel et nous vous orienterons plutôt vers votre site ou votre fiche Google, qui coûtent moins cher à corriger.",
     ],
   },

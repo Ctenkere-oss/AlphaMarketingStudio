@@ -112,7 +112,7 @@ export const services: Service[] = [
       {
         heading: "Le budget minimum pour que ça vaille la peine",
         paragraphs: [
-          "En dessous d'environ 750 $ par mois de budget média au Québec, une campagne met tellement de temps à accumuler des conversions que les décisions se prennent sur du bruit statistique. Ce n'est pas une règle absolue — un panier moyen élevé change tout — mais c'est le seuil en dessous duquel nous vous dirons franchement d'investir ailleurs d'abord : dans votre site, ou dans votre fiche Google.",
+          "Notre règle de base : au moins 20 $ par jour de budget média, soit environ 300 $ pour une campagne de deux semaines ou 600 $ par mois. En dessous, une campagne met tellement de temps à accumuler des conversions que les décisions se prennent sur du bruit statistique. Ce minimum peut varier selon votre objectif de demandes (leads) — un panier moyen élevé change tout — mais c'est le seuil en dessous duquel nous vous dirons franchement d'investir ailleurs d'abord : dans votre site, ou dans votre fiche Google.",
           "C'est exactement le genre de conclusion que la consultation gratuite sert à établir avant que vous engagiez quoi que ce soit.",
         ],
       },

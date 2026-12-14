@@ -3,6 +3,7 @@ title: "Combien coûte vraiment une campagne Meta Ads pour une PME au Québec ?"
 metaTitle: "Combien coûte une campagne Meta Ads pour une PME au Québec"
 description: "Budget média, honoraires, production du contenu : les trois montants qu'on confond. Le calcul pour savoir ce qu'une campagne Facebook coûte à une PME."
 published: "2026-02-11"
+updated: "2026-12-14"
 tags: ["Publicité Meta", "Budget"]
 lead: "Trois postes de dépense qu'on confond systématiquement, un seuil en dessous duquel ça ne vaut pas la peine, et un calcul que vous pouvez faire ce soir sans parler à personne."
 ---
@@ -67,7 +68,7 @@ L'algorithme de Meta a besoin d'un volume minimum de conversions pour sortir de 
 
 Concrètement : avec un coût par demande de 25 $, un budget de 300 $ par mois produit une douzaine de demandes. Sur quatre semaines, réparties entre trois ensembles de publicités, ça ne permet de conclure absolument rien. Vous paierez pour apprendre, sans jamais atteindre le moment où l'apprentissage sert.
 
-C'est pourquoi nous situons le plancher raisonnable autour de **750 $ par mois de budget média** pour une PME du Grand Montréal, et pourquoi nous recommandons de rester à **deux ou trois ensembles de publicités au maximum** sous 1 000 $. Un panier moyen élevé change ce calcul : un entrepreneur en rénovation dont le contrat moyen dépasse 15 000 $ peut travailler avec beaucoup moins de volume.
+C'est pourquoi notre règle de base est d'au moins **20 $ par jour de budget média**, soit environ **300 $ pour une campagne de deux semaines** ou **600 $ par mois**. Nous raisonnons par jour parce que certaines campagnes durent moins d'un mois. Ce minimum peut varier selon votre objectif de demandes, et c'est aussi pourquoi nous recommandons de rester à **deux ou trois ensembles de publicités au maximum** sous 1 000 $. Un panier moyen élevé change ce calcul : un entrepreneur en rénovation dont le contrat moyen dépasse 15 000 $ peut travailler avec beaucoup moins de volume.
 
 Si votre budget ne permet pas encore ce seuil, ne le forcez pas. Mettez cet argent dans votre fiche Google Entreprise et dans votre page d'arrivée. Ça coûte moins cher, ça produit plus vite, et ça rendra la publicité moins chère quand vous y viendrez.
 
@@ -83,7 +84,7 @@ Si votre budget ne permet pas encore ce seuil, ne le forcez pas. Mettez cet arge
 
 Pour une PME du Grand Montréal qui démarre sérieusement en publicité Meta, comptez :
 
-- **750 $ à 1 500 $ par mois** de budget média, payés à Meta ;
+- **au moins 20 $ par jour** de budget média (environ 300 $ pour deux semaines, 600 $ par mois), payés à Meta — le minimum peut varier selon votre objectif de demandes ;
 - des **honoraires de gestion** en montant fixe ou en pourcentage, à clarifier avant de signer ;
 - une **production du contenu publicitaire** dont vous devez savoir si elle est incluse ou facturée à part.
 
