@@ -85,7 +85,7 @@ export const site = {
      * seulement le courriel. À récupérer dans Square : Rendez-vous →
      * Canaux en ligne → Site de réservation.
      */
-    directUrl: "[[À COMPLÉTER : URL publique de votre page de réservation Square]]" as string,
+    directUrl: "https://book.squareup.com/appointments/sa2qeqc11tmnqv/location/LTY36KK1T6QJV/services" as string,
   },
   responseTime: "48 h ouvrables",
 
