@@ -53,7 +53,12 @@ Il reste une chose que je ne peux pas écrire à votre place : **l'anecdote fond
 
 `content/site.ts` → `booking.directUrl`
 
-**État :** l'adresse publique Square est ajoutée dans la demande de fusion #1 (`ameliorations-audit`), à fusionner. Le courriel de suivi n8n de l'offre à 500 $ l'utilise déjà. Le calendrier intégré a été testé le 14 décembre : il s'affiche bien sur `/reservation`. Seul reste à régler dans Square : la langue de la page de réservation (sa bannière de témoins s'affiche en anglais).
+**État :** l'adresse publique Square est en place (demande de fusion #1, fusionnée le 14 décembre). Le courriel de suivi n8n de l'offre à 500 $ l'utilise aussi. Le calendrier intégré se charge bien sur `/reservation`.
+
+**Reste à régler dans Square, pas dans le code :**
+
+1. **Les services proposés.** Le calendrier affiche des services de massage. Il doit offrir une « Consultation gratuite » de 30 minutes, à 0 $.
+2. **La langue** de la page de réservation : sa bannière de témoins s'affiche en anglais.
 
 Le calendrier Square est intégré sur `/reservation`. S'il ne se charge pas — un bloqueur de publicités suffit — la page bascule sur un repli. Il lui manque une valeur : l'adresse publique de votre page de réservation Square.
 
@@ -62,6 +67,13 @@ Où la trouver : dans Square, **Rendez-vous → Canaux en ligne → Site de rés
 Tant que le champ contient le marqueur, le repli n'affiche que votre courriel — ce qui fonctionne, mais fait perdre les gens qui voulaient simplement cliquer.
 
 > **À vérifier après le déploiement.** Je n'ai pas pu tester l'intégration : le réseau de cet environnement de développement bloque `square.site`. Le code est écrit pour les deux comportements possibles du script d'intégration, mais ouvrez `/reservation` sur le site en ligne, cliquez « Afficher le calendrier », et confirmez que le calendrier apparaît. S'il ne s'affiche pas au bout de huit secondes, la page bascule d'elle-même sur le repli — dites-le-moi et j'ajusterai.
+
+### 2 bis. Chiffres à confirmer par Ibrahima
+
+Ces deux affirmations sont en ligne. Confirmez-les, ou dites quoi changer :
+
+- **Budget publicitaire de 750 $ à 1 500 $ par mois** : `content/faq.ts` (ligne 10) et `content/services.ts` (ligne 115, seuil de 750 $).
+- **« Engagement moral de trois mois »** au début d'un mandat publicitaire : `content/faq.ts` (ligne 53).
 
 ### 3. Guide gratuit — retiré
 
