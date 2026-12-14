@@ -15,7 +15,7 @@ type State = "idle" | "sending" | "done" | "error";
 export function NewsletterForm({
   source,
   cta = "Je m'inscris",
-  placeholder = "votre@courriel.com",
+  placeholder = "vous@exemple.ca",
   className,
   layout = "row",
 }: {

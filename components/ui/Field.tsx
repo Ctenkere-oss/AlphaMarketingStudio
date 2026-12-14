@@ -210,12 +210,17 @@ export function CheckboxField({
   );
 }
 
-/** Pot-de-miel : invisible à l'œil, atteignable par un robot, retiré du parcours clavier. */
+/**
+ * Pot-de-miel : invisible à l'œil, atteignable par un robot, retiré du parcours clavier.
+ * L'identifiant est unique à chaque formulaire : une page peut en afficher deux
+ * (contact + infolettre du pied de page), et un `id` en double est invalide.
+ */
 export function Honeypot({ name = "site_web_secondaire" }: { name?: string }) {
+  const id = `${name}-${useId()}`;
   return (
     <div aria-hidden="true" className="absolute h-px w-px overflow-hidden opacity-0">
-      <label htmlFor={name}>Ne pas remplir ce champ</label>
-      <input id={name} name={name} type="text" tabIndex={-1} autoComplete="off" />
+      <label htmlFor={id}>Ne pas remplir ce champ</label>
+      <input id={id} name={name} type="text" tabIndex={-1} autoComplete="off" />
     </div>
   );
 }
