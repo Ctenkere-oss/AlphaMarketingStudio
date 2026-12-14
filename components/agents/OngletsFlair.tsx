@@ -36,7 +36,14 @@ export function OngletsFlair({
 
   return (
     <div className="px-3 pt-4">
-      <div role="tablist" aria-label="Forfaits FLAIR" className="flex flex-wrap gap-2">
+      {/* Défile à l'horizontale si les onglets débordent. Le rembourrage
+          (compensé par la marge négative) laisse de la place à l'anneau de
+          focus, que le cadre défilant couperait sinon. */}
+      <div
+        role="tablist"
+        aria-label="Forfaits FLAIR"
+        className="relative -m-2 flex gap-2 overflow-x-auto overscroll-x-contain p-2"
+      >
         {forfaits.map((f, i) => (
           <button
             key={f.cle}
@@ -52,10 +59,12 @@ export function OngletsFlair({
             onClick={() => setActif(i)}
             onKeyDown={(e) => clavier(e, i)}
             className={cn(
-              "min-h-11 rounded-full border px-4 text-small font-semibold transition-colors",
+              "min-h-11 shrink-0 rounded-full border px-4 text-small font-semibold whitespace-nowrap transition-colors",
               actif === i
                 ? "border-indigo/60 bg-indigo/20 text-bone"
-                : "border-line-strong text-mist hover:text-bone",
+                : f.badge
+                  ? "border-line-strong text-link hover:text-bone"
+                  : "border-line-strong text-mist hover:text-bone",
             )}
           >
             {f.nom}
