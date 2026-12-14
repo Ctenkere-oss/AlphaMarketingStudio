@@ -71,7 +71,7 @@ Tant que le champ contient le marqueur, le repli n'affiche que votre courriel �
 ### 2 bis. Chiffres à confirmer par Ibrahima
 
 - **Budget publicitaire — réglé le 14 décembre.** Règle de base : au moins 20 $ par jour (environ 300 $ pour deux semaines, 600 $ par mois), le minimum pouvant varier selon l'objectif de demandes. Mis à jour dans la FAQ (`content/faq.ts`), la page Publicités Meta (`content/services.ts`) et l'article sur le coût d'une campagne Meta.
-- **« Engagement moral de trois mois »** au début d'un mandat publicitaire : `content/faq.ts` (ligne 53). **À confirmer.**
+- **« Engagement moral de trois mois » — réglé le 14 décembre.** Gardé tel quel. La même réponse de la FAQ dit maintenant qu'un contrat à long terme est possible, prix et modalités à discuter ; la page À propos et la clause Résiliation des conditions d'utilisation ont été alignées.
 
 ### 3. Guide gratuit — retiré
 
@@ -89,7 +89,7 @@ Au déploiement, faites de `alphamarketingstudio.ca` le domaine principal et red
 
 ### 6. Coordonnées — réglé le 13 décembre
 
-`content/site.ts` → `email` et `phone` : **info@alphamarketingstudio.ca** et **514 887-8038**, partout sur le site (pied de page, contact, pages des agents, politique de confidentialité, données structurées). Les demandes du formulaire de contact arrivent à info@ (sauf si `CONTACT_TO_EMAIL` dit autre chose) : vérifiez que cette boîte existe dans Microsoft 365.
+`content/site.ts` → `email` et `phone` : **info@alphamarketingstudio.ca** et **514 887-8038**, partout sur le site (pied de page, contact, pages des agents, politique de confidentialité, données structurées). Les demandes du formulaire de contact arrivent à info@ (sauf si `CONTACT_TO_EMAIL` dit autre chose) : boîte confirmée dans Microsoft 365 le 14 décembre.
 
 ### 7. Clés d'environnement
 
@@ -100,7 +100,7 @@ Voir `.env.example`. Sans elles, le site fonctionne mais **l'infolettre et le fo
 | `MS_NEWSLETTER_SENDER`, `NEWSLETTER_SECRET`, `CRON_SECRET` | Infolettre — même pas à pas, `README.md` § Courriels — Microsoft 365 |
 | `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MS_SENDER` | Microsoft 365 et Entra — pas à pas dans `README.md` § Courriels — Microsoft 365 |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | dash.cloudflare.com → Turnstile |
-| `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID` | Facultatif — chargés seulement après consentement |
+| `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID` | **Rappel — à aller chercher :** l'identifiant du pixel Meta (Gestionnaire d'événements Meta) et l'identifiant Google Analytics 4 (`G-…`). Ensuite, les ajouter dans Netlify → Environment variables. Chargés seulement après consentement. |
 
 ### 8. Infolettre — premiers envois depuis Outlook
 
@@ -128,7 +128,7 @@ Le formulaire 1 est en place, tel que décrit dans « Website service ($500) —
 
 1. **Le workflow n8n.** Créez le nœud Webhook, collez son adresse de production dans Netlify (`FORM1_WEBHOOK_URL`), puis **redéployez**. Tant qu'elle est vide, le formulaire affiche le message d'échec avec votre courriel et votre téléphone : aucune demande n'est perdue en silence, mais aucune n'est reçue non plus.
 2. **Le courriel de suivi.** Le message de succès promet un courriel « d'ici quelques minutes avec la prochaine étape ». C'est le workflow n8n qui l'envoie, avec le lien vers le formulaire 2. Ne branchez le webhook qu'une fois ce courriel prêt.
-3. **Google Sheets.** La politique de confidentialité mentionne Google (Sheets et Drive) pour l'enregistrement des réponses et des logos, avec un marqueur : confirmez ou corrigez une fois le workflow construit.
+3. **Google Sheets — confirmé le 14 décembre.** Les réponses et les logos sont bien enregistrés dans Google Sheets et Google Drive, et supprimés trente jours après le dernier échange si la personne ne commande pas le site (trois ans sinon). C'est écrit dans la politique de confidentialité depuis le 14 décembre : **la suppression à trente jours doit réellement être faite**, à la main ou par un workflow n8n.
 4. **Le délai de cinq jours** court à partir de la réception des réponses aux deux formulaires (ou de l'appel de 15 minutes), comme le dit le document. Les pages du service, l'article de blogue et les conditions d'utilisation ont été alignés.
 
 ---

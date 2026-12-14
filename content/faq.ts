@@ -49,7 +49,8 @@ export const faqs: Faq[] = [
   {
     question: "Y a-t-il un contrat à long terme ?",
     answer: [
-      "Non. Les mandats de gestion fonctionnent au mois, avec un préavis de trente jours de part et d'autre. C'est suffisant pour terminer proprement le mois en cours et vous transférer ce qui est en production.",
+      "Oui, c'est possible. Le prix et les modalités d'un contrat à long terme se discutent avec vous et sont convenus par écrit avant toute signature.",
+      "Sinon, les mandats de gestion fonctionnent au mois, avec un préavis de trente jours de part et d'autre. C'est suffisant pour terminer proprement le mois en cours et vous transférer ce qui est en production.",
       "Nous demandons en revanche un engagement moral de trois mois au départ d'un mandat publicitaire, parce que juger une campagne après trois semaines n'a pas de sens. Si les résultats ne sont pas là au bout de trois mois, la conversation est facile : les chiffres sont dans votre compte, pas dans le nôtre.",
     ],
   },

@@ -42,9 +42,9 @@ export const about = {
           "Chaque mois, en français : ce qui a été dépensé, ce que ça a rapporté, ce que nous changeons et pourquoi. Vous avez accès aux mêmes tableaux de bord que nous, en tout temps, sans avoir à les demander.",
       },
       {
-        title: "Aucun contrat à long terme",
+        title: "Au mois, ou à long terme si vous le voulez",
         body:
-          "Les mandats fonctionnent au mois, avec trente jours de préavis de part et d'autre. Si les résultats ne suivent pas, vous n'avez pas besoin de notre permission pour arrêter.",
+          "Par défaut, les mandats fonctionnent au mois, avec trente jours de préavis de part et d'autre : si les résultats ne suivent pas, vous n'avez pas besoin de notre permission pour arrêter. Un contrat à long terme reste possible ; le prix et les modalités se discutent avec vous.",
       },
       {
         title: "Nous vous disons quand ce n'est pas pour nous",

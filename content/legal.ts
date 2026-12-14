@@ -16,7 +16,7 @@ export type LegalDoc = {
 };
 
 /** Date de dernière révision affichée sur les deux documents. */
-const UPDATED = "2026-12-13";
+const UPDATED = "2026-12-14";
 
 /** Statut fiscal, repris dans les conditions d'utilisation. */
 const clauseTaxes = site.taxes.inscrit
@@ -76,7 +76,8 @@ export const privacy: LegalDoc = {
     {
       heading: "Durée de conservation",
       list: [
-        "Demandes reçues par le formulaire de contact et par le formulaire de demande de site web : trois ans après le dernier échange, puis suppression.",
+        "Demandes reçues par le formulaire de contact : trois ans après le dernier échange, puis suppression.",
+        "Réponses au formulaire de demande de site web et logos transmis (Google Sheets et Google Drive) : si vous ne commandez pas le site, suppression trente jours après le dernier échange. Si vous le commandez, conservation trois ans après le dernier échange, puis suppression.",
         "Contacts de l'infolettre : jusqu'à votre désabonnement, puis suppression dans les douze mois qui suivent. Une inscription jamais confirmée est supprimée au bout de trente jours.",
         "Données de mesure d'audience : quatorze mois, la durée maximale configurée dans Google Analytics 4.",
         "Journaux techniques de protection des formulaires : moins de vingt-quatre heures.",
@@ -204,7 +205,7 @@ export const terms: LegalDoc = {
     {
       heading: "Résiliation",
       paragraphs: [
-        "Les mandats de gestion sont conclus au mois, avec un préavis de trente jours de part et d'autre. Le mois entamé est dû en entier.",
+        "Sauf si un contrat écrit prévoit une durée plus longue et ses propres conditions de résiliation, les mandats de gestion sont conclus au mois, avec un préavis de trente jours de part et d'autre. Le mois entamé est dû en entier.",
         "L'entretien mensuel d'un site peut être résilié en tout temps avec un préavis de trente jours. Les fichiers et les accès sont alors remis au client dans un délai raisonnable, sans frais de sortie.",
       ],
     },
