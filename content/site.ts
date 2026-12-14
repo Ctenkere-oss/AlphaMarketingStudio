@@ -37,9 +37,9 @@ export const site = {
 
   email: "info@alphamarketingstudio.ca",
   /** Laisser vide pour ne pas afficher de téléphone sur le site. */
-  phone: "514 887-8038" as string,
+  phone: "438 816-7935" as string,
   /** Le même numéro pour les liens `tel:`, au format international. */
-  phoneTel: "+15148878038",
+  phoneTel: "+14388167935",
 
   /** Sans barre oblique finale. Sert aux URL canoniques et au sitemap. */
   url: urlSite,
