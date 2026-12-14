@@ -7,6 +7,24 @@ import { formulaire1 } from "@/content/site-web";
  * valide parce que c'est le seul endroit où la validation compte.
  */
 
+/**
+ * Messages par défaut en français : sans ça, une règle sans message
+ * personnalisé renverrait l'anglais de zod (« Invalid input… »), et la
+ * route d'infolettre affiche ce message tel quel. Les messages écrits à
+ * la main dans les schémas restent prioritaires.
+ */
+z.config(z.locales.frCA());
+z.config({
+  customError: (issue) => {
+    if (issue.code === "invalid_type" && issue.input === undefined) return "Ce champ est obligatoire.";
+    if (issue.code === "invalid_type") return "Cette valeur est illisible.";
+    if (issue.code === "too_big" && issue.origin === "string") {
+      return `Ce texte dépasse ${String(issue.maximum)} caractères.`;
+    }
+    return undefined;
+  },
+});
+
 /** 10 à 15 chiffres, quel que soit le formatage saisi. */
 const chiffres = (valeur: string) => valeur.replace(/\D/g, "");
 
