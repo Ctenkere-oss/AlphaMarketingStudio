@@ -7,8 +7,6 @@ import { allArticles } from "@/lib/blog";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   const staticPages: MetadataRoute.Sitemap = ([
     { url: absoluteUrl("/"), changeFrequency: "monthly", priority: 1 },
     { url: absoluteUrl("/services"), changeFrequency: "monthly", priority: 0.9 },
@@ -18,11 +16,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/blogue"), changeFrequency: "weekly", priority: 0.7 },
     { url: absoluteUrl("/politique-de-confidentialite"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/conditions-utilisation"), changeFrequency: "yearly", priority: 0.2 },
-  ] as const).map((page) => ({ ...page, lastModified: now }));
+  ] as const).map((page) => ({ ...page }));
 
   const servicePages: MetadataRoute.Sitemap = [...services, ...agentsApercu.agents].map((service) => ({
     url: absoluteUrl(`/services/${service.slug}`),
-    lastModified: now,
     changeFrequency: "monthly",
     priority: 0.8,
   }));
@@ -34,6 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  // Pages fixes et services : pas de `lastModified`, pour ne pas annoncer
+  // à chaque déploiement que tout a changé. Les articles gardent leur vraie date.
   // `/merci` est volontairement absente : page de conversion, non indexée.
   return [...staticPages, ...servicePages, ...articlePages];
 }
