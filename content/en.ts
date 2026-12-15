@@ -250,7 +250,7 @@ export const aboutShortEn = {
     "No account manager passing your questions on to someone else. No junior handed your budget because you're a small client.",
   ],
   founderTitle: "Founder and paid acquisition strategist",
-  cta: { href: "/en/about", label: "Read more" },
+  cta: { href: "/en/about", label: "More about the studio" },
   photoAlt: "Ibrahima Sory Barry, founder of Alpha Marketing Studio, in a blazer and turtleneck",
 };
 
