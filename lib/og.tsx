@@ -20,10 +20,12 @@ export function ogImage({
   title,
   kicker,
   footer = "alphamarketingstudio.ca",
+  langue = "fr",
 }: {
   title: string;
   kicker?: string;
   footer?: string;
+  langue?: "fr" | "en";
 }) {
   return new ImageResponse(
     (
@@ -82,7 +84,7 @@ export function ogImage({
               Alpha Marketing Studio
             </span>
             <span style={{ fontFamily: "Body", fontSize: 18, color: "#8a8aa0" }}>
-              Acquisition numérique — Montréal
+              {langue === "en" ? "Digital acquisition — Montréal" : "Acquisition numérique — Montréal"}
             </span>
           </div>
         </div>
