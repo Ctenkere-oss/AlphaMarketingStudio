@@ -215,10 +215,12 @@ export function ClavardageFlair() {
         body: JSON.stringify({ sessionId: session.current, message, lang: langue, page: chemin }),
         signal: controle.signal,
       });
-      const donnees = (await reponse.json().catch(() => null)) as { reply?: unknown } | null;
+      const donnees = (await reponse.json().catch(() => null)) as { reply?: unknown; lead?: unknown } | null;
       const reply = typeof donnees?.reply === "string" ? donnees.reply.trim() : "";
       if (!reponse.ok || !reply) throw new Error(`HTTP ${reponse.status}`);
       setMessages((m) => [...m, { de: "flair", texte: reply }]);
+      // Le serveur signale qu'un prospect vient d'être enregistré (avec son accord).
+      if (donnees?.lead === true) suivre("Lead", "FLAIR");
     } catch {
       setMessages((m) => [...m, { de: "flair", texte: t.erreur, erreur: true }]);
     } finally {
