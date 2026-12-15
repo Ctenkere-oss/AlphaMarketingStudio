@@ -9,9 +9,46 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Wordmark } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
+import { navEn } from "@/content/en";
+import { autreLangue, estAnglais } from "@/lib/langue";
+
+const libellesFr = {
+  allServices: "Voir tous les services et les prix",
+  home: "Alpha Marketing Studio — retour à l'accueil",
+  mainNav: "Navigation principale",
+  mobileNav: "Navigation mobile",
+  openMenu: "Ouvrir le menu",
+  closeMenu: "Fermer le menu",
+};
+
+/** Sélecteur de langue : la même page dans l'autre langue (voir lib/langue.ts). */
+function Bascule({ chemin }: { chemin: string }) {
+  const cible = autreLangue(chemin);
+  const versAnglais = cible.langue === "en";
+  return (
+    <Link
+      href={cible.href}
+      hrefLang={versAnglais ? "en-CA" : "fr-CA"}
+      lang={versAnglais ? "en-CA" : "fr-CA"}
+      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control border border-line-strong
+                 px-3 text-micro font-semibold tracking-wide text-mist transition-colors
+                 hover:border-white/25 hover:text-bone"
+    >
+      <span aria-hidden="true">{versAnglais ? "EN" : "FR"}</span>
+      <span className="sr-only">{versAnglais ? "English version" : "Version française"}</span>
+    </Link>
+  );
+}
 
 export function Header() {
   const pathname = usePathname();
+  // Version anglaise : mêmes composants, libellés et liens de /en.
+  const en = estAnglais(pathname);
+  const nav = en ? navEn.primary : primaryNav;
+  const menu = en ? navEn.servicesMenu : servicesMenu;
+  const cta = en ? navEn.cta : primaryCta;
+  const servicesHref = en ? navEn.servicesHref : "/services";
+  const t = en ? navEn : libellesFr;
   // Le menu retient la page sur laquelle il a été ouvert. Dès que la
   // navigation change de page, il se referme de lui-même : c'est une
   // valeur dérivée, pas un effet qui court après le rendu.
@@ -109,16 +146,16 @@ export function Header() {
     >
       <Container className="flex h-17 items-center justify-between gap-6">
         <Link
-          href="/"
+          href={en ? "/en" : "/"}
           className="tap-safe rounded-md"
-          aria-label={`${"Alpha Marketing Studio"} — retour à l'accueil`}
+          aria-label={t.home}
         >
           <Wordmark />
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
-          {primaryNav.map((item) =>
-            item.href === "/services" ? (
+        <nav aria-label={t.mainNav} className="hidden items-center gap-1 lg:flex">
+          {nav.map((item) =>
+            item.href === servicesHref ? (
               <div
                 key={item.href}
                 ref={servicesRef}
@@ -163,7 +200,7 @@ export function Header() {
                   <div className="overflow-hidden rounded-frame border border-line bg-ink-raised shadow-[0_24px_60px_-24px_rgb(0_0_0/0.8)]">
                     <span aria-hidden="true" className="block h-px bg-accent" />
                     <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-6 gap-y-5 p-6">
-                      {servicesMenu.map((groupe, g) => (
+                      {menu.map((groupe, g) => (
                         <div key={groupe.title} className={g === 1 ? "row-span-2" : ""}>
                           <p className="text-micro text-mute">{groupe.title}</p>
                           <ul className="mt-1.5">
@@ -186,10 +223,10 @@ export function Header() {
                       ))}
                     </div>
                     <Link
-                      href="/services"
+                      href={servicesHref}
                       className="flex min-h-12 items-center justify-between border-t border-line px-6 text-small font-semibold text-link transition-colors hover:text-bone"
                     >
-                      Voir tous les services et les prix
+                      {t.allServices}
                       <span aria-hidden="true">→</span>
                     </Link>
                   </div>
@@ -211,22 +248,26 @@ export function Header() {
           )}
         </nav>
 
-        <div className="hidden lg:block">
-          <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
+        <div className="hidden items-center gap-3 lg:flex">
+          <Bascule chemin={pathname} />
+          <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
         </div>
 
-        <button
-          ref={triggerRef}
-          type="button"
-          onClick={() => setOpenedOn((current) => (current === pathname ? null : pathname))}
-          aria-expanded={open}
-          aria-controls="menu-mobile"
-          className="grid size-11 place-items-center rounded-control border border-line-strong
-                     text-bone transition-colors hover:bg-white/6 lg:hidden"
-        >
-          <span className="sr-only">{open ? "Fermer le menu" : "Ouvrir le menu"}</span>
-          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <Bascule chemin={pathname} />
+          <button
+            ref={triggerRef}
+            type="button"
+            onClick={() => setOpenedOn((current) => (current === pathname ? null : pathname))}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            className="grid size-11 place-items-center rounded-control border border-line-strong
+                       text-bone transition-colors hover:bg-white/6"
+          >
+            <span className="sr-only">{open ? t.closeMenu : t.openMenu}</span>
+            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
+        </div>
       </Container>
 
       <div
@@ -236,9 +277,9 @@ export function Header() {
         className="fixed inset-x-0 top-17 bottom-0 z-40 overflow-y-auto border-t border-line
                    bg-ink px-gutter pt-8 pb-12 lg:hidden"
       >
-        <nav aria-label="Navigation mobile">
+        <nav aria-label={t.mobileNav}>
           <ul className="flex flex-col">
-            {primaryNav.map((item) => (
+            {nav.map((item) => (
               <li key={item.href} className="border-b border-line">
                 <Link
                   href={item.href}
@@ -250,9 +291,9 @@ export function Header() {
                 >
                   {item.label}
                 </Link>
-                {item.href === "/services" ? (
+                {item.href === servicesHref ? (
                   <ul className="-mt-1 pb-4">
-                    {servicesMenu.flatMap((groupe) => groupe.items).map((lien) => (
+                    {menu.flatMap((groupe) => groupe.items).map((lien) => (
                       <li key={lien.href}>
                         <Link
                           href={lien.href}
@@ -272,8 +313,8 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <ButtonLink href={primaryCta.href} size="lg" className="mt-8 w-full">
-          {primaryCta.label}
+        <ButtonLink href={cta.href} size="lg" className="mt-8 w-full">
+          {cta.label}
         </ButtonLink>
       </div>
     </header>
