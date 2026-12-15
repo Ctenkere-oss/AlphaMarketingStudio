@@ -130,9 +130,9 @@ export const services: Service[] = [
     tier: "appui",
     nav: "Création de site web",
     h1: `Création de site web pour PME à ${site.pricing.website.label}`,
-    metaTitle: "Site web pour PME à Montréal : 500 $, prêt en 5 jours",
+    metaTitle: "Site web pour PME à Montréal : 499 $, prêt en 5 jours",
     metaDescription:
-      "Site web pour PME à Montréal : 500 $ forfaitaire, prêt 5 jours ouvrables après vos réponses, entretien dès 75 $/mois. Ce qui est inclus, ce qui ne l'est pas.",
+      "Site web pour PME à Montréal : 499 $ forfaitaire, prêt 5 jours ouvrables après vos réponses, entretien dès 75 $/mois. Ce qui est inclus, ce qui ne l'est pas.",
     promise:
       "Un site qui charge vite, se lit au téléphone et donne envie d'appeler. Vous voyez une première version avant de payer quoi que ce soit.",
     forWhom:
@@ -180,7 +180,7 @@ export const services: Service[] = [
         heading: "Pourquoi cinq jours suffisent",
         paragraphs: [
           "Parce que le calendrier n'est pas rempli par les allers-retours. Le délai habituel d'un projet web ne vient pas du montage : il vient des trois semaines d'attente entre l'envoi d'une maquette et le retour du client, multipliées par quatre rondes de révision.",
-          "Ici, le processus est fixe. Vous choisissez l'offre et répondez à un formulaire de deux minutes sur votre entreprise. Vous recevez ensuite par courriel le lien vers un second formulaire, d'une dizaine de minutes et fait surtout de choix en un clic ; si vous préférez parler, on le remplit ensemble pendant un appel de 15 minutes. Une fois vos réponses reçues, votre site est prêt en cinq jours ouvrables. Vous voyez la première version, vous nous donnez vos corrections en une seule fois, vous approuvez, vous réglez les 500 $, et le site est mis en ligne.",
+          "Ici, le processus est fixe. Vous choisissez l'offre et répondez à un formulaire de deux minutes sur votre entreprise. Vous recevez ensuite par courriel le lien vers un second formulaire, d'une dizaine de minutes et fait surtout de choix en un clic ; si vous préférez parler, on le remplit ensemble pendant un appel de 15 minutes. Une fois vos réponses reçues, votre site est prêt en cinq jours ouvrables. Vous voyez la première version, vous nous donnez vos corrections en une seule fois, vous approuvez, vous réglez les 499 $, et le site est mis en ligne.",
           "Une ronde de révision est incluse, et elle suffit dans la grande majorité des cas parce que vous voyez le vrai site, pas un dessin.",
         ],
       },
@@ -196,7 +196,7 @@ export const services: Service[] = [
         ],
         paragraphs: [
           `Le tarif de base est de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}). Il peut augmenter selon ${site.pricing.maintenance.criteres}. Vous connaissez le montant exact avant de vous engager.`,
-          "Les frais d'hébergement, de nom de domaine et de tout service lié au site lui-même sont à votre charge, payés directement aux fournisseurs. Les 500 $ couvrent la conception, la rédaction, la mise en place du site et la configuration de l'hébergement.",
+          "Les frais d'hébergement, de nom de domaine et de tout service lié au site lui-même sont à votre charge, payés directement aux fournisseurs. Les 499 $ couvrent la conception, la rédaction, la mise en place du site et la configuration de l'hébergement.",
           "L'entretien n'est pas obligatoire. Vous pouvez gérer le site vous-même : nous vous remettons les fichiers et les accès. La plupart des clients préfèrent ne pas y penser, et c'est exactement ce que ce montant achète.",
         ],
       },
