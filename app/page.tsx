@@ -17,7 +17,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 export const metadata: Metadata = buildMetadata({
   title: "Publicités Meta pour PME à Montréal | Alpha Marketing",
   description:
-    "Publicité Facebook et Instagram pour PME du Grand Montréal, avec site web à 500 $, réseaux sociaux, tournage vidéo et agents IA. Sans intermédiaire.",
+    "Publicité Facebook et Instagram pour PME du Grand Montréal, avec site web à 499 $, réseaux sociaux, tournage vidéo et agents IA. Sans intermédiaire.",
   path: "/",
 });
 
