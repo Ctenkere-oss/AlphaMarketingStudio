@@ -6,6 +6,7 @@ import { Honeypot, TextField } from "@/components/ui/Field";
 import { vignettes } from "@/components/site-web/Vignettes";
 import { formulaire1 as F, type Option } from "@/content/site-web";
 import { cn } from "@/lib/cn";
+import { suivre } from "@/lib/suivi";
 
 /**
  * Formulaire 1 de l'offre de site web.
@@ -236,6 +237,7 @@ export function Formulaire1({ onFermer, onEnvoye }: { onFermer?: () => void; onE
       });
       if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
       setEtat("succes");
+      suivre("Lead", "site-web");
       onEnvoye?.();
       requestAnimationFrame(() => succesRef.current?.focus());
     } catch (erreur) {
