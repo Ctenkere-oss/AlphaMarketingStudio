@@ -6,6 +6,42 @@ import { site } from "@/content/site";
 
 type State = "repos" | "chargement" | "pret" | "echec";
 
+const textes = {
+  fr: {
+    choisir: "Choisir un moment",
+    explication:
+      "Le calendrier est fourni par Square. L'afficher charge un service externe qui dépose ses propres témoins — c'est pourquoi il ne se charge pas tout seul.",
+    afficher: "Afficher le calendrier",
+    eviter: "Vous préférez éviter ? Écrivez-nous à",
+    eviterFin: "et nous vous proposons deux ou trois créneaux.",
+    chargement: "Chargement du calendrier…",
+    echecTitre: "Le calendrier ne s'affiche pas",
+    echecTexte:
+      "Un bloqueur de publicités empêche souvent ce type de service de se charger. Deux solutions, aussi rapides l'une que l'autre :",
+    directe: "Ouvrir la page de réservation directement :",
+    directeLien: "réserver sur Square",
+    ecrire: "Nous écrire à",
+    ecrireFin: (delai: string) => `— nous répondons sous ${delai} avec deux ou trois créneaux.`,
+    delai: site.responseTime,
+  },
+  en: {
+    choisir: "Pick a time",
+    explication:
+      "The calendar is provided by Square. Showing it loads an outside service that sets its own cookies — that's why it doesn't load on its own.",
+    afficher: "Show the calendar",
+    eviter: "Rather not? Email us at",
+    eviterFin: "and we'll suggest two or three time slots.",
+    chargement: "Loading the calendar…",
+    echecTitre: "The calendar isn't showing",
+    echecTexte: "An ad blocker often stops this kind of service from loading. Two equally quick options:",
+    directe: "Open the booking page directly:",
+    directeLien: "book on Square",
+    ecrire: "Email us at",
+    ecrireFin: (delai: string) => `— we reply within ${delai} with two or three time slots.`,
+    delai: "2 business days",
+  },
+};
+
 /**
  * Intégration du calendrier Square Appointments.
  *
@@ -23,7 +59,8 @@ type State = "repos" | "chargement" | "pret" | "echec";
  * placent à l'endroit de leur propre balise via `document.currentScript`,
  * qui est bien renseigné pour un script créé avec `createElement`.
  */
-export function SquareBooking() {
+export function SquareBooking({ langue = "fr" }: { langue?: "fr" | "en" }) {
+  const t = textes[langue];
   const [state, setState] = useState<State>("repos");
   const container = useRef<HTMLDivElement>(null);
 
@@ -81,39 +118,27 @@ export function SquareBooking() {
     <div className="surface rounded-frame p-6 sm:p-8">
       {state === "repos" ? (
         <div className="max-w-md">
-          <h2 className="font-display text-subtitle font-bold text-bone">
-            Choisir un moment
-          </h2>
-          <p className="mt-3 text-small text-mist">
-            Le calendrier est fourni par Square. L&apos;afficher charge un service externe qui
-            dépose ses propres témoins — c&apos;est pourquoi il ne se charge pas tout seul.
-          </p>
+          <h2 className="font-display text-subtitle font-bold text-bone">{t.choisir}</h2>
+          <p className="mt-3 text-small text-mist">{t.explication}</p>
           <Button size="lg" className="mt-6" onClick={() => setState("chargement")}>
-            Afficher le calendrier
+            {t.afficher}
           </Button>
           <p className="mt-4 text-micro text-mute">
-            Vous préférez éviter ? Écrivez-nous à{" "}
-            <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink> et nous vous proposons deux
-            ou trois créneaux.
+            {t.eviter} <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink> {t.eviterFin}
           </p>
         </div>
       ) : null}
 
       {state === "chargement" ? (
         <p role="status" className="text-small text-mist">
-          Chargement du calendrier…
+          {t.chargement}
         </p>
       ) : null}
 
       {state === "echec" ? (
         <div className="max-w-md">
-          <h2 className="font-display text-subtitle font-bold text-bone">
-            Le calendrier ne s&apos;affiche pas
-          </h2>
-          <p className="mt-3 text-small text-mist">
-            Un bloqueur de publicités empêche souvent ce type de service de se charger. Deux
-            solutions, aussi rapides l&apos;une que l&apos;autre :
-          </p>
+          <h2 className="font-display text-subtitle font-bold text-bone">{t.echecTitre}</h2>
+          <p className="mt-3 text-small text-mist">{t.echecTexte}</p>
           <ul className="mt-4 space-y-2.5 text-small text-mist">
             {urlDirecte ? (
               <li className="relative pl-5">
@@ -121,8 +146,7 @@ export function SquareBooking() {
                   aria-hidden="true"
                   className="absolute top-[0.62em] left-0 size-1.5 rounded-full bg-accent"
                 />
-                Ouvrir la page de réservation directement :{" "}
-                <TextLink href={urlDirecte}>réserver sur Square</TextLink>
+                {t.directe} <TextLink href={urlDirecte}>{t.directeLien}</TextLink>
               </li>
             ) : null}
             <li className="relative pl-5">
@@ -130,8 +154,8 @@ export function SquareBooking() {
                 aria-hidden="true"
                 className="absolute top-[0.62em] left-0 size-1.5 rounded-full bg-accent"
               />
-              Nous écrire à <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink> — nous
-              répondons sous {site.responseTime} avec deux ou trois créneaux.
+              {t.ecrire} <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink>{" "}
+              {t.ecrireFin(t.delai)}
             </li>
           </ul>
         </div>
