@@ -35,7 +35,7 @@ export function Wordmark({ className }: { className?: string }) {
     <span className={cn("flex items-center gap-2.5", className)}>
       <Logo />
       <span className="font-display text-[0.98rem] leading-none font-bold tracking-tight text-bone">
-        Alpha Marketing
+        Alpha Marketing{" "}
         <span className="block text-micro leading-tight font-medium tracking-normal text-mute">
           Studio
         </span>
