@@ -11,6 +11,7 @@ import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { Analytics } from "@/components/Analytics";
+import { SuiviPages } from "@/components/SuiviPages";
 import { FenetreOffre } from "@/components/site-web/BoutonOffre";
 import { ClavardageFlair } from "@/components/flair/ClavardageFlair";
 import "./globals.css";
@@ -115,6 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ClavardageFlair />
         <ConsentBanner />
         <Analytics />
+        <SuiviPages />
       </body>
     </html>
   );
