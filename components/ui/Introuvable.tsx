@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ButtonLink } from "@/components/ui/Button";
-import { estAnglais } from "@/lib/langue";
 
 type Lien = { href: string; label: string };
 
@@ -28,9 +26,9 @@ const textes = {
   },
 };
 
-/** Contenu de la page 404, en anglais sous /en, en français ailleurs. */
-export function Introuvable({ liensFr, liensEn }: { liensFr: Lien[]; liensEn: Lien[] }) {
-  const en = estAnglais(usePathname() ?? "");
+/** Contenu de la page 404 : la langue est fixée par la page qui l’affiche (racine en français, /en en anglais). */
+export function Introuvable({ liensFr, liensEn, langue = "fr" }: { liensFr: Lien[]; liensEn: Lien[]; langue?: "fr" | "en" }) {
+  const en = langue === "en";
   const t = en ? textes.en : textes.fr;
   const liens = en ? liensEn : liensFr;
   return (
