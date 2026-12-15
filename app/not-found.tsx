@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { ButtonLink } from "@/components/ui/Button";
+import { Introuvable } from "@/components/ui/Introuvable";
 import { services } from "@/content/services";
+import { servicesEn } from "@/content/en";
 
 export const metadata: Metadata = {
-  title: "Page introuvable | Alpha Marketing Studio",
+  title: "Page introuvable | Page not found — Alpha Marketing Studio",
   robots: { index: false, follow: true },
 };
 
@@ -19,44 +19,16 @@ export default function NotFound() {
         <p className="text-gradient font-display text-[clamp(4rem,2.5rem+6vw,7rem)] leading-none font-bold tracking-tight">
           404
         </p>
-        <h1 className="mt-6 text-display-2 text-bone">Cette page n&apos;existe pas</h1>
-        <p className="mt-5 text-lead text-mist">
-          Un lien brisé, une adresse mal recopiée, ou une page que nous avons retirée. Dans tous les
-          cas, ce n&apos;est pas de votre faute — et ça se répare en un clic.
-        </p>
-
-        <nav aria-label="Pages principales" className="mt-10">
-          <h2 className="text-small font-semibold text-bone">Ce que vous cherchiez, peut-être</h2>
-          <ul className="mt-4 border-t border-line">
-            {services.map((service) => (
-              <li key={service.slug} className="border-b border-line">
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="block py-3.5 text-small text-mist transition-colors hover:text-bone"
-                >
-                  {service.nav}
-                </Link>
-              </li>
-            ))}
-            <li className="border-b border-line">
-              <Link
-                href="/blogue"
-                className="block py-3.5 text-small text-mist transition-colors hover:text-bone"
-              >
-                Le blogue
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/" size="lg">
-            Retour à l&apos;accueil
-          </ButtonLink>
-          <ButtonLink href="/contact" size="lg" variant="secondary">
-            Nous écrire
-          </ButtonLink>
-        </div>
+        <Introuvable
+          liensFr={[
+            ...services.map((service) => ({ href: `/services/${service.slug}`, label: service.nav })),
+            { href: "/blogue", label: "Le blogue" },
+          ]}
+          liensEn={[
+            ...servicesEn.map((service) => ({ href: `/en/services/${service.slug}`, label: service.nav })),
+            { href: "/en/meta-budget-calculator", label: "Meta budget calculator" },
+          ]}
+        />
       </Container>
     </div>
   );

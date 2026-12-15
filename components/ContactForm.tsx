@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { CheckboxField, Honeypot, TextArea, TextField } from "@/components/ui/Field";
 import { Turnstile } from "@/components/Turnstile";
 import { sujets, type CleSujet } from "@/content/sujets";
+import { suivre } from "@/lib/suivi";
 
 type Status = "idle" | "sending" | "error";
 
@@ -78,8 +79,9 @@ export function ContactForm({ sujet }: { sujet?: CleSujet | null }) {
         return;
       }
 
-      // Redirection vers /merci : c'est ce qui rend la conversion
-      // mesurable côté GA4 et Pixel Meta.
+      // Conversion : événement Lead (Pixel Meta et GA4, si consentement),
+      // puis redirection vers /merci, comptée comme page vue.
+      suivre("Lead", "contact");
       router.push("/merci");
     } catch {
       setStatus("error");
