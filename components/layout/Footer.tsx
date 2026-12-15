@@ -1,10 +1,16 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { footerNav } from "@/content/nav";
 import { site } from "@/content/site";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { Container } from "@/components/ui/Container";
 import { TextLink } from "@/components/ui/Button";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
+import { ButtonLink } from "@/components/ui/Button";
+import { footerEn } from "@/content/en";
+import { estAnglais } from "@/lib/langue";
 
 /**
  * Pied de page : infolettre, navigation, coordonnées.
@@ -19,6 +25,10 @@ import { NewsletterForm } from "@/components/ui/NewsletterForm";
  */
 export function Footer() {
   const year = new Date().getFullYear();
+  // Version anglaise : l'infolettre (en français) laisse la place à un
+  // appel à réserver, et les liens mènent aux pages de /en.
+  const en = estAnglais(usePathname());
+  const groupes = en ? footerEn.groups : footerNav;
 
   return (
     <footer className="relative isolate overflow-hidden border-t border-line bg-ink-sunken">
@@ -31,20 +41,30 @@ export function Footer() {
 
       <Container className="py-section">
         <div className="grid-12 gap-y-shelf">
-          <div className="col-span-12 max-w-read lg:col-span-4">
-            <p className="font-display text-display-3 text-bone">
-              Une infolettre courte, deux fois par mois.
-            </p>
-            <p className="mt-5 text-small text-mist">
-              Ce que nous voyons passer dans les comptes publicitaires que nous gérons : ce qui coûte cher,
-              ce qui fonctionne encore, ce qui a cessé de fonctionner. Rien à vendre dans neuf
-              courriels sur dix.
-            </p>
-            <NewsletterForm source="footer" cta="Je m'inscris" className="mt-8" />
-          </div>
+          {en ? (
+            <div lang="en-CA" className="col-span-12 max-w-read lg:col-span-4">
+              <p className="font-display text-display-3 text-bone">{footerEn.title}</p>
+              <p className="mt-5 text-small text-mist">{footerEn.body}</p>
+              <ButtonLink href="/en/book" className="mt-8">
+                {footerEn.cta}
+              </ButtonLink>
+            </div>
+          ) : (
+            <div className="col-span-12 max-w-read lg:col-span-4">
+              <p className="font-display text-display-3 text-bone">
+                Une infolettre courte, deux fois par mois.
+              </p>
+              <p className="mt-5 text-small text-mist">
+                Ce que nous voyons passer dans les comptes publicitaires que nous gérons : ce qui coûte cher,
+                ce qui fonctionne encore, ce qui a cessé de fonctionner. Rien à vendre dans neuf
+                courriels sur dix.
+              </p>
+              <NewsletterForm source="footer" cta="Je m'inscris" className="mt-8" />
+            </div>
+          )}
 
           <div className="col-span-12 grid gap-shelf sm:grid-cols-3 lg:col-span-7 lg:col-start-6">
-            {footerNav.map((group) => (
+            {groupes.map((group) => (
               <nav key={group.title} aria-label={group.title}>
                 <h3 className="text-small font-semibold text-bone">{group.title}</h3>
                 <ul className="mt-2">
@@ -68,12 +88,16 @@ export function Footer() {
         <div className="mt-shelf flex flex-col gap-6 border-t border-line pt-8 text-micro text-mute md:flex-row md:items-end md:justify-between">
           <div className="space-y-2">
             <p className="text-mist">
-              {site.name} — {site.tagline}.
+              {site.name} — {en ? footerEn.tagline : site.tagline}.
             </p>
-            <p>
-              {site.city}, {site.regionName}. Dessert {site.areaServed.slice(0, 3).join(", ")} et la
-              Rive-Nord.
-            </p>
+            {en ? (
+              <p>{footerEn.area}</p>
+            ) : (
+              <p>
+                {site.city}, {site.regionName}. Dessert {site.areaServed.slice(0, 3).join(", ")} et la
+                Rive-Nord.
+              </p>
+            )}
             <p>
               <TextLink href={`mailto:${site.email}`} standalone className="text-mute hover:text-mist">
                 {site.email}
@@ -97,7 +121,7 @@ export function Footer() {
           <div className="flex flex-col gap-3 md:items-end">
             <SocialLinks className="md:justify-end" />
             <p>
-              © {year} {site.legalName}. Tous droits réservés.
+              © {year} {site.legalName}. {en ? footerEn.rights : "Tous droits réservés."}
             </p>
           </div>
         </div>
