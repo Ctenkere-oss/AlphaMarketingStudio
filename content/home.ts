@@ -139,7 +139,7 @@ export const caseStudy = {
     "Bilan final où chaque indicateur est expliqué en français clair.",
   ],
   contenu:
-    "Le studio gère aussi les réseaux sociaux du cabinet depuis sa fondation : des vidéos courtes qui répondent aux questions posées en consultation. Les deux visuels de cette section en sont tirés.",
+    "Le studio gère aussi les réseaux sociaux du cabinet depuis sa fondation : des vidéos courtes qui répondent aux questions posées en consultation.",
   source:
     "Source : bilan de campagne du 15 octobre 2026, indicateurs du gestionnaire de publicités Meta. Le classement des demandes repose sur les réponses au formulaire.",
 } as const;

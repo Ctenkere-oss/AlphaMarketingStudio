@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { barryAvocat } from "@/content/realisations";
@@ -8,14 +7,9 @@ import { caseStudy } from "@/content/home";
  * Étude de cas : la campagne Loi C-12 de Barry Avocat.
  *
  * Les chiffres viennent du bilan de campagne remis au client (voir
- * content/home.ts). Les deux vignettes sont des publications réellement
- * faites pour le cabinet ; leur définition native plafonne à 308 px,
- * d'où leur largeur maximale de 300 px.
+ * content/home.ts). Aucune image du cabinet ni de sa cliente n'est
+ * affichée : seul le texte décrit le travail fait pour le cabinet.
  */
-const visuels = [
-  { src: "/images/creas/crea-4.webp", alt: "Vidéo produite pour le cabinet, habillage de marque du client" },
-  { src: "/images/creas/crea-7.webp", alt: "Publication soulignant un an de collaboration avec le cabinet" },
-];
 
 const coutMax = Math.max(...caseStudy.evolution.map((s) => s.cout));
 const dollars = (n: number) => `${n.toLocaleString("fr-CA", { minimumFractionDigits: 2 })}\u00A0$`;
@@ -60,21 +54,7 @@ export function CaseStudySection() {
             </dl>
             <p className="mt-4 text-small text-mute">{caseStudy.budget}</p>
 
-            <div className="mt-shelf flex gap-gap">
-              {visuels.map((v) => (
-                <Image
-                  key={v.src}
-                  src={v.src}
-                  alt={v.alt}
-                  width={462}
-                  height={616}
-                  sizes="(min-width: 1024px) 300px, 45vw"
-                  data-media
-                  className="w-full min-w-0 max-w-[300px] flex-1 rounded-card border border-line object-cover"
-                />
-              ))}
-            </div>
-            <p className="mt-5 max-w-read border-l-2 border-line-strong pl-5 text-small text-mute">
+            <p className="mt-shelf max-w-read border-l-2 border-line-strong pl-5 text-small text-mute">
               {caseStudy.contenu}
             </p>
           </div>
