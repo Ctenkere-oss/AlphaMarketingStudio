@@ -16,7 +16,7 @@ export type LegalDoc = {
 };
 
 /** Date de dernière révision affichée sur les deux documents. */
-const UPDATED = "2026-12-14";
+const UPDATED = "2026-12-15";
 
 /** Statut fiscal, repris dans les conditions d'utilisation. */
 const clauseTaxes = site.taxes.inscrit
@@ -49,6 +49,7 @@ export const privacy: LegalDoc = {
       list: [
         "Formulaire de contact : votre nom, votre adresse courriel, votre numéro de téléphone et le contenu de votre message, ainsi que le forfait choisi lorsque vous arrivez depuis une page de service.",
         "Demande de site web : le nom de votre entreprise, votre nom, votre adresse courriel, votre numéro de téléphone et vos réponses aux questions sur votre projet — activité, site actuel et liens vers vos réseaux sociaux s'il y a lieu, logo si vous le transmettez, couleurs, style, objectif et langue du site, ainsi que vos disponibilités si vous demandez un appel.",
+        "Assistant FLAIR (fenêtre de clavardage) : les messages que vous écrivez et les réponses de l'assistant, la page et la langue d'où vous écrivez, et un identifiant de conversation aléatoire. Si vous demandez à être rappelé et que vous l'acceptez explicitement : votre nom, votre adresse courriel ou votre numéro de téléphone, le nom de votre entreprise et votre besoin.",
         "Infolettre : votre adresse courriel, la date de votre inscription, la confirmation de votre consentement et le point du site depuis lequel vous vous êtes inscrit.",
         "Mesure d'audience : uniquement si vous avez accepté les témoins, des données d'utilisation agrégées (pages consultées, provenance, type d'appareil) recueillies par Google Analytics 4 et le pixel Meta.",
         "Journaux techniques : votre adresse IP et l'horodatage de vos requêtes, conservés brièvement pour limiter les envois automatisés et protéger les formulaires.",
@@ -59,6 +60,7 @@ export const privacy: LegalDoc = {
       list: [
         "Vous répondre lorsque vous nous écrivez, et préparer une proposition adaptée à votre situation.",
         "Préparer la première version de votre site web lorsque vous en faites la demande, vous envoyer le lien vers le second formulaire et, si vous l'avez demandé, vous proposer un appel.",
+        "Répondre à vos questions dans la fenêtre de clavardage de l'assistant FLAIR et, si vous l'acceptez, transmettre votre demande de rappel à Ibrahima Sory Barry. Les conversations servent aussi à vérifier et à améliorer les réponses de l'assistant.",
         "Vous envoyer l'infolettre à laquelle vous vous êtes inscrit, et uniquement s'il y a eu inscription confirmée.",
         "Comprendre quelles pages du site sont utiles, si et seulement si vous avez consenti à la mesure d'audience.",
         "Protéger les formulaires contre les envois automatisés.",
@@ -70,6 +72,7 @@ export const privacy: LegalDoc = {
         "Le consentement à l'infolettre est explicite et distinct : la case n'est jamais cochée d'avance, et l'inscription n'est active qu'après confirmation par un courriel de double consentement. Cette confirmation constitue la preuve de consentement exigée par la LCAP.",
         "Aucun témoin de mesure n'est déposé avant que vous ayez accepté la bannière. Refuser est aussi simple qu'accepter : un bouton, un clic, et le site fonctionne de façon identique.",
         "Le calendrier de réservation de la page Réservation est un service de Square qui dépose ses propres témoins. Il ne se charge qu'après que vous avez cliqué pour l'afficher : ce clic constitue votre consentement, et il porte sur ce service précis. Sans ce clic, aucune donnée n'est transmise à Square.",
+        "Dans la fenêtre de clavardage, l'assistant FLAIR vous demande votre accord explicite avant d'enregistrer vos coordonnées pour un rappel. Il est indiqué dans la fenêtre que vous échangez avec un assistant d'intelligence artificielle, et aucune décision vous concernant n'est prise de façon automatisée.",
         "Vous pouvez retirer votre consentement en tout temps, sans avoir à vous justifier : lien de désabonnement dans chaque courriel, ou demande écrite à l'adresse ci-dessus.",
       ],
     },
@@ -79,6 +82,7 @@ export const privacy: LegalDoc = {
         "Demandes reçues par le formulaire de contact : trois ans après le dernier échange, puis suppression.",
         "Réponses au formulaire de demande de site web et logos transmis (Google Sheets et Google Drive) : si vous ne commandez pas le site, suppression trente jours après le dernier échange. Si vous le commandez, conservation trois ans après le dernier échange, puis suppression.",
         "Contacts de l'infolettre : jusqu'à votre désabonnement, puis suppression dans les douze mois qui suivent. Une inscription jamais confirmée est supprimée au bout de trente jours.",
+        "Conversations avec l'assistant FLAIR : douze mois après le dernier message, puis suppression. Demandes de rappel faites dans la fenêtre de clavardage : trois ans après le dernier échange, puis suppression.",
         "Données de mesure d'audience : quatorze mois, la durée maximale configurée dans Google Analytics 4.",
         "Journaux techniques de protection des formulaires : moins de vingt-quatre heures.",
         "Documents liés à un mandat en cours ou terminé (soumissions, contrats, factures) : six ans après la fin de l'année d'imposition à laquelle ils se rapportent, comme l'exigent Revenu Québec et l'Agence du revenu du Canada, puis suppression.",
@@ -92,7 +96,9 @@ export const privacy: LegalDoc = {
       list: [
         "Netlify — hébergement du site (États-Unis et réseau mondial).",
         "Microsoft (Microsoft 365) — acheminement des messages du formulaire de contact, envoi de l'infolettre et conservation de sa liste de contacts, dans la région de données du compte Microsoft 365 d'Alpha Marketing Studio.",
-        "n8n (n8n GmbH, Allemagne) — réception et traitement des demandes de site web, sur le compte infonuagique d'Alpha Marketing Studio (serveurs hors du Québec).",
+        "n8n (n8n GmbH, Allemagne) — réception et traitement des demandes de site web et des messages de la fenêtre de clavardage FLAIR, sur le compte infonuagique d'Alpha Marketing Studio (serveurs hors du Québec).",
+        "Anthropic (États-Unis) — modèle d'intelligence artificielle Claude, qui rédige les réponses de l'assistant FLAIR à partir des messages de la conversation.",
+        "Neon (serveurs hors du Québec) — base de données où sont conservés les conversations avec l'assistant FLAIR et les demandes de rappel qui y sont faites.",
         "Google (Google Sheets et Google Drive) — enregistrement des réponses aux formulaires de demande de site web et des logos transmis (États-Unis et réseau mondial).",
         "Cloudflare — vérification anti-robot Turnstile, sans témoin de suivi (réseau mondial).",
         "Square (Block, Inc.) — calendrier de prise de rendez-vous sur la page Réservation, chargé uniquement après que vous avez cliqué pour l'afficher (États-Unis).",
@@ -117,6 +123,7 @@ export const privacy: LegalDoc = {
       heading: "Témoins et technologies similaires",
       paragraphs: [
         "Ce site n'utilise aucun témoin nécessitant votre consentement tant que vous ne l'avez pas donné. Votre choix est conservé localement dans votre navigateur pendant un an, puis vous est redemandé.",
+        "La fenêtre de clavardage garde la conversation en cours dans le stockage de session de votre navigateur, pour qu'elle reste affichée d'une page à l'autre. Ce stockage est effacé à la fermeture de l'onglet et ne sert à aucune mesure.",
         "Un espace de stockage local retient également votre décision sur la bannière. Il ne contient aucun identifiant publicitaire et n'est jamais transmis à un tiers.",
         "Pour modifier votre choix, effacez les données de site de votre navigateur pour ce domaine : la bannière réapparaîtra à votre prochaine visite.",
       ],
