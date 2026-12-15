@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/contact"), changeFrequency: "yearly", priority: 0.8 },
     { url: absoluteUrl("/reservation"), changeFrequency: "yearly", priority: 0.8 },
     { url: absoluteUrl("/blogue"), changeFrequency: "weekly", priority: 0.7 },
+    { url: absoluteUrl("/calculateur-budget-meta"), changeFrequency: "yearly", priority: 0.6 },
     { url: absoluteUrl("/politique-de-confidentialite"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/conditions-utilisation"), changeFrequency: "yearly", priority: 0.2 },
   ] as const).map((page) => ({ ...page }));
