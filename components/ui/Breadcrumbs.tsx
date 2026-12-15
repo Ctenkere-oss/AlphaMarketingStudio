@@ -2,10 +2,10 @@ import Link from "next/link";
 
 export type Crumb = { name: string; path: string };
 
-export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
+export function Breadcrumbs({ trail, label = "Fil d'Ariane" }: { trail: Crumb[]; label?: string }) {
   const last = trail.length - 1;
   return (
-    <nav aria-label="Fil d'Ariane" className="mb-5">
+    <nav aria-label={label} className="mb-5">
       <ol className="flex flex-wrap items-center gap-x-2 text-micro text-mute">
         {trail.map((crumb, i) => (
           <li key={crumb.path} className="flex min-h-11 items-center gap-2">

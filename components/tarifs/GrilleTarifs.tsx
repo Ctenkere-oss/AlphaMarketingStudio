@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { prix, type Grille } from "@/content/tarifs";
+import { prix as prixFr, type Grille } from "@/content/tarifs";
+import { price, type Langue } from "@/lib/langue";
 import { cn } from "@/lib/cn";
 
 /**
@@ -17,7 +18,16 @@ import { cn } from "@/lib/cn";
 const badgeClasse =
   "rounded-full border border-indigo/45 bg-indigo/12 px-2.5 py-1 text-micro font-semibold text-link";
 
-export function GrilleTarifs({ grille, unite }: { grille: Grille; unite?: string }) {
+export function GrilleTarifs({
+  grille,
+  unite,
+  langue = "fr",
+}: {
+  grille: Grille;
+  unite?: string;
+  langue?: Langue;
+}) {
+  const prix = langue === "en" ? price : prixFr;
   const base = useId();
   const [actif, setActif] = useState(0);
   const onglets = useRef<(HTMLButtonElement | null)[]>([]);

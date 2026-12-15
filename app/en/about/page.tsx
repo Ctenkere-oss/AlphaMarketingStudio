@@ -1,0 +1,110 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { buildMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/jsonld";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/ui/Section";
+import { ButtonLink } from "@/components/ui/Button";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import { aboutEn } from "@/content/en";
+import { site } from "@/content/site";
+
+const trail = [
+  { name: "Home", path: "/en" },
+  { name: "About", path: "/en/about" },
+];
+
+export const metadata: Metadata = buildMetadata({
+  title: aboutEn.metaTitle,
+  description: aboutEn.metaDescription,
+  path: "/en/about",
+});
+
+export default function AboutPageEn() {
+  return (
+    <>
+      <JsonLd graph={[breadcrumbSchema(trail)]} />
+
+      <div className="relative isolate overflow-hidden">
+        <div className="backdrop-halo opacity-60" aria-hidden="true" />
+        <div className="backdrop-grid" aria-hidden="true" />
+        <Container className="relative z-10 pt-12 pb-16 lg:pb-20">
+          <Breadcrumbs trail={trail} label="Breadcrumb" />
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-16">
+            <div>
+              <h1 className="max-w-2xl text-display-2 text-bone">{aboutEn.h1}</h1>
+              <p className="mt-6 max-w-xl text-lead text-mist">{aboutEn.lead}</p>
+              <p className="mt-8 font-display text-subtitle text-bone">{site.founder.name}</p>
+              <p className="text-small text-mute">{aboutEn.founderTitle}</p>
+              <SocialLinks className="mt-6" />
+            </div>
+            <figure className="relative">
+              <span aria-hidden="true" className="absolute -inset-2.5 -z-10 rounded-frame bg-accent opacity-25" />
+              <Image
+                src={site.founder.photo}
+                alt={aboutEn.photoAlt}
+                width={960}
+                height={1200}
+                priority
+                sizes="(min-width: 1024px) 420px, 88vw"
+                className="w-full rounded-frame border border-line object-cover"
+              />
+            </figure>
+          </div>
+        </Container>
+      </div>
+
+      <Section className="pt-4">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
+          <div className="prose-ams max-w-read">
+            <h2>{aboutEn.story.heading}</h2>
+            {aboutEn.story.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <h2>{aboutEn.difference.heading}</h2>
+            {aboutEn.difference.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          <aside className="lg:sticky lg:top-28 lg:h-fit">
+            <dl className="divide-y divide-line rounded-card border border-line bg-ink-raised">
+              {aboutEn.facts.map((fact) => (
+                <div key={fact.label} className="px-5 py-4">
+                  <dt className="text-micro text-mute">{fact.label}</dt>
+                  <dd className="mt-1 text-small text-bone">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </div>
+
+        <div className="mt-16 border-t border-line pt-12">
+          <h2 className="text-title text-bone">{aboutEn.principles.heading}</h2>
+          <ul className="mt-10 grid gap-px overflow-hidden rounded-frame border border-line bg-line sm:grid-cols-2">
+            {aboutEn.principles.items.map((item) => (
+              <li key={item.title} data-reveal className="bg-ink-raised p-6 lg:p-8">
+                <h3 className="font-display text-subtitle font-bold text-bone">{item.title}</h3>
+                <p className="mt-3 text-small text-mist">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-16 max-w-2xl border-t border-line pt-12">
+          <h2 className="text-title text-bone">{aboutEn.cta.heading}</h2>
+          <p className="mt-4 text-lead text-mist">{aboutEn.cta.body}</p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/en/book" size="lg">
+              {aboutEn.cta.primary}
+            </ButtonLink>
+            <ButtonLink href={`mailto:${site.email}`} size="lg" variant="secondary">
+              {aboutEn.cta.secondary}
+            </ButtonLink>
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}

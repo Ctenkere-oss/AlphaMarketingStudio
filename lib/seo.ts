@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { absoluteUrl, site } from "@/content/site";
+import { estAnglais, pagesAnglaises, pagesFrancaises } from "@/lib/langue";
 
 type Input = {
   title: string;
@@ -27,6 +28,15 @@ export function buildMetadata({
   noIndex,
 }: Input): Metadata {
   const url = absoluteUrl(path);
+  // Version anglaise : chaque page déclare son équivalent dans l'autre
+  // langue quand il existe (hreflang), le français restant la valeur par défaut.
+  const anglais = estAnglais(path);
+  const cheminFr = anglais ? pagesFrancaises[path] : path;
+  const cheminEn = anglais ? path : pagesAnglaises[path];
+  const languages: Record<string, string> = {};
+  if (cheminFr) languages["fr-CA"] = absoluteUrl(cheminFr);
+  if (cheminEn) languages["en-CA"] = absoluteUrl(cheminEn);
+  if (cheminFr) languages["x-default"] = absoluteUrl(cheminFr);
   // Sans image explicite, on laisse la convention de fichier de Next
   // (`opengraph-image.tsx`) remplir `openGraph.images` et `twitter.images` :
   // chaque segment hérite de l'image du segment parent le plus proche.
@@ -37,11 +47,7 @@ export function buildMetadata({
     description,
     alternates: {
       canonical: url,
-      languages: {
-        // La version anglaise n'existe pas encore : on déclare seulement
-        // ce qui est en ligne, et la structure est prête à l'accueillir.
-        "fr-CA": url,
-      },
+      languages,
     },
     // Pendant une phase de test (adresse provisoire), aucune page ne s'indexe.
     robots: noIndex || site.horsProduction ? { index: false, follow: false } : undefined,
@@ -51,7 +57,8 @@ export function buildMetadata({
       siteName: site.name,
       title,
       description,
-      locale: "fr_CA",
+      locale: anglais ? "en_CA" : "fr_CA",
+      ...(cheminFr && cheminEn ? { alternateLocale: anglais ? "fr_CA" : "en_CA" } : {}),
       ...(images ? { images } : {}),
       ...(publishedTime ? { publishedTime } : {}),
     },

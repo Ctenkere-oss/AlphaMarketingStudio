@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { readConsent, writeConsent, type ConsentValue } from "@/lib/consent";
+import { estAnglais } from "@/lib/langue";
 
 export function ConsentBanner() {
   const [visible, setVisible] = useState(false);
+  const en = estAnglais(usePathname());
 
   useEffect(() => {
     // Monté après l'hydratation : la bannière ne bloque pas le rendu
@@ -39,25 +42,39 @@ export function ConsentBanner() {
       style={{ animation: "badge-in 420ms var(--ease-out-soft) both" }}
     >
       <h2 id="consentement-titre" className="font-display text-body font-bold text-bone">
-        Témoins de mesure
+        {en ? "Measurement cookies" : "Témoins de mesure"}
       </h2>
-      <p className="mt-2 text-small text-mist">
-        Nous mesurons quelles pages sont lues et lesquelles mènent à une demande de soumission. Rien
-        n&apos;est déposé sans votre accord, et le site fonctionne pareil si vous refusez.{" "}
-        <Link
-          href="/politique-de-confidentialite"
-          className="text-link underline underline-offset-4"
-        >
-          Détails
-        </Link>
-        .
-      </p>
+      {en ? (
+        <p className="mt-2 text-small text-mist">
+          We measure which pages are read and which lead to a quote request. Nothing is set without
+          your consent, and the site works the same if you decline.{" "}
+          <Link
+            href="/politique-de-confidentialite"
+            className="text-link underline underline-offset-4"
+          >
+            Details (in French)
+          </Link>
+          .
+        </p>
+      ) : (
+        <p className="mt-2 text-small text-mist">
+          Nous mesurons quelles pages sont lues et lesquelles mènent à une demande de soumission. Rien
+          n&apos;est déposé sans votre accord, et le site fonctionne pareil si vous refusez.{" "}
+          <Link
+            href="/politique-de-confidentialite"
+            className="text-link underline underline-offset-4"
+          >
+            Détails
+          </Link>
+          .
+        </p>
+      )}
       <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
         <Button onClick={() => choose("accepte")} className="flex-1">
-          Accepter
+          {en ? "Accept" : "Accepter"}
         </Button>
         <Button variant="secondary" onClick={() => choose("refuse")} className="flex-1">
-          Refuser
+          {en ? "Decline" : "Refuser"}
         </Button>
       </div>
     </div>
