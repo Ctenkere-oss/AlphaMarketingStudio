@@ -230,17 +230,13 @@ export const caseStudyEn = {
     "A final report with every metric explained in plain language.",
   ],
   contenu:
-    "The studio has also managed the firm's social media since it was founded: short videos that answer the questions clients ask in consultations. The two visuals in this section come from that work.",
+    "The studio has also managed the firm's social media since it was founded: short videos that answer the questions clients ask in consultations.",
   source:
     "Source: campaign report dated October 15, 2026, Meta Ads Manager metrics. Lead sorting is based on the form answers.",
   siteNote: "— website designed and launched by the studio.",
   newTab: " (opens in a new tab)",
   leads: "leads",
   cta: "Talk about a similar campaign",
-  visuels: [
-    { src: "/images/creas/crea-4.webp", alt: "Video produced for the firm, with the client's branding" },
-    { src: "/images/creas/crea-7.webp", alt: "Post marking one year of working with the firm" },
-  ],
 };
 
 export const aboutShortEn = {
