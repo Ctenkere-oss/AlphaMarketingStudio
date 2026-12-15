@@ -390,21 +390,7 @@ export function CaseStudyEn() {
             </dl>
             <p className="mt-4 text-small text-mute">{c.budget}</p>
 
-            <div className="mt-shelf flex gap-gap">
-              {c.visuels.map((v) => (
-                <Image
-                  key={v.src}
-                  src={v.src}
-                  alt={v.alt}
-                  width={462}
-                  height={616}
-                  sizes="(min-width: 1024px) 300px, 45vw"
-                  data-media
-                  className="w-full min-w-0 max-w-[300px] flex-1 rounded-card border border-line object-cover"
-                />
-              ))}
-            </div>
-            <p className="mt-5 max-w-read border-l-2 border-line-strong pl-5 text-small text-mute">{c.contenu}</p>
+            <p className="mt-shelf max-w-read border-l-2 border-line-strong pl-5 text-small text-mute">{c.contenu}</p>
           </div>
 
           <div className="col-span-12 lg:col-span-6 lg:col-start-7">
