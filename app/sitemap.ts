@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/content/site";
 import { services } from "@/content/services";
 import { agentsApercu } from "@/content/agents";
+import { pagesAnglaises } from "@/lib/langue";
 import { allArticles } from "@/lib/blog";
 
 export const dynamic = "force-static";
@@ -35,5 +36,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Pages fixes et services : pas de `lastModified`, pour ne pas annoncer
   // à chaque déploiement que tout a changé. Les articles gardent leur vraie date.
   // `/merci` est volontairement absente : page de conversion, non indexée.
-  return [...staticPages, ...servicePages, ...articlePages];
+  // Version anglaise : une entrée par page de /en (voir lib/langue.ts).
+  const englishPages: MetadataRoute.Sitemap = Object.values(pagesAnglaises).map((path) => ({
+    url: absoluteUrl(path),
+    changeFrequency: "monthly",
+    priority: path === "/en" ? 0.9 : 0.6,
+  }));
+
+  return [...staticPages, ...servicePages, ...articlePages, ...englishPages];
 }
