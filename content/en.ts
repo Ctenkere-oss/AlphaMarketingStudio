@@ -267,7 +267,7 @@ export const faqsEn: { question: string; answer: string[] }[] = [
   {
     question: "How much do your services cost?",
     answer: [
-      `Our prices are listed on each service page. Meta ad management starts at ${price(950)} a month, social media management at ${price(349)} a month, video production with marketing at ${price(1999)}, and a website is ${price(web)}. The FLAIR AI assistant is installed from ${price(950)}, and the ALFA prospecting agent starts at ${price(650)} a month.`,
+      `Our prices are listed on each service page. Meta ad management starts at ${price(949)} a month, social media management at ${price(349)} a month, video production with marketing at ${price(1999)}, and a website is ${price(web)}. The FLAIR AI assistant is installed from ${price(949)}, and the ALFA prospecting agent starts at ${price(649)} a month.`,
       `${taxNote} The ad budget is never included: you pay it directly to Meta. Local SEO and custom projects get a written quote before any commitment.`,
     ],
   },
@@ -328,7 +328,7 @@ export const agentsEn = {
       href: "/services/alfa-prospection-b2b",
       carte:
         "An AI agent that finds B2B prospects, checks each one, writes to them from your own inbox and hands your team phone numbers to call. Built to follow Canada's anti-spam law (CASL) and Québec's Law 25.",
-      prix: `From ${price(650)} / month`,
+      prix: `From ${price(649)} / month`,
     },
     {
       nom: "FLAIR",
@@ -336,7 +336,7 @@ export const agentsEn = {
       href: "/services/flair-receptionniste-ia",
       carte:
         "A custom AI assistant that answers 24/7 by phone, text, WhatsApp, email, Instagram and Messenger, in English and French. 30-day pilot, and the assistant belongs to you.",
-      prix: `From ${price(950)}`,
+      prix: `From ${price(949)}`,
     },
   ],
 };
@@ -448,7 +448,7 @@ export const servicesEn: ServiceEn[] = [
     nav: "Website design",
     h1: `Small business websites for ${price(web)}`,
     metaTitle: `Small business website in Montréal: ${price(web)}, ready in ${jours} days`,
-    metaDescription: `Small business website in Montréal: ${price(web)} flat, ready ${jours} business days after your answers, maintenance from ${price(entretien)}/month. What's included and what isn't.`,
+    metaDescription: `Small business website in Montréal: ${price(web)} flat, ready ${jours} business days after your answers, optional maintenance from ${price(entretien)}/month. What's included and what isn't.`,
     promise:
       "A site that loads fast, reads well on a phone and makes people want to call. You see a first version before you pay anything.",
     forWhom:
@@ -474,7 +474,7 @@ export const servicesEn: ServiceEn[] = [
       "Hosting, domain name and any site-specific service fees, paid directly by you",
       "Writing dozens of SEO content pages — that's a separate mandate",
     ],
-    price: `${price(web)} flat. Optional maintenance from ${price(entretien)} a month (rate varies with certain criteria). Hosting and site-specific fees are yours.`,
+    price: `${price(web)} flat, and that's it if you manage the site yourself. Maintenance is entirely optional, from ${price(entretien)} a month (rate varies with certain criteria). Hosting and site-specific fees are yours.`,
     intro: [
       `A ${price(web)} website for a business raises an eyebrow. That's normal: the same thing is commonly billed between $3,000 and $8,000 in Montréal. This page explains exactly what you get for that price, what you don't, and why the price is possible without a rushed result.`,
       "The offer exists because we meet too many businesses with no website at all. Not because they don't want one: because the first quote they got was $5,000 and the project died there. Meanwhile, their customers search their name on Google and land on an incomplete Facebook page.",
@@ -501,7 +501,7 @@ export const servicesEn: ServiceEn[] = [
         ],
       },
       {
-        heading: `What maintenance covers, from ${price(entretien)} a month`,
+        heading: `Maintenance, entirely optional: what it covers, from ${price(entretien)} a month`,
         list: [
           { text: "Security certificate monitoring" },
           { text: "Domain renewal reminders" },
@@ -513,7 +513,7 @@ export const servicesEn: ServiceEn[] = [
         paragraphs: [
           `The base rate is ${price(entretien)} a month. It can go up depending on the size of your business, the traffic to your site, the number of pages and how often you ask for changes. You know the exact amount before you commit.`,
           `Hosting, domain name and any service tied to the site itself are paid by you, directly to the providers. The ${price(web)} covers the design, writing, building the site and setting up the hosting.`,
-          "Maintenance is optional. You can manage the site yourself: we hand over the files and access. Most clients would rather not think about it, and that's exactly what this amount buys.",
+          `Maintenance is optional. You can take just the ${price(web)} website and manage it yourself: we hand over the files and access. Most clients would rather not think about it, and that's exactly what this amount buys.`,
         ],
       },
       {
@@ -784,7 +784,7 @@ export const tarifsMetaEn = {
       "It's only for lead campaigns: Meta instant forms and quote requests. It's optional, and choosing it changes the price (right-hand column).",
       "Without the option, every new lead is sent to you automatically, by email or in a Google Sheets file, as soon as it comes in. You contact it yourself: those are the left-hand column prices.",
       "With the option, our AI agent receives each lead within seconds, sends the first reply and follows up with leads who don't answer, by email and by text when the lead leaves a phone number, in English or French. You approve every message before launch.",
-      `One-time setup fee of ${price(250)} the first time, waived with a commitment of 3 months or more.`,
+      `One-time setup fee of ${price(249)} the first time, waived with a commitment of 3 months or more.`,
       "Text message fees are included up to 300 leads a month. Beyond that, third-party messaging fees are billed at cost.",
     ],
   },
@@ -863,8 +863,8 @@ export const tarifsTournageEn = {
   notes: [
     "For packages with Meta ads, the ad budget isn't included: you pay it directly to Meta, on top of these fees.",
     "Ongoing mandate over several months: by quote.",
-    `Two-week Meta campaign, with 5 or 10 videos: Shoot + Meta ads ${price(2300)} / ${price(3150)} · Shoot + posting + Meta ads ${price(2649)} / ${price(3749)}.`,
-    `Optional lead handling by our AI agent, for packages with Meta ads and lead campaigns only: ${price(150)} more for a two-week campaign, or ${price(250)} more for a one-month campaign, plus a one-time ${price(250)} setup fee, waived with a commitment of 3 months or more.`,
+    `Two-week Meta campaign, with 5 or 10 videos: Shoot + Meta ads ${price(2299)} / ${price(3149)} · Shoot + posting + Meta ads ${price(2649)} / ${price(3749)}.`,
+    `Optional lead handling by our AI agent, for packages with Meta ads and lead campaigns only: ${price(149)} more for a two-week campaign, or ${price(249)} more for a one-month campaign, plus a one-time ${price(249)} setup fee, waived with a commitment of 3 months or more.`,
   ],
 };
 
