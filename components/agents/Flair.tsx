@@ -151,9 +151,9 @@ export function CarteForfaitFlair({ forfait }: { forfait: ForfaitFlair }) {
         </p>
       </div>
 
-      {/* Maintenance : distincte, et visiblement facultative. */}
+      {/* Maintenance : distincte de l'installation. */}
       <p className="relative mt-5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-card border border-dashed border-line-strong px-4 py-3">
-        <span className="text-micro font-semibold text-bone">Maintenance optionnelle</span>
+        <span className="text-micro font-semibold text-bone">Maintenance</span>
         <span className="text-small text-mist">{dollars(forfait.maintenance)} CAD/mois</span>
       </p>
 
