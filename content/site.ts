@@ -71,7 +71,7 @@ export const site = {
     country: "CA",
   },
 
-  hours: "Du lundi au vendredi, de 9 h à 18 h (HE)",
+  hours: "Du lundi au vendredi, de 12 h à 17 h (HE)",
 
   /** Réservation en ligne — Square Appointments. */
   booking: {
