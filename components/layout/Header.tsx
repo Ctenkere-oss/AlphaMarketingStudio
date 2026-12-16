@@ -137,7 +137,8 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        "fixed inset-x-0 top-0 transition-colors duration-300",
+        open ? "z-[100]" : "z-50",
         // Le flou sur l’en-tête limiterait le menu fixe à la hauteur de celui-ci.
         !open && "supports-[backdrop-filter]:backdrop-blur-[14px]",
         open
