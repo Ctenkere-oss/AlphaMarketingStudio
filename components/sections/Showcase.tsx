@@ -13,9 +13,9 @@ const work = [
   ["Mes services", "My services", "messervices", "", ""],
   ["Permis refusé · Barry Avocat", "Permit refused · Barry Avocat", "permisrefuse", "", ""],
   ["Loi C-12 · Barry Avocat", "Bill C-12 · Barry Avocat", "024ef31d", "", ""],
-  ["31, rue Lucille", "31 Rue Lucille", "31ruelucille", "", ""],
-  ["357 Obier", "357 Obier", "357obier", "", ""],
-  ["2171, chemin Petite Côte", "2171 Chemin Petite Côte", "2171chpetitecote", "", ""],
+  ["Vidéo immobilière réalisée par Adrian", "Real estate video by Adrian", "31ruelucille", "", ""],
+  ["Vidéo immobilière réalisée par Adrian", "Real estate video by Adrian", "357obier", "", ""],
+  ["Vidéo immobilière réalisée par Adrian", "Real estate video by Adrian", "2171chpetitecote", "", ""],
   ["Les trois erreurs · Rama", "Three mistakes · Rama", "3mythes", "", ""],
   ["Capsule vidéo", "Video clip", "417c3329", "", ""],
 ];
@@ -37,21 +37,35 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
   const ids = slot === 3 ? production : slot === undefined ? groups[filter] : [slot];
   const id = ids[index];
   const title = work[id][en ? 1 : 0];
-  const move = (d: number) => set((index+d+ids.length)%ids.length);
+  const [paused, setPaused] = useState(false);
+  const [playing, setPlaying] = useState<string | null>(null);
+  const count = ids.length;
+  const watching = playing !== null && playing === files[id];
+  useEffect(() => {
+    if (count < 2 || paused || watching) return;
+    const timer = window.setTimeout(() => set((index + 1) % count), 10000);
+    return () => window.clearTimeout(timer);
+  }, [count, index, id, paused, watching, filter, files]);
+
+  const move = (d: number) => { setPlaying(null); set((index+d+count)%count); };
   return (
     <Container as="section" id="portfolio" className="py-section">
-      <h2 className="font-display text-display-2 text-bone">{slot===3 ? "Adrien · AC Production" : slot===5 ? (en?"Social media":"Gestion des réseaux sociaux") : slot===6 ? (en?"Campaign video":"Vidéo de campagne") : "Portfolio"}</h2>
+      <h2 className="font-display text-display-2 text-bone">{slot===3 ? "Adrian · AC Production" : slot===5 ? (en?"Social media":"Gestion des réseaux sociaux") : slot===6 ? (en?"Campaign video":"Vidéo de campagne") : "Portfolio"}</h2>
       <div className={slot===undefined?"my-7 flex flex-wrap gap-2":"hidden"}>
         {(en ? ["All","Images","Videos","Real estate"] : ["Tout","Images","Vidéos","Immobilier"]).map((label,i) =>
-          <button className={button} key={label} aria-pressed={filter===i} onClick={()=>{select(i);set(0)}}>{label}</button>)}
+          <button className={button} key={label} aria-pressed={filter===i} onClick={()=>{setPlaying(null);select(i);set(0)}}>{label}</button>)}
       </div>
       <div className="mt-6 grid overflow-hidden rounded-frame border border-line bg-ink-raised lg:grid-cols-2"
         onTouchStart={e=>{start.current=e.touches[0].clientX}}
         onTouchEnd={e=>{if(start.current!==null){const d=e.changedTouches[0].clientX-start.current;if(Math.abs(d)>65)move(d<0?1:-1)}start.current=null}}>
-        <div className="relative grid h-[min(62svh,640px)] place-items-center bg-black">
+        <style>{`@media (prefers-reduced-motion: no-preference) {
+          @keyframes showcaseEnter { from { opacity: 0; transform: translateX(12px); } }
+          .showcase-enter { animation: showcaseEnter 500ms ease-out; }
+        }`}</style>
+        <div key={id} className="showcase-enter relative grid h-[min(62svh,640px)] place-items-center bg-black">
           {files[id] ? id<2 ?
             <Image src={files[id]} unoptimized fill className="object-contain" alt={title} /> :
-            <video key={files[id]} src={files[id]} controls playsInline preload="metadata" aria-label={title} className="absolute size-full object-contain" /> :
+            <video onPlay={() => setPlaying(files[id])} onPause={() => setPlaying(null)} onEnded={() => setPlaying(null)} key={files[id]} src={files[id]} controls playsInline preload="metadata" aria-label={title} className="absolute size-full object-contain" /> :
             <div className="relative isolate flex size-full flex-col justify-between overflow-hidden bg-[#101229] p-8 sm:p-12">
               <svg aria-hidden="true" className="absolute inset-0 -z-10 size-full" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
                 {Array.from({length:22},(_,i)=><ellipse key={i} cx="310" cy="185" rx={90+i*9} ry={40+i*6} transform={"rotate("+(i*4+id*25)+" 310 185)"} stroke={id%2?"#aab4ff":"#637aff"} strokeOpacity=".65" fill="none"/>)}
@@ -61,15 +75,16 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
             </div>}
         </div>
         <div className="flex min-w-0 flex-col justify-center gap-6 p-6 sm:p-10">
-          <div aria-live="polite">
+          <div key={id} className="showcase-enter" aria-live={paused ? "polite" : "off"}>
             <p className="mb-4 text-sm tracking-widest text-[#aab4ff]">{id<2?"IMAGE":en?"VIDEO":"VIDÉO"} · {index+1} / {ids.length}</p>
             <h3 className="font-display text-3xl wrap-anywhere text-bone">{title}</h3>
           </div>
-          {id===3 && <p>{en?"Video produced and edited by Adrien at AC Production, our video and marketing partner.":"Adrien, notre partenaire chez AC Production, signe la réalisation et le montage de cette vidéo."}</p>}
-          {id===10 && <p>{en?"Rama on camera · Produced by Adrien, AC Production.":"Rama devant la caméra · Réalisation par Adrien, AC Production."}</p>}
-          {id>=7 && id<=9 && <p>{en?"Real estate tour filmed by Adrien at AC Production.":"Visite immobilière filmée par Adrien, AC Production."}</p>}
+          {id===3 && <p>{en?"Video produced and edited by Adrian at AC Production, our video and marketing partner.":"Adrian, notre partenaire chez AC Production, signe la réalisation et le montage de cette vidéo."}</p>}
+          {id===10 && <p>{en?"Rama on camera · Produced by Adrian, AC Production.":"Rama devant la caméra · Réalisation par Adrian, AC Production."}</p>}
+
           {id===5 && <p>{en?"An example from the social accounts we manage for Barry Avocat.":"Un exemple de publication pour Barry Avocat, dont le studio gère les réseaux sociaux."}</p>}
-          <div className={ids.length>1?"flex gap-3":"hidden"}>
+          <div className={ids.length>1?"flex flex-wrap gap-3":"hidden"}>
+            <button className={button} onClick={() => setPaused(value => !value)}>{paused ? (en ? "Resume" : "Reprendre") : "Pause"}</button>
             <button className={button} aria-label={en?"Previous":"Précédent"} onClick={()=>move(-1)}>←</button>
             <button className={button} aria-label={en?"Next":"Suivant"} onClick={()=>move(1)}>→</button>
           </div>
