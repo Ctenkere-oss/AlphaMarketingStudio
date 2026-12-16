@@ -13,7 +13,7 @@ import { lireSujet, sujets } from "@/content/sujets";
 export const metadata: Metadata = buildMetadata({
   title: "Contact — Alpha Marketing Studio, agence à Montréal",
   description:
-    "Écrivez-nous : publicités Meta, site web à 500 $, réseaux sociaux, SEO local ou agents IA pour PME du Québec. Réponse sous 48 h ouvrables, sans engagement.",
+    "Écrivez-nous : publicités Meta, site web à 499 $, réseaux sociaux, SEO local ou agents IA pour PME du Québec. Réponse sous 48 h ouvrables, sans engagement.",
   path: "/contact",
 });
 

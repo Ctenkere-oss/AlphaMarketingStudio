@@ -147,7 +147,7 @@ export const site = {
   taxes: { inscrit: false as boolean, tps: "", tvq: "" },
 
   pricing: {
-    website: { amount: 500, currency: "CAD", label: "500 $" },
+    website: { amount: 499, currency: "CAD", label: "499 $" },
     /**
      * Entretien du site, facultatif. Prix de base minimum : il peut
      * augmenter selon la taille de l'entreprise, le trafic, etc.

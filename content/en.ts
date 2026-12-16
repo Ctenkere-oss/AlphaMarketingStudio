@@ -983,7 +983,7 @@ export const bookingEn = {
 export const contactEn = {
   metaTitle: "Contact us — Alpha Marketing Studio, Montréal agency",
   metaDescription:
-    "Write, call or text us: Meta ads, a $500 website, social media, local SEO or AI agents for Québec businesses. Reply within 2 business days, no commitment.",
+    "Write, call or text us: Meta ads, a $499 website, social media, local SEO or AI agents for Québec businesses. Reply within 2 business days, no commitment.",
   h1: "Let's talk about your business",
   lead:
     "Tell us in a few lines what you sell, to whom, and what you want to fix: advertising, website, social media, video or an AI agent. We reply within 2 business days, with specific questions or a call proposal.",
