@@ -20,7 +20,7 @@ const steps = [
   },
   {
     title: "Nous vous répondons sous 48 h ouvrables",
-    body: "Soit avec des questions précises, soit avec une proposition d'appel de vingt minutes. Jamais avec un courriel automatique de trois pages.",
+    body: "Soit avec des questions précises, soit avec une proposition d'appel de 30 minutes. Jamais avec un courriel automatique de trois pages.",
   },
   {
     title: "On se parle",
