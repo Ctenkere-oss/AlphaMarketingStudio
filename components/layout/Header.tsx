@@ -138,10 +138,13 @@ export function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
-        "supports-[backdrop-filter]:backdrop-blur-[14px]",
-        scrolled || open
-          ? "border-b border-line bg-ink/78"
-          : "border-b border-transparent bg-ink/30",
+        // Le flou sur l’en-tête limiterait le menu fixe à la hauteur de celui-ci.
+        !open && "supports-[backdrop-filter]:backdrop-blur-[14px]",
+        open
+          ? "border-b border-line bg-ink"
+          : scrolled
+            ? "border-b border-line bg-ink/78"
+            : "border-b border-transparent bg-ink/30",
       )}
     >
       <Container className="flex h-17 items-center justify-between gap-6">
@@ -274,8 +277,8 @@ export function Header() {
         id="menu-mobile"
         ref={panelRef}
         hidden={!open}
-        className="fixed inset-x-0 top-17 bottom-0 z-40 overflow-y-auto border-t border-line
-                   bg-ink px-gutter pt-8 pb-12 lg:hidden"
+        className="fixed inset-x-0 top-17 bottom-0 z-40 overflow-y-auto overscroll-y-contain border-t border-line
+                   bg-ink px-gutter pt-4 pb-[calc(3rem+env(safe-area-inset-bottom))] lg:hidden"
       >
         <nav aria-label={t.mobileNav}>
           <ul className="flex flex-col">
