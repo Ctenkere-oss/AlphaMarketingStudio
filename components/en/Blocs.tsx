@@ -1,3 +1,4 @@
+import { ServiceMark } from "@/components/sections/ServiceBlock";
 import Link from "next/link";
 import { Accordion } from "@/components/ui/Accordion";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
@@ -190,6 +191,7 @@ export function AgentCardsEn() {
           className="relative flex flex-col overflow-hidden rounded-frame border border-line bg-ink-raised p-6 sm:p-8"
         >
           <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-accent" />
+          <ServiceMark name={agent.nom} />
           <h3 className="font-display text-display-3 text-bone">{agent.nom}</h3>
           <p className="mt-1 text-micro text-mute">{agent.acronyme}</p>
           <p className="mt-5 text-mist">{agent.carte}</p>
@@ -231,6 +233,7 @@ export function ServicesHomeEn() {
         <div className="grid-12 gap-y-shelf p-8 sm:p-12 lg:p-16">
           <div className="col-span-12 lg:col-span-6">
             <div className="flex flex-wrap items-center gap-4">
+              <ServiceMark name="meta" />
               <h3 className="font-display text-display-2 text-bone">{mainServiceEn.nav}</h3>
               <span className="rounded-pill border border-indigo/45 bg-indigo/12 px-3 py-1.5 text-micro font-semibold text-link">
                 {servicesPageEn.badge}
@@ -298,9 +301,10 @@ export function ServicesHomeEn() {
           >
             <Link
               href={`/en/services/${service.slug}`}
-              className="group flex h-full flex-col justify-between rounded-card border border-line bg-ink-raised p-8"
+              className="group flex h-full flex-col justify-between rounded-card border border-line bg-ink-raised p-8 motion-safe:transition-colors hover:border-indigo/60"
             >
               <div>
+                <ServiceMark name={service.slug} />
                 <h3 className="font-display text-display-3 text-bone">{service.nav}</h3>
                 <p className="mt-5 text-mist">{service.promise}</p>
               </div>
