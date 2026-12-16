@@ -46,7 +46,7 @@ export function WebOffer({ surLaPage = false }: { surLaPage?: boolean } = {}) {
               de tout service propre au site sont à votre charge, payés directement aux fournisseurs.
             </p>
             <p className="mt-4 max-w-read text-small text-mist">
-              Entretien facultatif :{" "}
+              Entretien :{" "}
               <strong className="font-semibold text-bone">
                 à partir de {site.pricing.maintenance.label} par mois
               </strong>{" "}
