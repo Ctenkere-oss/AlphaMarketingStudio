@@ -62,10 +62,10 @@ export const tarifsMeta = {
     entete: "Formule",
     colonnes: ["Vous gérez vos leads", "Avec gestion des leads par notre agent IA"],
     lignes: [
-      { nom: "Gestion mensuelle continue", court: "Gestion continue", prix: [950, 1200], suffixe: "/mois" },
-      { nom: "Campagne d'un mois", court: "Campagne d'un mois", prix: [950, 1200] },
-      { nom: "Campagne test de 2 semaines", court: "Test de 2 semaines", prix: [650, 800] },
-      { nom: "Campagne test d'une semaine", court: "Test d'une semaine", prix: [350, 450] },
+      { nom: "Gestion mensuelle continue", court: "Gestion continue", prix: [949, 1199], suffixe: "/mois" },
+      { nom: "Campagne d'un mois", court: "Campagne d'un mois", prix: [949, 1199] },
+      { nom: "Campagne test de 2 semaines", court: "Test de 2 semaines", prix: [649, 799] },
+      { nom: "Campagne test d'une semaine", court: "Test d'une semaine", prix: [349, 449] },
     ],
   } satisfies Grille,
 
@@ -76,7 +76,7 @@ export const tarifsMeta = {
       "Elle s'adresse seulement aux campagnes à objectif de leads : formulaires instantanés Meta et demandes de soumission. Elle est facultative, et la choisir change le prix (colonne de droite).",
       "Sans l'option, chaque nouveau lead vous est transmis automatiquement, par courriel ou dans un fichier Google Sheets, dès son arrivée. Vous le contactez vous-même : ce sont les prix de la colonne de gauche.",
       "Avec l'option, notre agent IA reçoit chaque lead en quelques secondes, envoie la première réponse et relance les leads qui ne répondent pas, par courriel et par texto quand le lead laisse un numéro de téléphone, en français ou en anglais. Vous approuvez chaque message avant le lancement.",
-      `Frais de mise en place uniques de ${prix(250)} la première fois, offerts avec un engagement de 3 mois ou plus.`,
+      `Frais de mise en place uniques de ${prix(249)} la première fois, offerts avec un engagement de 3 mois ou plus.`,
       "Les frais de textos sont inclus jusqu'à 300 leads par mois. Au-delà, les frais de messagerie de tiers sont facturés au coût.",
     ],
   },
@@ -96,7 +96,7 @@ export const tarifsMeta = {
   soumission: "Budget publicitaire important ou structure sur mesure : nous préparons une soumission.",
 
   /** Ligne « Prix » des cartes (page Services, colonne de la page). */
-  carte: `À partir de ${prix(950)} par mois en gestion continue, budget publicitaire en sus. Gestion des leads par agent IA en option pour les campagnes de leads.`,
+  carte: `À partir de ${prix(949)} par mois en gestion continue, budget publicitaire en sus. Gestion des leads par agent IA en option pour les campagnes de leads.`,
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -146,7 +146,7 @@ export const tarifsTournage = {
       "20 vidéos (photos incluses)",
     ],
     lignes: [
-      { nom: "Tournage + publicité Meta (1 mois)", court: "Publicité Meta", prix: [2600, 3450, 4350, 5250] },
+      { nom: "Tournage + publicité Meta (1 mois)", court: "Publicité Meta", prix: [2599, 3449, 4349, 5249] },
       { nom: "Tournage + publication", court: "Publication", prix: [1999, 3099, 4249, 5399] },
       {
         nom: "Tournage + gestion des réseaux sociaux (1 mois)",
@@ -166,7 +166,7 @@ export const tarifsTournage = {
       },
     ],
   } satisfies Grille,
-  deuxSemaines: `Campagne Meta de 2 semaines, avec 5 ou 10 vidéos : Tournage + publicité Meta ${prix(2300)} / ${prix(3150)} · Tournage + publication + publicité Meta ${prix(2649)} / ${prix(3749)}.`,
+  deuxSemaines: `Campagne Meta de 2 semaines, avec 5 ou 10 vidéos : Tournage + publicité Meta ${prix(2299)} / ${prix(3149)} · Tournage + publication + publicité Meta ${prix(2649)} / ${prix(3749)}.`,
   comprendTitre: "Ce que comprend chaque forfait",
   comprend: [
     { terme: "Tournage", texte: "tournage sur place et montage en format vertical, vidéos et photos." },
@@ -190,7 +190,7 @@ export const tarifsTournage = {
     "Mandat continu sur plusieurs mois : sur soumission.",
   ],
   optionIa: {
-    texte: `Option de gestion des leads par notre agent IA, pour les forfaits avec publicité Meta et les campagnes à objectif de leads seulement, facultative : ${prix(150)} de plus pour une campagne de 2 semaines, ou ${prix(250)} de plus pour une campagne d'un mois, plus des frais de mise en place uniques de ${prix(250)}, offerts avec un engagement de 3 mois ou plus.`,
+    texte: `Option de gestion des leads par notre agent IA, pour les forfaits avec publicité Meta et les campagnes à objectif de leads seulement, facultative : ${prix(149)} de plus pour une campagne de 2 semaines, ou ${prix(249)} de plus pour une campagne d'un mois, plus des frais de mise en place uniques de ${prix(249)}, offerts avec un engagement de 3 mois ou plus.`,
     lien: {
       texte: "Comment fonctionne l'option",
       href: "/services/publicite-meta#option-agent-ia",
@@ -202,9 +202,9 @@ export const tarifsTournage = {
 /** Offres des données structurées (schema.org), en prix « à partir de ». */
 export const offresSchema: Record<string, { price: number; description: string }> = {
   "publicite-meta": {
-    price: 950,
+    price: 949,
     description:
-      `Frais de gestion à partir de 950 $ par mois en gestion continue. Budget publicitaire en sus, payé directement à Meta.${phraseTaxes}`,
+      `Frais de gestion à partir de 949 $ par mois en gestion continue. Budget publicitaire en sus, payé directement à Meta.${phraseTaxes}`,
   },
   "gestion-reseaux-sociaux": {
     price: 349,
