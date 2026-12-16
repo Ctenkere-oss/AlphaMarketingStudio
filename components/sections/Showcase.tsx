@@ -43,7 +43,7 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
   const watching = playing !== null && playing === files[id];
   useEffect(() => {
     if (count < 2 || paused || watching) return;
-    const timer = window.setTimeout(() => set((index + 1) % count), 10000);
+    const timer = window.setTimeout(() => set((index + 1) % count), 5000);
     return () => window.clearTimeout(timer);
   }, [count, index, id, paused, watching, filter, files]);
 
