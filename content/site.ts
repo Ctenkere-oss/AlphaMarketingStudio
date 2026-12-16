@@ -149,14 +149,14 @@ export const site = {
   pricing: {
     website: { amount: 499, currency: "CAD", label: "499 $" },
     /**
-     * Entretien du site, facultatif. Prix de base minimum : il peut
+     * Entretien du site. Prix de base minimum : il peut
      * augmenter selon la taille de l'entreprise, le trafic, etc.
      * L'hébergement et les frais propres au site sont payés par le client.
      */
     maintenance: {
-      amount: 75,
+      amount: 99,
       currency: "CAD",
-      label: "75 $",
+      label: "99 $",
       variable: "tarif variable selon certains critères",
       criteres:
         "la taille de votre entreprise, le volume de trafic vers votre site, le nombre de pages et la fréquence des modifications demandées",

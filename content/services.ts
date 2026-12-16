@@ -132,7 +132,7 @@ export const services: Service[] = [
     h1: `Création de site web pour PME à ${site.pricing.website.label}`,
     metaTitle: "Site web pour PME à Montréal : 499 $, prêt en 5 jours",
     metaDescription:
-      "Site web pour PME à Montréal : 499 $ forfaitaire, prêt 5 jours ouvrables après vos réponses, entretien dès 75 $/mois. Ce qui est inclus, ce qui ne l'est pas.",
+      "Site web pour PME à Montréal : 499 $ forfaitaire, prêt 5 jours ouvrables après vos réponses, entretien dès 99 $/mois. Ce qui est inclus, ce qui ne l'est pas.",
     promise:
       "Un site qui charge vite, se lit au téléphone et donne envie d'appeler. Vous voyez une première version avant de payer quoi que ce soit.",
     forWhom:
@@ -158,7 +158,7 @@ export const services: Service[] = [
       "Les frais d'hébergement, de nom de domaine et de tout service propre au site, payés directement par vous",
       "La rédaction de dizaines de pages de contenu SEO — c'est un mandat distinct",
     ],
-    price: `${site.pricing.website.label} forfaitaire. Entretien facultatif à partir de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}). Hébergement et frais propres au site à votre charge.`,
+    price: `${site.pricing.website.label} forfaitaire. Entretien à partir de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}). Hébergement et frais propres au site à votre charge.`,
     intro: [
       `Un site web à ${site.pricing.website.label} pour une entreprise, ça fait lever un sourcil. C'est normal : la même chose se facture couramment entre 3 000 $ et 8 000 $ à Montréal. La page qui suit explique exactement ce que vous obtenez pour ce prix, ce que vous n'obtenez pas, et pourquoi ce prix est possible sans que le résultat soit bâclé.`,
       "L'offre existe parce que nous rencontrons trop de PME qui n'ont pas de site du tout. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort là. Pendant ce temps, leurs clients cherchent leur nom sur Google et tombent sur une fiche Facebook incomplète.",
@@ -197,7 +197,6 @@ export const services: Service[] = [
         paragraphs: [
           `Le tarif de base est de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}). Il peut augmenter selon ${site.pricing.maintenance.criteres}. Vous connaissez le montant exact avant de vous engager.`,
           "Les frais d'hébergement, de nom de domaine et de tout service lié au site lui-même sont à votre charge, payés directement aux fournisseurs. Les 499 $ couvrent la conception, la rédaction, la mise en place du site et la configuration de l'hébergement.",
-          "L'entretien n'est pas obligatoire. Vous pouvez gérer le site vous-même : nous vous remettons les fichiers et les accès. La plupart des clients préfèrent ne pas y penser, et c'est exactement ce que ce montant achète.",
         ],
       },
       {

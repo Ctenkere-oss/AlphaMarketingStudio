@@ -56,7 +56,7 @@ export const alfa = {
     "Dans le respect des règles canadiennes anti-pourriel. ALFA trouve des entreprises qui correspondent à votre cible, vérifie chacune, leur envoie un premier courriel personnalisé depuis votre propre boîte, et remet à votre équipe une liste de numéros d'entreprise à appeler. Côté courriel, vous n'avez rien à faire.",
   carte:
     "Un agent IA qui trouve des prospects B2B, vérifie chacun, leur écrit depuis votre boîte et livre à votre équipe des numéros à appeler.",
-  prixCarte: "À partir de 650 $ / mois",
+  prixCarte: "À partir de 649 $ / mois",
   boutonHero: "Choisir mon forfait",
 
   etapesTitre: "Comment fonctionne ALFA",
@@ -154,7 +154,7 @@ export const alfa = {
     {
       cle: "alfa-essentiel",
       nom: "ALFA Essentiel",
-      prix: 650,
+      prix: 649,
       resume: "Pour démarrer une prospection régulière sur un marché ciblé.",
       inclus: [
         "Jusqu'à 5 courriels personnalisés par jour ouvrable (environ 100 par mois), envoyés automatiquement",
@@ -171,7 +171,7 @@ export const alfa = {
     {
       cle: "alfa-croissance",
       nom: "ALFA Croissance",
-      prix: 950,
+      prix: 949,
       badge: "Recommandé",
       resume: "Pour couvrir plus de secteurs et de villes, avec un suivi mensuel.",
       inclus: [
@@ -264,7 +264,7 @@ export type ForfaitFlair = {
   sousTitre: string;
   /** Frais d'installation, « à partir de », paiement unique (CAD). */
   installation: number;
-  /** Maintenance optionnelle, par mois (CAD). */
+  /** Maintenance, par mois (CAD). */
   maintenance: number;
   badge?: string;
   fonctionnalites: string[];
@@ -279,8 +279,8 @@ export const forfaitsFlair: ForfaitFlair[] = [
     cle: "flair-reseaux-sociaux",
     nom: "Réseaux sociaux",
     sousTitre: "Votre assistant IA sur Instagram et Facebook.",
-    installation: 950,
-    maintenance: 200,
+    installation: 949,
+    maintenance: 199,
     fonctionnalites: [
       "Réponse aux messages privés Instagram et Facebook Messenger, 24 h/24 et 7 j/7",
       "Communication bilingue français et anglais",
@@ -303,8 +303,8 @@ export const forfaitsFlair: ForfaitFlair[] = [
     cle: "flair-essentiel",
     nom: "Essentiel",
     sousTitre: "Votre réceptionniste virtuelle intelligente.",
-    installation: 1250,
-    maintenance: 250,
+    installation: 1249,
+    maintenance: 249,
     fonctionnalites: [
       "Assistant téléphonique IA personnalisé",
       "Réponse aux appels entrants 24 h/24 et 7 j/7",
@@ -327,8 +327,8 @@ export const forfaitsFlair: ForfaitFlair[] = [
     cle: "flair-professionnel",
     nom: "Professionnel",
     sousTitre: "Automatisez vos appels et vos communications clients.",
-    installation: 2500,
-    maintenance: 450,
+    installation: 2499,
+    maintenance: 449,
     badge: "Recommandé",
     fonctionnalites: [
       "Toutes les fonctionnalités du forfait Essentiel",
@@ -352,8 +352,8 @@ export const forfaitsFlair: ForfaitFlair[] = [
     cle: "flair-premium",
     nom: "Premium",
     sousTitre: "Une expérience client automatisée sur tous vos canaux.",
-    installation: 3500,
-    maintenance: 650,
+    installation: 3499,
+    maintenance: 649,
     fonctionnalites: [
       "Toutes les fonctionnalités du forfait Professionnel",
       "Gestion automatisée des messages Instagram",
@@ -401,14 +401,14 @@ export const tableauFlair: { fonction: string; valeurs: Ligne }[] = [
     valeurs: forfaitsFlair.map((f) => dollars(f.installation)) as Ligne,
   },
   {
-    fonction: "Maintenance facultative",
+    fonction: "Maintenance mensuelle",
     valeurs: forfaitsFlair.map((f) => `${dollars(f.maintenance)}/mois`) as Ligne,
   },
 ];
 
 /** Mention exigée sous les tarifs et dans la FAQ, mot pour mot. */
 export const transparenceFlair =
-  "Les frais d'installation couvrent la conception, la personnalisation et l'intégration de votre solution. Certains services technologiques tiers peuvent entraîner des frais d'utilisation récurrents, notamment la téléphonie, les SMS, les plateformes d'automatisation, l'hébergement et les modèles d'intelligence artificielle. Ces coûts varient selon votre consommation et les fournisseurs sélectionnés. Ils sont distincts des frais de maintenance facultatifs d'Alpha Marketing Studio. Une estimation personnalisée vous sera présentée avant l'implantation.";
+  "Les frais d'installation couvrent la conception, la personnalisation et l'intégration de votre solution. Certains services technologiques tiers peuvent entraîner des frais d'utilisation récurrents, notamment la téléphonie, les SMS, les plateformes d'automatisation, l'hébergement et les modèles d'intelligence artificielle. Ces coûts varient selon votre consommation et les fournisseurs sélectionnés. Ils sont distincts des frais de maintenance d'Alpha Marketing Studio. Une estimation personnalisée vous sera présentée avant l'implantation.";
 
 export const flair = {
   slug: "flair-receptionniste-ia",
@@ -426,7 +426,7 @@ export const flair = {
     "Alpha Marketing Studio conçoit, personnalise et installe votre assistant IA. FLAIR répond à vos clients au téléphone, par texto, sur WhatsApp, par courriel, sur Instagram et sur Facebook Messenger — jour et nuit, en français et en anglais. Une fois l'installation payée, il vous appartient.",
   carte:
     "Un assistant IA sur mesure qui répond 24/7 au téléphone, par texto, WhatsApp, courriel, Instagram et Messenger. Pilote de 30 jours, et l'assistant vous appartient.",
-  prixCarte: `À partir de ${dollars(950)}.`,
+  prixCarte: `À partir de ${dollars(949)}.`,
   boutonConsultation: "Réserver une consultation gratuite",
   boutonForfaits: "Découvrir les forfaits",
 
@@ -535,7 +535,7 @@ export const flair = {
 
   forfaitsTitre: "Quatre forfaits, un pilote de 30 jours",
   forfaitsIntro:
-    `Installation en paiement unique, maintenance facultative. ${mentionPrix}`,
+    `Installation en paiement unique, puis maintenance mensuelle. ${mentionPrix}`,
   accroches: [
     "Pilote de 30 jours avec maintenance offerte",
     "50 % aujourd'hui, 50 % seulement si vous décidez de conserver votre assistant",
@@ -554,8 +554,6 @@ export const flair = {
     { icone: "configurations", titre: "Accès aux configurations propres à l'entreprise" },
     { icone: "documentation", titre: "Documentation nécessaire à la gestion autonome" },
     { icone: "liberte", titre: "Liberté de gérer la solution en interne" },
-    { icone: "facultatif", titre: "Maintenance mensuelle entièrement facultative" },
-    { icone: "sansAbonnement", titre: "Aucun abonnement obligatoire auprès d'Alpha Marketing Studio après le paiement complet" },
   ],
   proprieteNote:
     "Les licences, logiciels et services appartenant à des fournisseurs tiers demeurent soumis à leurs propres conditions d'utilisation.",
@@ -667,12 +665,6 @@ export const flair = {
   ],
 
   faq: [
-    {
-      question: "Dois-je payer un abonnement mensuel obligatoire ?",
-      reponse: [
-        "Non. Après le paiement intégral des frais d'installation, vous pouvez gérer votre assistant IA de manière autonome. La maintenance proposée par Alpha Marketing Studio est entièrement facultative. Les frais des fournisseurs technologiques restent applicables selon votre utilisation.",
-      ],
-    },
     {
       question: "Est-ce que l'assistant IA m'appartient ?",
       reponse: [
