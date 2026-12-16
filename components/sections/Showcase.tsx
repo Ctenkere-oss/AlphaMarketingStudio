@@ -16,8 +16,8 @@ const work = [
   ["31, rue Lucille", "31 Rue Lucille", "31ruelucille", "", ""],
   ["357 Obier", "357 Obier", "357obier", "", ""],
   ["2171, chemin Petite Côte", "2171 Chemin Petite Côte", "2171chpetitecote", "", ""],
-  ["3 mythes", "3 myths", "3mythes", "", ""],
-  ["3 erreurs", "3 mistakes", "417c3329", "", ""],
+  ["Les trois erreurs · Rama", "Three mistakes · Rama", "3mythes", "", ""],
+  ["Capsule vidéo", "Video clip", "417c3329", "", ""],
 ];
 const button = "rounded-full border border-white/25 px-4 py-3 text-sm hover:border-[#aab4ff] aria-pressed:bg-[#aab4ff] aria-pressed:text-black motion-safe:transition-colors";
 
@@ -32,8 +32,8 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
     return () => saved.forEach(url => URL.revokeObjectURL(url));
   }, []);
   const all = work.map((_, position) => position);
-  const production = [3, 7, 8, 9];
-  const groups = [all, all.slice(0, 2), all.slice(2), production.slice(1)];
+  const production = [3, 10, 7, 8, 9];
+  const groups = [all, all.slice(0, 2), all.slice(2), production.slice(2)];
   const ids = slot === 3 ? production : slot === undefined ? groups[filter] : [slot];
   const id = ids[index];
   const title = work[id][en ? 1 : 0];
@@ -66,6 +66,7 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
             <h3 className="font-display text-3xl wrap-anywhere text-bone">{title}</h3>
           </div>
           {id===3 && <p>{en?"Video produced and edited by Adrien at AC Production, our video and marketing partner.":"Adrien, notre partenaire chez AC Production, signe la réalisation et le montage de cette vidéo."}</p>}
+          {id===10 && <p>{en?"Rama on camera · Produced by Adrien, AC Production.":"Rama devant la caméra · Réalisation par Adrien, AC Production."}</p>}
           {id>=7 && id<=9 && <p>{en?"Real estate tour filmed by Adrien at AC Production.":"Visite immobilière filmée par Adrien, AC Production."}</p>}
           {id===5 && <p>{en?"An example from the social accounts we manage for Barry Avocat.":"Un exemple de publication pour Barry Avocat, dont le studio gère les réseaux sociaux."}</p>}
           <div className={ids.length>1?"flex gap-3":"hidden"}>
