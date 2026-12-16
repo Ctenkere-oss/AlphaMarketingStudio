@@ -372,7 +372,10 @@ export const forfaitsFlair: ForfaitFlair[] = [
 ];
 
 /** « 1 250 $ » — espaces insécables comme séparateur de milliers et devant le $. */
-export const dollars = (n: number) => `${n.toLocaleString("fr-CA").replace(/\s/g, "\u00A0")}\u00A0$`;
+export const dollars = (n: number) =>
+  `${n
+    .toLocaleString("fr-CA", Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    .replace(/\s/g, "\u00A0")}\u00A0$`;
 
 /** Tableau comparatif : `true` = inclus, `false` = non inclus, texte = valeur. */
 type Cellule = boolean | string;
@@ -426,7 +429,7 @@ export const flair = {
     "Alpha Marketing Studio conçoit, personnalise et installe votre assistant IA. FLAIR répond à vos clients au téléphone, par texto, sur WhatsApp, par courriel, sur Instagram et sur Facebook Messenger — jour et nuit, en français et en anglais. Une fois l'installation payée, il vous appartient.",
   carte:
     "Un assistant IA sur mesure qui répond 24/7 au téléphone, par texto, WhatsApp, courriel, Instagram et Messenger. Pilote de 30 jours, et l'assistant vous appartient.",
-  prixCarte: `À partir de ${dollars(949)}.`,
+  prixCarte: `À partir de ${dollars(949)}`,
   boutonConsultation: "Réserver une consultation gratuite",
   boutonForfaits: "Découvrir les forfaits",
 
