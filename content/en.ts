@@ -747,7 +747,7 @@ export const servicesPageEn = {
 export const serviceCardMetaEn: Record<string, string> = {
   "social-media-management": "Instagram, Facebook and TikTok",
   "video-production": "Videos and photos shot on site",
-  "website-design": `${price(web)} flat, ready in ${jours} days`,
+  "website-design": `${price(web)} flat, ready in ${jours} business days`,
   "local-seo": "Montréal, Laval and the North Shore",
 };
 
@@ -976,7 +976,7 @@ export const bookingEn = {
   altBody:
     "Email us with the same information and we'll reply within 2 business days. The call is mostly for those who'd rather talk.",
   altCta: "Contact us",
-  hours: "Monday to Friday, 9 a.m. to 6 p.m. (ET). English and French.",
+  hours: "Monday to Friday, 12 p.m. to 5 p.m. (ET). English and French.",
 };
 
 export const contactEn = {
@@ -998,7 +998,7 @@ export const contactEn = {
   whereNote: "Serving Montréal, Laval, Longueuil and the North Shore. Meetings in person or by video call.",
   responseTitle: "Response time",
   response: "2 business days",
-  hours: "Monday to Friday, 9 a.m. to 6 p.m. (ET)",
+  hours: "Monday to Friday, 12 p.m. to 5 p.m. (ET)",
   languagesTitle: "Languages",
   languages: "English and French",
   socialTitle: "On social media",
