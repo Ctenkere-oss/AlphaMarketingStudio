@@ -48,7 +48,6 @@ export function personSchema() {
     jobTitle: site.founder.title,
     worksFor: { "@id": ORG_ID },
     url: absoluteUrl("/a-propos"),
-    image: absoluteUrl(site.founder.photo),
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: site.founder.school,

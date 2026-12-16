@@ -25,7 +25,6 @@ export const site = {
     name: "Ibrahima Sory Barry",
     firstName: "Ibrahima",
     title: "Fondateur et stratège en acquisition payante",
-    photo: "/images/fondateur.webp",
     photoAlt:
       "Ibrahima Sory Barry, fondateur d'Alpha Marketing Studio, en veston et col roulé",
     /** Faits vérifiables, repris dans le balisage Person. */

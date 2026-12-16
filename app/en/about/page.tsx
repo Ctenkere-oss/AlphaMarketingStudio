@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/jsonld";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -32,7 +31,7 @@ export default function AboutPageEn() {
         <div className="backdrop-grid" aria-hidden="true" />
         <Container className="relative z-10 pt-12 pb-16 lg:pb-20">
           <Breadcrumbs trail={trail} label="Breadcrumb" />
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-16">
+          <div className="max-w-3xl">
             <div>
               <h1 className="max-w-2xl text-display-2 text-bone">{aboutEn.h1}</h1>
               <p className="mt-6 max-w-xl text-lead text-mist">{aboutEn.lead}</p>
@@ -40,18 +39,6 @@ export default function AboutPageEn() {
               <p className="text-small text-mute">{aboutEn.founderTitle}</p>
               <SocialLinks className="mt-6" />
             </div>
-            <figure className="relative">
-              <span aria-hidden="true" className="absolute -inset-2.5 -z-10 rounded-frame bg-accent opacity-25" />
-              <Image
-                src={site.founder.photo}
-                alt={aboutEn.photoAlt}
-                width={960}
-                height={1200}
-                priority
-                sizes="(min-width: 1024px) 420px, 88vw"
-                className="w-full rounded-frame border border-line object-cover"
-              />
-            </figure>
           </div>
         </Container>
       </div>

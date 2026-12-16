@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/jsonld";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -42,7 +41,7 @@ export default function AboutPage() {
             ]}
           />
 
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-16">
+          <div className="max-w-3xl">
             <div>
               <h1 className="max-w-2xl text-display-2 text-bone">{about.h1}</h1>
               <p className="mt-6 max-w-xl text-lead text-mist">{about.lead}</p>
@@ -51,24 +50,6 @@ export default function AboutPage() {
 
               <SocialLinks className="mt-6" />
             </div>
-
-            {/* La photo est traitée comme un élément de mise en page,
-                pas comme une vignette ronde de 80 px. */}
-            <figure className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute -inset-2.5 -z-10 rounded-frame bg-accent opacity-25"
-              />
-              <Image
-                src={site.founder.photo}
-                alt={site.founder.photoAlt}
-                width={960}
-                height={1200}
-                priority
-                sizes="(min-width: 1024px) 420px, 88vw"
-                className="w-full rounded-frame border border-line object-cover"
-              />
-            </figure>
           </div>
         </Container>
       </div>
