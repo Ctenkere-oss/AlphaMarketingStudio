@@ -12,7 +12,12 @@ const work = [
   ["5 raisons · AC Production", "5 reasons · AC Production", "5raisons", "", ""],
   ["Mes services", "My services", "messervices", "", ""],
   ["Permis refusé · Barry Avocat", "Permit refused · Barry Avocat", "permisrefuse", "", ""],
-  ["Loi C-12 · Barry Avocat", "Bill C-12 · Barry Avocat", "c12", "", ""],
+  ["Loi C-12 · Barry Avocat", "Bill C-12 · Barry Avocat", "024ef31d", "", ""],
+  ["31, rue Lucille", "31 Rue Lucille", "31ruelucille", "", ""],
+  ["357 Obier", "357 Obier", "357obier", "", ""],
+  ["2171, chemin Petite Côte", "2171 Chemin Petite Côte", "2171chpetitecote", "", ""],
+  ["3 mythes", "3 myths", "3mythes", "", ""],
+  ["3 erreurs", "3 mistakes", "417c3329", "", ""],
 ];
 const button = "rounded-full border border-white/25 px-4 py-3 text-sm hover:border-[#aab4ff] aria-pressed:bg-[#aab4ff] aria-pressed:text-black motion-safe:transition-colors";
 
@@ -26,7 +31,10 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
     const saved = urls.current;
     return () => saved.forEach(url => URL.revokeObjectURL(url));
   }, []);
-  const ids = slot !== undefined ? [slot] : filter === 1 ? [0,1] : filter === 2 ? [2,3,4,5,6] : [0,1,2,3,4,5,6];
+  const all = work.map((_, position) => position);
+  const production = [3, 7, 8, 9];
+  const groups = [all, all.slice(0, 2), all.slice(2), production.slice(1)];
+  const ids = slot === 3 ? production : slot === undefined ? groups[filter] : [slot];
   const id = ids[index];
   const title = work[id][en ? 1 : 0];
   const move = (d: number) => set((index+d+ids.length)%ids.length);
@@ -34,7 +42,7 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
     <Container as="section" id="portfolio" className="py-section">
       <h2 className="font-display text-display-2 text-bone">{slot===3 ? "Adrien · AC Production" : slot===5 ? (en?"Social media":"Gestion des réseaux sociaux") : slot===6 ? (en?"Campaign video":"Vidéo de campagne") : "Portfolio"}</h2>
       <div className={slot===undefined?"my-7 flex flex-wrap gap-2":"hidden"}>
-        {(en ? ["All","Images","Videos"] : ["Tout","Images","Vidéos"]).map((label,i) =>
+        {(en ? ["All","Images","Videos","Real estate"] : ["Tout","Images","Vidéos","Immobilier"]).map((label,i) =>
           <button className={button} key={label} aria-pressed={filter===i} onClick={()=>{select(i);set(0)}}>{label}</button>)}
       </div>
       <div className="mt-6 grid overflow-hidden rounded-frame border border-line bg-ink-raised lg:grid-cols-2"
@@ -48,16 +56,17 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
               <svg aria-hidden="true" className="absolute inset-0 -z-10 size-full" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
                 {Array.from({length:22},(_,i)=><ellipse key={i} cx="310" cy="185" rx={90+i*9} ry={40+i*6} transform={"rotate("+(i*4+id*25)+" 310 185)"} stroke={id%2?"#aab4ff":"#637aff"} strokeOpacity=".65" fill="none"/>)}
               </svg>
-              <span className="text-xs uppercase tracking-widest">{en ? "Layout preview" : "Maquette"} / 0{id+1}</span>
+              <span className="text-xs uppercase tracking-widest">{en ? "Layout preview" : "Maquette"} / {id+1}</span>
               <strong className="bg-linear-to-t from-[#101229] to-transparent pt-14 font-display text-4xl text-white sm:text-5xl">{work[id][en?4:3]||title}</strong>
             </div>}
         </div>
         <div className="flex min-w-0 flex-col justify-center gap-6 p-6 sm:p-10">
           <div aria-live="polite">
-            <p className="mb-4 text-sm tracking-widest text-[#aab4ff]">{id<2?"IMAGE":en?"VIDEO":"VIDÉO"} · 0{index+1} / 0{ids.length}</p>
+            <p className="mb-4 text-sm tracking-widest text-[#aab4ff]">{id<2?"IMAGE":en?"VIDEO":"VIDÉO"} · {index+1} / {ids.length}</p>
             <h3 className="font-display text-3xl wrap-anywhere text-bone">{title}</h3>
           </div>
           {id===3 && <p>{en?"Video produced and edited by Adrien at AC Production, our video and marketing partner.":"Adrien, notre partenaire chez AC Production, signe la réalisation et le montage de cette vidéo."}</p>}
+          {id>=7 && id<=9 && <p>{en?"Real estate tour filmed by Adrien at AC Production.":"Visite immobilière filmée par Adrien, AC Production."}</p>}
           {id===5 && <p>{en?"An example from the social accounts we manage for Barry Avocat.":"Un exemple de publication pour Barry Avocat, dont le studio gère les réseaux sociaux."}</p>}
           <div className={ids.length>1?"flex gap-3":"hidden"}>
             <button className={button} aria-label={en?"Previous":"Précédent"} onClick={()=>move(-1)}>←</button>
@@ -71,14 +80,16 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
               for(const file of Array.from(e.target.files||[])){
                 const name=file.name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
                 const match=work.findIndex(row=>name.includes(row[2]));
-                const target=slot!==undefined || match<0?id:match;
+                if (match < 0 && (e.target.files?.length ?? 0) > 1) continue;
+                const target = match < 0 ? id : match;
+                if (slot !== undefined && !ids.includes(target)) continue;
                 if(!file.type.startsWith(target<2?"image/":"video/"))continue;
                 const url=URL.createObjectURL(file);
                 urls.current.push(url);
                 next[target]=url;
                 if(first<0)first=target;
               }
-              if(first>=0){select(0);set(slot===undefined?first:0);load(next)}
+              if(first>=0){select(0);set(slot===undefined ? first : ids.indexOf(first));load(next)}
               e.target.value="";
             }}/>
           </label>
