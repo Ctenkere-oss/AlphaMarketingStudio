@@ -71,12 +71,12 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
               for(const file of Array.from(e.target.files||[])){
                 const name=file.name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
                 const match=work.findIndex(row=>name.includes(row[2]));
-                const slot=slot!==undefined || match<0?id:match;
-                if(!file.type.startsWith(slot<2?"image/":"video/"))continue;
+                const target=slot!==undefined || match<0?id:match;
+                if(!file.type.startsWith(target<2?"image/":"video/"))continue;
                 const url=URL.createObjectURL(file);
                 urls.current.push(url);
-                next[slot]=url;
-                if(first<0)first=slot;
+                next[target]=url;
+                if(first<0)first=target;
               }
               if(first>=0){select(0);set(slot===undefined?first:0);load(next)}
               e.target.value="";
