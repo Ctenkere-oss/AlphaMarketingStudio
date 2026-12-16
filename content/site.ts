@@ -154,9 +154,9 @@ export const site = {
      * L'hébergement et les frais propres au site sont payés par le client.
      */
     maintenance: {
-      amount: 75,
+      amount: 99,
       currency: "CAD",
-      label: "75 $",
+      label: "99 $",
       variable: "tarif variable selon certains critères",
       criteres:
         "la taille de votre entreprise, le volume de trafic vers votre site, le nombre de pages et la fréquence des modifications demandées",
