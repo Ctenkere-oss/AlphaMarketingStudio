@@ -1,3 +1,5 @@
+import { ServiceMark } from "@/components/sections/ServiceBlock";
+import { Showcase, Steps } from "@/components/sections/Showcase";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -53,6 +55,7 @@ export default async function ServicePageEn({ params }: Props) {
         <div className="backdrop-halo opacity-55" aria-hidden="true" />
         <Container className="relative z-10 pt-12 pb-6">
           <Breadcrumbs trail={trail} label="Breadcrumb" />
+          <ServiceMark name={service.slug} />
           <h1 className="max-w-3xl text-display-2 text-bone">{service.h1}</h1>
           <p className="mt-6 max-w-2xl text-lead text-mist">{service.promise}</p>
         </Container>
@@ -99,6 +102,7 @@ export default async function ServicePageEn({ params }: Props) {
             ))}
           </div>
 
+          {service.slug === "meta-ads" && <Steps en />}
           {service.slug === "meta-ads" ? (
             <section
               aria-labelledby="case-study"
@@ -132,6 +136,11 @@ export default async function ServicePageEn({ params }: Props) {
               </p>
             </section>
           ) : null}
+
+          {service.slug === "meta-ads" && <Showcase en slot={6} />}
+          {service.slug === "social-media-management" && <Showcase en slot={5} />}
+          {service.slug === "video-production" && <Showcase en slot={3} />}
+          <Link className="my-6 inline-block text-link underline" href="/en/portfolio">Explore the portfolio →</Link>
 
           {Tarifs ? <Tarifs /> : null}
 
