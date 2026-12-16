@@ -40,7 +40,7 @@ Quatre points de cette liste sont tombés grâce aux informations que vous avez 
 
 | Point | Ce qui a été fait |
 |---|---|
-| **Photo du fondateur** | Votre portrait est recadré en 4:5 (960 × 1200 px) et affiché en grand sur la page À propos, plus en médaillon sur l'accueil. `public/images/fondateur.webp`. |
+| **Photo du fondateur** | Retirée le 15 décembre 2026 (PR #10), à votre demande : le site n'affiche plus aucune image. `public/images/fondateur.webp` a été supprimé. |
 | **Année de fondation** | 2024, affichée dans la fiche latérale de la page À propos et écrite dans le premier paragraphe. |
 | **Parcours** | Certification Meta en gestion de médias sociaux et marketing, études en gestion marketing à HEC Montréal, et votre rôle de responsable marketing chez Barry Avocat depuis la fondation du cabinet. Le tout est dans `content/about.ts` et repris en données structurées `Person` (`alumniOf`, `hasCredential`). |
 | **Nom du client** | Corrigé partout : **Barry Avocat**, et non « Ayram Barry Avocat ». Vos propres publications signent `@barry.avocat` et le logo de vos créas affiche « BARRY AVOCAT ». Dites-le-moi si la raison sociale complète diffère. |
