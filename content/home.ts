@@ -106,7 +106,7 @@ export const method = {
 export const caseStudy = {
   eyebrow: "Étude de cas",
   client: "Barry Avocat",
-  title: "22 demandes qualifiées pour 471 $ de publicité",
+  title: "22 demandes reçues pour 471 $ de publicité",
   context:
     "Campagne Meta de génération de demandes pour un cabinet montréalais en droit de l'immigration, diffusée sur Facebook et Instagram du 13 septembre au 13 octobre 2026. La cible : les personnes du Québec visées par la loi C-12, une niche juridique étroite, soumise à des délais stricts.",
   chiffres: [
@@ -116,13 +116,13 @@ export const caseStudy = {
     { valeur: "−53 %", libelle: "de coût par demande entre la 1re et la 4e semaine" },
   ],
   budget: "Budget publicitaire total : 471 $, pour 11 505 personnes touchées au Québec.",
-  qualiteTitre: "Des demandes qui correspondent au profil visé",
+  qualiteTitre: "Profil des 20 premières demandes reçues au 8 octobre",
   qualite: [
     { valeur: "19 / 20", libelle: "ont demandé à être contactées pour une représentation" },
     { valeur: "11 / 20", libelle: "dossiers immédiatement actionnables pour le cabinet" },
     { valeur: "20 / 20", libelle: "personnes déjà au Canada, avec un numéro canadien" },
   ],
-  evolutionTitre: "Le coût par demande, semaine après semaine",
+  evolutionTitre: "21 des 22 demandes ont été attribuées à la publicité par Meta",
   evolution: [
     { periode: "13 → 19 sept.", demandes: 4, cout: 31.82 },
     { periode: "20 → 26 sept.", demandes: 5, cout: 20.94 },

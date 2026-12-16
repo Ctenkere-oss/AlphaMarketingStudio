@@ -398,7 +398,6 @@ export const tableauFlair: { fonction: string; valeurs: Ligne }[] = [
   { fonction: "Automatisations avancées", valeurs: [false, false, false, true] },
   { fonction: "Pilote de 30 jours", valeurs: ["Inclus", "Inclus", "Inclus", "Inclus"] },
   { fonction: "Remise des workflows après paiement complet", valeurs: [true, true, true, true] },
-  { fonction: "Gestion autonome possible", valeurs: [true, true, true, true] },
   {
     fonction: "Installation à partir de",
     valeurs: forfaitsFlair.map((f) => dollars(f.installation)) as Ligne,
@@ -447,7 +446,7 @@ export const flair = {
     { icone: "centralisation", titre: "Vos communications centralisées" },
     { icone: "integration", titre: "Intégré à vos outils existants" },
     { icone: "personnalisation", titre: "Personnalisé selon vos besoins" },
-    { icone: "propriete", titre: "Un assistant que vous pouvez conserver et gérer vous-même" },
+    { icone: "propriete", titre: "Votre assistant vous appartient après paiement complet" },
   ],
 
   canauxTitre: "Un seul assistant, tous vos canaux",
@@ -549,14 +548,14 @@ export const flair = {
 
   proprieteTitre: "Votre assistant IA. Votre investissement. Votre autonomie.",
   proprieteTexte:
-    "Chez Alpha Marketing Studio, nous concevons une solution personnalisée que votre entreprise peut conserver et gérer de manière autonome. Une fois les frais d'installation entièrement acquittés, vous obtenez votre assistant IA, ses workflows personnalisés et les éléments nécessaires à son fonctionnement autonome, conformément aux modalités de votre contrat.",
+    "Chez Alpha Marketing Studio, nous concevons une solution personnalisée que votre entreprise peut conserver. Une fois les frais d'installation entièrement acquittés, vous obtenez votre assistant IA, ses workflows personnalisés et les éléments nécessaires à son fonctionnement autonome, conformément aux modalités de votre contrat.",
   proprieteAvantages: [
     { icone: "paiement", titre: "Paiement unique pour la conception et l'installation" },
     { icone: "remise", titre: "Remise de l'assistant IA après paiement intégral" },
     { icone: "workflows", titre: "Remise des workflows personnalisés" },
     { icone: "configurations", titre: "Accès aux configurations propres à l'entreprise" },
-    { icone: "documentation", titre: "Documentation nécessaire à la gestion autonome" },
-    { icone: "liberte", titre: "Liberté de gérer la solution en interne" },
+    { icone: "documentation", titre: "Documentation de votre assistant" },
+    { icone: "liberte", titre: "Un pilote de 30 jours avant de décider de poursuivre" },
   ],
   proprieteNote:
     "Les licences, logiciels et services appartenant à des fournisseurs tiers demeurent soumis à leurs propres conditions d'utilisation.",
@@ -606,7 +605,7 @@ export const flair = {
       titre: "Option A — Vous souhaitez conserver votre assistant",
       paragraphes: [
         "Vous acquittez les 50 % restants des frais d'installation et obtenez votre assistant IA ainsi que ses workflows personnalisés.",
-        "Vous pouvez ensuite gérer la solution vous-même ou nous confier sa maintenance.",
+        "Notre équipe assure le suivi technique prévu dans votre forfait de maintenance.",
       ],
     },
     {
@@ -619,24 +618,11 @@ export const flair = {
     },
   ],
 
-  maintenanceTitre: "Vous choisissez qui gère votre assistant.",
+  maintenanceTitre: "La maintenance de votre assistant",
   maintenanceSousTitre:
-    "Après votre pilote de 30 jours, vous êtes libre de gérer votre solution vous-même ou de nous en confier la gestion.",
-  autonome: {
-    titre: "Option 1 — Gestion autonome",
-    prix: `0 $/mois de maintenance auprès d'Alpha Marketing Studio`,
-    points: [
-      "Vous gérez votre assistant IA",
-      "Vous conservez vos workflows personnalisés après paiement complet",
-      "Vous gérez vos propres configurations",
-      "Vous effectuez vos mises à jour",
-      "Vous gérez vos comptes fournisseurs",
-      "Vous disposez de la documentation de fonctionnement",
-      "Aucun abonnement de maintenance obligatoire auprès de notre agence",
-    ],
-  },
+    "Après les 30 jours du pilote, notre équipe veille au bon fonctionnement de FLAIR sur les plateformes de votre forfait.",
   geree: {
-    titre: "Option 2 — Gestion par Alpha Marketing Studio",
+    titre: "Gestion par Alpha Marketing Studio",
     couverture:
       "La maintenance couvre l'ensemble des assistants et des plateformes inclus dans le forfait sélectionné.",
     points: [
@@ -684,12 +670,6 @@ export const flair = {
       question: "Pourquoi dois-je payer 50 % avant le pilote ?",
       reponse: [
         "Chaque assistant nécessite un travail de développement personnalisé, de configuration, de connexion aux outils de votre entreprise, de sécurisation et de tests. Le premier versement permet de financer ces travaux avant le lancement du pilote.",
-      ],
-    },
-    {
-      question: "Puis-je gérer mon assistant moi-même ?",
-      reponse: [
-        "Oui. Une fois le paiement intégral effectué, vous pouvez assurer vous-même la gestion et la maintenance de votre solution ou la confier à votre équipe technique.",
       ],
     },
     {
