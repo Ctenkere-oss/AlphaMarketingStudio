@@ -555,7 +555,7 @@ export const flair = {
     { icone: "workflows", titre: "Remise des workflows personnalisés" },
     { icone: "configurations", titre: "Accès aux configurations propres à l'entreprise" },
     { icone: "documentation", titre: "Documentation de votre assistant" },
-    { icone: "liberte", titre: "Accès à vos configurations" },
+    { icone: "liberte", titre: "Un pilote de 30 jours avant de décider de poursuivre" },
   ],
   proprieteNote:
     "Les licences, logiciels et services appartenant à des fournisseurs tiers demeurent soumis à leurs propres conditions d'utilisation.",
