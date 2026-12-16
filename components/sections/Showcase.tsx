@@ -16,7 +16,7 @@ const work = [
 ];
 const button = "rounded-full border border-white/25 px-4 py-3 text-sm hover:border-[#aab4ff] aria-pressed:bg-[#aab4ff] aria-pressed:text-black motion-safe:transition-colors";
 
-export function Showcase({ en = false }) {
+export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) {
   const [filter, select] = useState(0);
   const [index, set] = useState(0);
   const [files, load] = useState<Record<number,string>>({});
@@ -52,10 +52,10 @@ export function Showcase({ en = false }) {
               <strong className="bg-linear-to-t from-[#101229] to-transparent pt-14 font-display text-4xl text-white sm:text-5xl">{work[id][en?4:3]||title}</strong>
             </div>}
         </div>
-        <div className="flex flex-col justify-center gap-6 p-6 sm:p-12">
+        <div className="flex min-w-0 flex-col justify-center gap-6 p-6 sm:p-10">
           <div aria-live="polite">
             <p className="mb-4 text-sm tracking-widest text-[#aab4ff]">{id<2?"IMAGE":en?"VIDEO":"VIDÉO"} · 0{index+1} / 0{ids.length}</p>
-            <h3 className="font-display text-display-3 text-bone">{title}</h3>
+            <h3 className="font-display text-3xl wrap-anywhere text-bone">{title}</h3>
           </div>
           {id===3 && <p>{en?"Video produced and edited by Adrien at AC Production, our video and marketing partner.":"Adrien, notre partenaire chez AC Production, signe la réalisation et le montage de cette vidéo."}</p>}
           {id===5 && <p>{en?"An example from the social accounts we manage for Barry Avocat.":"Un exemple de publication pour Barry Avocat, dont le studio gère les réseaux sociaux."}</p>}
