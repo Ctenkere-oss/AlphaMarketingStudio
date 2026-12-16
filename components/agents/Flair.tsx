@@ -373,22 +373,11 @@ export function PiloteFrise() {
   );
 }
 
-/** Maintenance : deux options côte à côte. */
+/** Maintenance : gestion par le studio. */
 export function MaintenanceOptions() {
-  const { autonome, geree } = flair;
+  const { geree } = flair;
   return (
-    <div className="mt-shelf grid gap-6 lg:grid-cols-2">
-      <article data-reveal className="flex flex-col rounded-frame border border-line bg-ink-raised p-7 sm:p-9">
-        <h3 className="font-display text-title font-bold text-bone">{autonome.titre}</h3>
-        <p className="mt-5 flex flex-wrap items-baseline gap-x-2">
-          <span className="text-gradient font-display text-[clamp(2.4rem,1.9rem+2vw,3.2rem)] leading-none font-bold">
-            0 $
-          </span>
-          <span className="text-small text-mist">/mois de maintenance auprès d&apos;Alpha Marketing Studio</span>
-        </p>
-        <Puces items={autonome.points} className="mt-7 border-t border-line pt-6" />
-      </article>
-
+    <div className="mt-shelf">
       <article
         data-reveal
         className="relative flex flex-col overflow-hidden rounded-frame border border-indigo/45 bg-ink-raised p-7 sm:p-9"
