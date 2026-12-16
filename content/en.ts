@@ -196,7 +196,7 @@ export const methodEn = {
 export const caseStudyEn = {
   eyebrow: "Case study · Meta ads",
   client: "Barry Avocat",
-  title: "22 qualified leads from $471 in ad spend",
+  title: "22 inquiries with $471 in ad spend",
   context:
     "A Meta lead generation campaign for a Montréal immigration law firm, running on Facebook and Instagram from September 13 to October 13, 2026. The audience: people in Québec affected by Bill C-12, a narrow legal niche with strict deadlines.",
   chiffres: [
@@ -206,13 +206,13 @@ export const caseStudyEn = {
     { valeur: "−53%", libelle: "drop in cost per lead between week 1 and week 4" },
   ],
   budget: "Total ad budget: $471, reaching 11,505 people in Québec.",
-  qualiteTitre: "Leads that match the target profile",
+  qualiteTitre: "The first 20 inquiries received by October 8",
   qualite: [
     { valeur: "19 / 20", libelle: "asked to be contacted about representation" },
     { valeur: "11 / 20", libelle: "files the firm could act on right away" },
     { valeur: "20 / 20", libelle: "people already in Canada, with a Canadian phone number" },
   ],
-  evolutionTitre: "Cost per lead, week by week",
+  evolutionTitre: "Meta attributed 21 of the 22 inquiries to ads",
   evolution: [
     { periode: "Sep 13 → 19", demandes: 4, cout: 31.82 },
     { periode: "Sep 20 → 26", demandes: 5, cout: 20.94 },
@@ -883,7 +883,8 @@ export const aboutEn = {
   story: {
     heading: "Why this studio exists",
     paragraphs: [
-      "Ibrahima Sory Barry launched Alpha Marketing Studio in June 2024, after about three years doing digital advertising from the inside, for a law firm and for businesses in Greater Montréal. What he took from those years fits in one sentence: most owners know how much they spend on advertising, very few know how many customers it brought them.",
+      "The studio started with a question many business owners struggle to answer. How many of the people who responded to an ad became paying customers?",
+      "Ibrahima Sory Barry launched Alpha Marketing Studio in June 2024, after about three years doing digital advertising from the inside, for a law firm and for businesses in Greater Montréal. He wanted business owners to be able to trace a sale back to the campaign that brought the customer in.",
       "That's why every mandate starts the same way: tracking every lead, from first contact to signed customer, in a sheet you can open yourself. Meta lead generation campaigns are the heart of the studio; websites, video and AI agents come next, when they help those campaigns pay off.",
       "He is certified by Meta in social media management and marketing, and studies marketing management at HEC Montréal. Both serve the same purpose: knowing what the platform actually does with your budget, and being able to explain it plainly to someone with a business to run.",
       "Alongside the studio, he is head of marketing at Barry Avocat, a Montréal firm practising immigration and business law. He has been there since the firm was founded: strategy, social media, content creation, video production and building its online presence. It's a mandate that demands keeping a pace for years, not three weeks — and it shaped the way we work.",
