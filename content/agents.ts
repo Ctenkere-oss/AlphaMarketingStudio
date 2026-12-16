@@ -264,7 +264,7 @@ export type ForfaitFlair = {
   sousTitre: string;
   /** Frais d'installation, « à partir de », paiement unique (CAD). */
   installation: number;
-  /** Maintenance optionnelle, par mois (CAD). */
+  /** Maintenance, par mois (CAD). */
   maintenance: number;
   badge?: string;
   fonctionnalites: string[];
@@ -401,14 +401,14 @@ export const tableauFlair: { fonction: string; valeurs: Ligne }[] = [
     valeurs: forfaitsFlair.map((f) => dollars(f.installation)) as Ligne,
   },
   {
-    fonction: "Maintenance facultative",
+    fonction: "Maintenance mensuelle",
     valeurs: forfaitsFlair.map((f) => `${dollars(f.maintenance)}/mois`) as Ligne,
   },
 ];
 
 /** Mention exigée sous les tarifs et dans la FAQ, mot pour mot. */
 export const transparenceFlair =
-  "Les frais d'installation couvrent la conception, la personnalisation et l'intégration de votre solution. Certains services technologiques tiers peuvent entraîner des frais d'utilisation récurrents, notamment la téléphonie, les SMS, les plateformes d'automatisation, l'hébergement et les modèles d'intelligence artificielle. Ces coûts varient selon votre consommation et les fournisseurs sélectionnés. Ils sont distincts des frais de maintenance facultatifs d'Alpha Marketing Studio. Une estimation personnalisée vous sera présentée avant l'implantation.";
+  "Les frais d'installation couvrent la conception, la personnalisation et l'intégration de votre solution. Certains services technologiques tiers peuvent entraîner des frais d'utilisation récurrents, notamment la téléphonie, les SMS, les plateformes d'automatisation, l'hébergement et les modèles d'intelligence artificielle. Ces coûts varient selon votre consommation et les fournisseurs sélectionnés. Ils sont distincts des frais de maintenance d'Alpha Marketing Studio. Une estimation personnalisée vous sera présentée avant l'implantation.";
 
 export const flair = {
   slug: "flair-receptionniste-ia",
@@ -535,7 +535,7 @@ export const flair = {
 
   forfaitsTitre: "Quatre forfaits, un pilote de 30 jours",
   forfaitsIntro:
-    `Installation en paiement unique, maintenance facultative. ${mentionPrix}`,
+    `Installation en paiement unique, puis maintenance mensuelle. ${mentionPrix}`,
   accroches: [
     "Pilote de 30 jours avec maintenance offerte",
     "50 % aujourd'hui, 50 % seulement si vous décidez de conserver votre assistant",
@@ -554,8 +554,6 @@ export const flair = {
     { icone: "configurations", titre: "Accès aux configurations propres à l'entreprise" },
     { icone: "documentation", titre: "Documentation nécessaire à la gestion autonome" },
     { icone: "liberte", titre: "Liberté de gérer la solution en interne" },
-    { icone: "facultatif", titre: "Maintenance mensuelle entièrement facultative" },
-    { icone: "sansAbonnement", titre: "Aucun abonnement obligatoire auprès d'Alpha Marketing Studio après le paiement complet" },
   ],
   proprieteNote:
     "Les licences, logiciels et services appartenant à des fournisseurs tiers demeurent soumis à leurs propres conditions d'utilisation.",
@@ -667,12 +665,6 @@ export const flair = {
   ],
 
   faq: [
-    {
-      question: "Dois-je payer un abonnement mensuel obligatoire ?",
-      reponse: [
-        "Non. Après le paiement intégral des frais d'installation, vous pouvez gérer votre assistant IA de manière autonome. La maintenance proposée par Alpha Marketing Studio est entièrement facultative. Les frais des fournisseurs technologiques restent applicables selon votre utilisation.",
-      ],
-    },
     {
       question: "Est-ce que l'assistant IA m'appartient ?",
       reponse: [
