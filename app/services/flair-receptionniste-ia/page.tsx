@@ -45,7 +45,7 @@ export default function FlairPage() {
               name: `FLAIR ${f.nom}`,
               price: f.installation,
               currency: "CAD",
-              description: `Installation à partir de ${dollars(f.installation)}, paiement unique en deux versements de 50 %. Maintenance facultative : ${dollars(f.maintenance)} par mois.${phraseTaxes}`,
+              description: `Installation à partir de ${dollars(f.installation)}, paiement unique en deux versements de 50 %. Maintenance : ${dollars(f.maintenance)} par mois.${phraseTaxes}`,
             })),
           }),
           breadcrumbSchema(TRAIL),
