@@ -42,7 +42,7 @@ export const faqs: Faq[] = [
   {
     question: "Est-ce que le site m'appartient ?",
     answer: [
-      `Oui. Le nom de domaine est enregistré au nom de votre entreprise et le site vous appartient dès qu'il est payé. L'entretien, facultatif, est un service et non une location : à partir de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}). L'hébergement et les frais propres au site sont à votre charge.`,
+      `Oui. Le nom de domaine est enregistré au nom de votre entreprise et le site vous appartient dès qu'il est payé. L'entretien est un service et non une location : à partir de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}). L'hébergement et les frais propres au site sont à votre charge.`,
       "Si vous décidez d'arrêter l'entretien, nous vous remettons les fichiers et les accès, et vous êtes libre de l'héberger où vous voulez ou de le confier à quelqu'un d'autre. Aucune pénalité, aucune clause de sortie.",
     ],
   },
