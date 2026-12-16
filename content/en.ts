@@ -295,7 +295,7 @@ export const faqsEn: { question: string; answer: string[] }[] = [
   {
     question: "Do I own the website?",
     answer: [
-      `Yes. The domain is registered in your company's name and the site is yours once it's paid for. Maintenance is optional, and it's a service, not a rental: from ${price(entretien)} a month (rate varies with certain criteria). Hosting and site-specific fees are paid by you.`,
+      `Yes. The domain is registered in your company's name and the site is yours once it's paid for. Maintenance is a service, not a rental: from ${price(entretien)} a month (rate varies with certain criteria). Hosting and site-specific fees are paid by you.`,
       "If you stop maintenance, we hand over the files and access, and you're free to host it wherever you like or give it to someone else. No penalty, no exit clause.",
     ],
   },
@@ -448,7 +448,7 @@ export const servicesEn: ServiceEn[] = [
     nav: "Website design",
     h1: `Small business websites for ${price(web)}`,
     metaTitle: `Small business website in Montréal: ${price(web)}, ready in ${jours} days`,
-    metaDescription: `Small business website in Montréal: ${price(web)} flat, ready ${jours} business days after your answers, optional maintenance from ${price(entretien)}/month. What's included and what isn't.`,
+    metaDescription: `Small business website in Montréal: ${price(web)} flat, ready ${jours} business days after your answers, maintenance from ${price(entretien)}/month. What's included and what isn't.`,
     promise:
       "A site that loads fast, reads well on a phone and makes people want to call. You see a first version before you pay anything.",
     forWhom:
@@ -474,7 +474,7 @@ export const servicesEn: ServiceEn[] = [
       "Hosting, domain name and any site-specific service fees, paid directly by you",
       "Writing dozens of SEO content pages — that's a separate mandate",
     ],
-    price: `${price(web)} flat, and that's it if you manage the site yourself. Maintenance is entirely optional, from ${price(entretien)} a month (rate varies with certain criteria). Hosting and site-specific fees are yours.`,
+    price: `${price(web)} flat. Maintenance from ${price(entretien)} a month (rate varies with certain criteria). Hosting and site-specific fees are yours.`,
     intro: [
       `A ${price(web)} website for a business raises an eyebrow. That's normal: the same thing is commonly billed between $3,000 and $8,000 in Montréal. This page explains exactly what you get for that price, what you don't, and why the price is possible without a rushed result.`,
       "The offer exists because we meet too many businesses with no website at all. Not because they don't want one: because the first quote they got was $5,000 and the project died there. Meanwhile, their customers search their name on Google and land on an incomplete Facebook page.",
@@ -501,7 +501,7 @@ export const servicesEn: ServiceEn[] = [
         ],
       },
       {
-        heading: `Maintenance, entirely optional: what it covers, from ${price(entretien)} a month`,
+        heading: `What maintenance covers, from ${price(entretien)} a month`,
         list: [
           { text: "Security certificate monitoring" },
           { text: "Domain renewal reminders" },
@@ -513,7 +513,6 @@ export const servicesEn: ServiceEn[] = [
         paragraphs: [
           `The base rate is ${price(entretien)} a month. It can go up depending on the size of your business, the traffic to your site, the number of pages and how often you ask for changes. You know the exact amount before you commit.`,
           `Hosting, domain name and any service tied to the site itself are paid by you, directly to the providers. The ${price(web)} covers the design, writing, building the site and setting up the hosting.`,
-          `Maintenance is optional. You can take just the ${price(web)} website and manage it yourself: we hand over the files and access. Most clients would rather not think about it, and that's exactly what this amount buys.`,
         ],
       },
       {
