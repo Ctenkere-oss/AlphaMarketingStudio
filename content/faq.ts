@@ -14,7 +14,7 @@ export const faqs: Faq[] = [
   {
     question: "Combien coûtent vos services ?",
     answer: [
-      `Nos prix sont affichés sur la page de chaque service. La gestion des publicités Meta commence à ${prix(950)} par mois, la gestion des réseaux sociaux à ${prix(349)} par mois, le tournage vidéo avec sa mise en marché à ${prix(1999)}, et le site web est à ${prix(site.pricing.website.amount)}. L'assistant IA FLAIR s'installe à partir de ${prix(950)}, et l'agent de prospection ALFA commence à ${prix(650)} par mois.`,
+      `Nos prix sont affichés sur la page de chaque service. La gestion des publicités Meta commence à ${prix(949)} par mois, la gestion des réseaux sociaux à ${prix(349)} par mois, le tournage vidéo avec sa mise en marché à ${prix(1999)}, et le site web est à ${prix(site.pricing.website.amount)}. L'assistant IA FLAIR s'installe à partir de ${prix(949)}, et l'agent de prospection ALFA commence à ${prix(649)} par mois.`,
       `${mentionPrix} Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Le SEO local et les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.`,
     ],
   },
