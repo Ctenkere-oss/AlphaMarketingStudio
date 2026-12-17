@@ -31,9 +31,10 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
     const saved = urls.current;
     return () => saved.forEach(url => URL.revokeObjectURL(url));
   }, []);
+  const viewer = useRef<HTMLDivElement>(null);
   const all = work.map((_, position) => position);
   const production = [3, 10, 7, 8, 9];
-  const groups = [all, all.slice(0, 2), all.slice(2), production.slice(2)];
+  const groups = [all, all.slice(0, 2), all.slice(2), production.slice(2), [2, 5, 6, 10], [0], [1]];
   const ids = slot === 3 ? production : slot === undefined ? groups[filter] : [slot];
   const id = ids[index];
   const title = work[id][en ? 1 : 0];
@@ -52,10 +53,10 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
     <Container as="section" id="portfolio" className="py-section">
       <h2 className="font-display text-display-2 text-bone">{slot===3 ? "Adrian · AC Production" : slot===5 ? (en?"Social media":"Gestion des réseaux sociaux") : slot===6 ? (en?"Campaign video":"Vidéo de campagne") : "Portfolio"}</h2>
       <div className={slot===undefined?"my-7 flex flex-wrap gap-2":"hidden"}>
-        {(en ? ["All","Images","Videos","Real estate"] : ["Tout","Images","Vidéos","Immobilier"]).map((label,i) =>
-          <button className={button} key={label} aria-pressed={filter===i} onClick={()=>{setPlaying(null);select(i);set(0)}}>{label}</button>)}
+        {(en ? ["All","Images","Videos","Real estate","Immigration","Automotive","Construction"] : ["Tout","Images","Vidéos","Immobilier","Immigration","Automobile","Construction"]).map((label,i) =>
+          <button className={button} key={label} aria-pressed={filter===i} onClick={()=>{setPlaying(null);select(i);set(0)}}>{label} · {groups[i].length}</button>)}
       </div>
-      <div className="mt-6 grid overflow-hidden rounded-frame border border-line bg-ink-raised lg:grid-cols-2"
+      <div ref={viewer} tabIndex={-1} className="mt-6 scroll-mt-24 grid overflow-hidden rounded-frame border border-line bg-ink-raised lg:grid-cols-2"
         onTouchStart={e=>{start.current=e.touches[0].clientX}}
         onTouchEnd={e=>{if(start.current!==null){const d=e.changedTouches[0].clientX-start.current;if(Math.abs(d)>65)move(d<0?1:-1)}start.current=null}}>
         <style>{`@media (prefers-reduced-motion: no-preference) {
@@ -111,6 +112,45 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
           </label>
         </div>
       </div>
+      {ids.length > 1 && (
+        <div className="mt-8">
+          <h3 className="mb-4 font-display text-2xl text-bone">
+            {en ? "Choose a project" : "Choisir une réalisation"}
+          </h3>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+            {ids.map((project, position) => (
+              <button
+                key={project}
+                aria-pressed={position === index}
+                className="group overflow-hidden rounded-2xl border border-line bg-ink-raised text-left hover:border-[#aab4ff] aria-pressed:border-[#aab4ff] aria-pressed:bg-[#4f63ff]/15"
+                onClick={() => {
+                  setPlaying(null);
+                  set(position);
+                  setPaused(true);
+                  viewer.current?.focus({ preventScroll: true });
+                  viewer.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+                }}
+              >
+                {files[project] && (
+                  <span className="relative block aspect-video bg-black">
+                    {project < 2 ? (
+                      <Image unoptimized fill src={files[project]} alt="" className="object-contain" />
+                    ) : (
+                      <video aria-hidden="true" muted playsInline preload="metadata" src={files[project] + "#t=0.1"} className="pointer-events-none size-full object-contain" />
+                    )}
+                  </span>
+                )}
+                <span className="block p-4">
+                  <span className="mb-2 block text-xs text-[#aab4ff]">
+                    {project < 2 ? "Image" : en ? "Video" : "Vidéo"} {position + 1}
+                  </span>
+                  <span className="block text-sm font-semibold text-bone sm:text-base">{work[project][en ? 1 : 0]}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </Container>
   );
 }
