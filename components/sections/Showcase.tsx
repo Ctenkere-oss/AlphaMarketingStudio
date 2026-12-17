@@ -81,9 +81,9 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
   const [index, setIndex] = useState(0);
   const [files, setFiles] = useState<Record<number, string>>({});
   const [paused, setPaused] = useState(false);
-  const [watching, setWatching] = useState(false);
+  const player = useRef<HTMLVideoElement>(null);
 
-  const start = useRef<number | null>(null);
+
   const available = ids.filter(id => files[id]);
   const slides = available;
   const count = slides.length;
@@ -110,7 +110,7 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
         urls.push(url);
         next[ids[position]] = url;
       });
-      setWatching(false);
+
       setIndex(0);
       setFiles(next);
     }).catch(() => {
@@ -126,15 +126,43 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
 
 
   useEffect(() => {
-    if (count < 2 || paused || watching) return;
-    const timer = window.setTimeout(() => setIndex((index + 1) % count), 5000);
-    return () => window.clearTimeout(timer);
-  }, [count, index, paused, watching, files]);
+    const video = player.current;
+    if (!video || !count) return;
+    if (paused) {
+      video.pause();
+      return;
+    }
 
-  function move(direction: number) {
-    setWatching(false);
-    setIndex((index + direction + count) % count);
-  }
+    let frame = 0;
+    let finished = false;
+    function advance() {
+      if (finished || !video) return;
+      finished = true;
+      video.pause();
+      if (count > 1) {
+        setIndex((index + 1) % count);
+      } else {
+        video.currentTime = 0;
+        finished = false;
+        void video.play().catch(() => setPaused(true));
+      }
+    }
+    function checkTime() {
+      if (!video || finished) return;
+      if (video.currentTime >= 5 || video.ended) advance();
+      if (!finished) frame = requestAnimationFrame(checkTime);
+    }
+    void video.play().catch(error => {
+      if (error.name === "NotAllowedError") setPaused(true);
+    });
+    const enforceLimit = () => { if (video.currentTime >= 5) advance(); };
+    video.addEventListener("timeupdate", enforceLimit);
+    frame = requestAnimationFrame(checkTime);
+    return () => {
+      video.removeEventListener("timeupdate", enforceLimit);
+      cancelAnimationFrame(frame);
+    };
+  }, [count, index, paused, files]);
 
   async function preview(selection: FileList | null) {
     const entries = new Map<number, File>();
@@ -173,29 +201,25 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
         .studio-slide { animation: studioSlide 450ms ease-out; }
       }`}</style>
       <div className="mt-8 overflow-hidden rounded-frame border border-line bg-black"
-        onTouchStart={event => { start.current = event.touches[0].clientX; }}
-        onTouchEnd={event => {
-          if (start.current === null || count < 2) return;
-          const delta = event.changedTouches[0].clientX - start.current;
-          if (Math.abs(delta) > 65) move(delta < 0 ? 1 : -1);
-          start.current = null;
-        }}>
+      >
         <div key={id} className="studio-slide relative grid h-[min(68svh,680px)] place-items-center">
-          <video src={files[id]} aria-label={clips[id][en ? 2 : 1]} controls playsInline
-              autoPlay={!paused} muted preload="metadata" className="absolute size-full object-contain"
-              onPlay={event => { if (!event.currentTarget.muted) setWatching(true); }}
-              onVolumeChange={event => setWatching(!event.currentTarget.muted)}
-              onPointerDown={() => setWatching(true)}
-              onEnded={() => setWatching(false)} />
+          <video
+            ref={player}
+            src={files[id]}
+            aria-label={clips[id][en ? 2 : 1]}
+            playsInline muted disablePictureInPicture disableRemotePlayback
+            className="pointer-events-none absolute size-full object-contain"
+          />
+          <button
+            type="button"
+            className="absolute bottom-4 right-4 grid size-11 place-items-center rounded-full border border-white/30 bg-black/65 text-white hover:bg-black"
+            aria-label={paused ? (en ? "Resume" : "Reprendre") : "Pause"}
+            onClick={() => setPaused(value => !value)}
+          >
+            <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
+          </button>
         </div>
       </div>
-      {count > 1 && <div className="mt-5 flex justify-center gap-3">
-        <button className={control} aria-label={en ? "Previous" : "Précédent"} onClick={() => move(-1)}>←</button>
-        <button className={control} onClick={() => { setWatching(false); setPaused(!paused); }}>
-          {paused ? (en ? "Resume" : "Reprendre") : "Pause"}
-        </button>
-        <button className={control} aria-label={en ? "Next" : "Suivant"} onClick={() => move(1)}>→</button>
-      </div>}
       </>}
       {slot === undefined && <details open={!count} className="mt-6 text-sm text-mist">
         <summary className="cursor-pointer">{en ? "Preview local videos" : "Aperçu des vidéos locales"}</summary>
