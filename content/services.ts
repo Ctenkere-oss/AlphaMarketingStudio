@@ -130,7 +130,7 @@ export const services: Service[] = [
     tier: "appui",
     nav: "Création de site web",
     h1: `Création de site web pour PME à ${site.pricing.website.label}`,
-    metaTitle: "Site web pour PME à Montréal : 499 $, prêt en 5 jours",
+    metaTitle: "Création de sites web à Montréal pour PME | 499 $",
     metaDescription:
       "Site web pour PME à Montréal : 499 $ forfaitaire, prêt 5 jours ouvrables après vos réponses, entretien dès 99 $/mois. Ce qui est inclus, ce qui ne l'est pas.",
     promise:
