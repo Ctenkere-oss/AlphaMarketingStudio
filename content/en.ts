@@ -447,7 +447,7 @@ export const servicesEn: ServiceEn[] = [
     tier: "appui",
     nav: "Website design",
     h1: `Small business websites for ${price(web)}`,
-    metaTitle: `Small business website in Montréal: ${price(web)}, ready in ${jours} days`,
+    metaTitle: `Montréal web design for small businesses | ${price(web)}`,
     metaDescription: `Small business website in Montréal: ${price(web)} flat, ready ${jours} business days after your answers, maintenance from ${price(entretien)}/month. What's included and what isn't.`,
     promise:
       "A site that loads fast, reads well on a phone and makes people want to call. You see a first version before you pay anything.",
