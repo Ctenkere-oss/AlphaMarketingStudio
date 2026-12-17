@@ -13,6 +13,7 @@ export type Langue = "fr" | "en";
 /** Page française → page anglaise. */
 export const pagesAnglaises: Record<string, string> = {
   "/": "/en",
+  "/portfolio": "/en/portfolio",
   "/services": "/en/services",
   "/services/publicite-meta": "/en/services/meta-ads",
   "/services/creation-site-web": "/en/services/website-design",
