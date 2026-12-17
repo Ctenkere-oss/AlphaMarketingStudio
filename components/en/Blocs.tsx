@@ -1,3 +1,4 @@
+import { Showcase } from "@/components/sections/Showcase";
 import { ServiceMark } from "@/components/sections/ServiceBlock";
 import Link from "next/link";
 import { Accordion } from "@/components/ui/Accordion";
@@ -391,6 +392,7 @@ export function CaseStudyEn() {
                 </div>
               ))}
             </dl>
+            <Showcase en slot={6} />
             <p className="mt-4 text-small text-mute">{c.budget}</p>
 
             <p className="mt-shelf max-w-read border-l-2 border-line-strong pl-5 text-small text-mute">{c.contenu}</p>
