@@ -35,25 +35,95 @@ function introduction(slot: number | undefined, en: boolean) {
     : "Découvrez une sélection de publicités vidéo, de capsules pour les réseaux sociaux et de visites immobilières réalisées pour des entreprises du Grand Montréal.";
 }
 
+const libraryName = "ams-preview-videos";
+
+function openLibrary(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(libraryName, 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("clips");
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function updateLibrary(entries: Map<number, File> | null) {
+  const db = await openLibrary();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction("clips", "readwrite");
+      const store = tx.objectStore("clips");
+      tx.oncomplete = () => resolve();
+      tx.onabort = () => reject(tx.error);
+      if (entries) entries.forEach((file, key) => store.put(file, key));
+      else store.clear();
+    });
+  } finally {
+    db.close();
+  }
+}
+
+async function readLibrary(ids: number[]) {
+  const db = await openLibrary();
+  try {
+    const store = db.transaction("clips").objectStore("clips");
+    return await Promise.all(ids.map(key => new Promise<File | undefined>((resolve, reject) => {
+      const request = store.get(key);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    })));
+  } finally {
+    db.close();
+  }
+}
+
 export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) {
   const ids = slot === undefined ? portfolio : galleries[slot];
   const [index, setIndex] = useState(0);
   const [files, setFiles] = useState<Record<number, string>>({});
   const [paused, setPaused] = useState(false);
   const [watching, setWatching] = useState(false);
-  const urls = useRef<string[]>([]);
+
   const start = useRef<number | null>(null);
   const available = ids.filter(id => files[id]);
-  const slides = available.length ? available : ids;
+  const slides = available;
   const count = slides.length;
   const id = slides[index];
   const heading = slot === 3 ? "AC Productions" : "Portfolio";
   const intro = introduction(slot, en);
 
+  const [revision, refresh] = useState(0);
+  const [notice, setNotice] = useState("");
   useEffect(() => {
-    const saved = urls.current;
-    return () => saved.forEach(url => URL.revokeObjectURL(url));
-  }, []);
+    let active = true;
+    const urls: string[] = [];
+    const sync = () => refresh(value => value + 1);
+    window.addEventListener("storage", syncPreview);
+    function syncPreview(event: StorageEvent) {
+      if (event.key === libraryName) sync();
+    }
+    readLibrary(ids).then(saved => {
+      if (!active) return;
+      const next: Record<number, string> = {};
+      saved.forEach((file, position) => {
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        urls.push(url);
+        next[ids[position]] = url;
+      });
+      setWatching(false);
+      setIndex(0);
+      setFiles(next);
+    }).catch(() => {
+      if (active) setNotice(en ? "Local storage unavailable." : "Stockage local indisponible.");
+    });
+    return () => {
+      active = false;
+      window.removeEventListener("storage", syncPreview);
+      urls.forEach(url => URL.revokeObjectURL(url));
+    };
+  }, [ids, revision, en]);
+
+
 
   useEffect(() => {
     if (count < 2 || paused || watching) return;
@@ -66,26 +136,38 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
     setIndex((index + direction + count) % count);
   }
 
-  function preview(selection: FileList | null) {
-    const next = { ...files };
-    for (const file of Array.from(selection ?? [])) {
-      const name = file.name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
-      const match = ids.find(candidate => name.includes(clips[candidate][0]));
-      if (match === undefined) continue;
-      const url = URL.createObjectURL(file);
-      urls.current.push(url);
-      next[match] = url;
+  async function preview(selection: FileList | null) {
+    const entries = new Map<number, File>();
+    if (selection) {
+      for (const file of Array.from(selection)) {
+        const name = file.name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+        const key = clips.findIndex(clip => name.includes(clip[0]));
+        if (key >= 0) entries.set(key, file);
+      }
+      if (!entries.size) {
+        setNotice(en ? "No matching videos." : "Aucune vidéo reconnue.");
+        return;
+      }
     }
-    setWatching(false);
-    setIndex(0);
-    setFiles(next);
+    try {
+      setNotice(en ? "Saving…" : "Enregistrement…");
+      await updateLibrary(selection ? entries : null);
+      refresh(value => value + 1);
+      localStorage.setItem(libraryName, String(Date.now()));
+      setNotice(en ? "Local preview updated." : "Aperçu local mis à jour.");
+    } catch {
+      setNotice(en ? "Unable to save. Check free space." : "Échec de l’enregistrement. Vérifiez l’espace disponible.");
+    }
   }
+
+  if (!available.length && slot !== undefined) return null;
 
   return (
     <Container as="section" id="portfolio" className="py-section">
       {slot === undefined && <h1 className="font-display text-display-2 text-bone">{heading}</h1>}
       {slot === 3 && <h2 className="font-display text-title text-bone">{heading}</h2>}
       <p className="mt-4 max-w-read text-lead text-mist">{intro}</p>
+      {count > 0 && <>
       <style>{`@media (prefers-reduced-motion: no-preference) {
         @keyframes studioSlide { from { opacity: 0; transform: translateX(18px); } }
         .studio-slide { animation: studioSlide 450ms ease-out; }
@@ -99,18 +181,12 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
           start.current = null;
         }}>
         <div key={id} className="studio-slide relative grid h-[min(68svh,680px)] place-items-center">
-          {files[id] ? (
-            <video src={files[id]} aria-label={clips[id][en ? 2 : 1]} controls playsInline
+          <video src={files[id]} aria-label={clips[id][en ? 2 : 1]} controls playsInline
               autoPlay={!paused} muted preload="metadata" className="absolute size-full object-contain"
               onPlay={event => { if (!event.currentTarget.muted) setWatching(true); }}
               onVolumeChange={event => setWatching(!event.currentTarget.muted)}
               onPointerDown={() => setWatching(true)}
               onEnded={() => setWatching(false)} />
-          ) : (
-            <div className="grid size-full place-items-center" style={{background: "radial-gradient(ellipse at " + (15 + id * 7) + "% 38%, #3846a0, #101229 55%, #07070b)"}}>
-              <span className="text-sm text-white/80">{en ? "Video preview pending" : "Aperçu vidéo à venir"}</span>
-            </div>
-          )}
         </div>
       </div>
       {count > 1 && <div className="mt-5 flex justify-center gap-3">
@@ -120,13 +196,17 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
         </button>
         <button className={control} aria-label={en ? "Next" : "Suivant"} onClick={() => move(1)}>→</button>
       </div>}
-      <details className="mt-6 text-sm text-mist">
+      </>}
+      {slot === undefined && <details open={!count} className="mt-6 text-sm text-mist">
         <summary className="cursor-pointer">{en ? "Preview local videos" : "Aperçu des vidéos locales"}</summary>
+        <p>{en ? "Select all ten originals once. Videos are stored in this browser for both languages and all service pages." : "Sélectionnez les dix originaux une fois. Les vidéos sont enregistrées dans ce navigateur pour les deux langues et toutes les pages de services."}</p>
         <input className="mt-3 max-w-full" type="file" multiple accept="video/*" onChange={event => {
           preview(event.target.files);
           event.target.value = "";
         }} />
-      </details>
+        <p role="status">{notice}</p>
+        {count > 0 && <button className={control} onClick={() => preview(null)}>{en ? "Clear local preview" : "Effacer l’aperçu local"}</button>}
+      </details>}
     </Container>
   );
 }
