@@ -221,7 +221,7 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
         </div>
       </div>
       </>}
-      {slot === undefined && <details open={!count} className="mt-6 text-sm text-mist">
+      {slot === undefined && <details open className="mt-6 text-sm text-mist">
         <summary className="cursor-pointer">{en ? "Preview local videos" : "Aperçu des vidéos locales"}</summary>
         <p>{en ? "Select all ten originals once. Videos are stored in this browser for both languages and all service pages." : "Sélectionnez les dix originaux une fois. Les vidéos sont enregistrées dans ce navigateur pour les deux langues et toutes les pages de services."}</p>
         <input className="mt-3 max-w-full" type="file" multiple accept="video/*" onChange={event => {
@@ -230,7 +230,7 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
         }} />
         <p role="status">{notice}</p>
         {count > 0 && <button className={control} onClick={() => preview(null)}>{en ? "Clear local preview" : "Effacer l’aperçu local"}</button>}
-      </details>}
+      <ClipExport /></details>}
     </Container>
   );
 }
@@ -240,4 +240,88 @@ export function Steps({ en = false }) {
     {(en?["Set goals","Create","Launch","Measure"]:["Cadrer","Créer","Diffuser","Mesurer"]).map((s,i)=>
       <li key={s} className="group rounded-2xl border border-line p-4"><ServiceMark name={["alfa","video","meta","web"][i]}/><p><span className="mr-2 text-[#aab4ff]">0{i+1}</span>{s}</p></li>)}
   </ol>;
+}
+
+// Temporary local preview export. Only silent re-encoded frames can leave this player.
+function ClipExport() {
+  const [status, setStatus] = useState("");
+  const [exports, setExports] = useState<{name:string; url:string; data:string}[]>([]);
+  const [busy, setBusy] = useState(false);
+
+  async function encode() {
+    setBusy(true);
+    try {
+      const files = await readLibrary(clips.map((_, i) => i));
+      for (let i = exports.length; i < files.length; i++) {
+        const file = files[i];
+        if (!file) throw Error("Missing source " + i);
+        setStatus("Encoding " + (i + 1));
+        const video = document.createElement("video");
+        video.muted = true;
+        video.playsInline = true;
+        video.src = URL.createObjectURL(file);
+        await new Promise<void>((resolve,reject) => {
+          video.onloadeddata = () => resolve();
+          video.onerror = () => reject(Error("Cannot read " + i));
+        });
+        const canvas = document.createElement("canvas");
+        canvas.width = 504;
+        canvas.height = 896;
+        const ctx = canvas.getContext("2d")!;
+        const chunks: Blob[] = [];
+        const stream = canvas.captureStream(25);
+        const recorder = new MediaRecorder(stream, {
+          mimeType: "video/mp4;codecs=avc1.42E01F",
+          videoBitsPerSecond: 950000
+        });
+        const result = new Promise<Blob>((resolve, reject) => {
+          recorder.ondataavailable = e => chunks.push(e.data);
+          recorder.onstop = () => resolve(new Blob(chunks, {type:"video/mp4"}));
+          recorder.onerror = () => reject(Error("Encoding failed"));
+        });
+        const draw = () => {
+          if (video.currentTime < 4.98) ctx.drawImage(video,0,0,504,896);
+          if (recorder.state === "recording") video.requestVideoFrameCallback(draw);
+        };
+        await video.play();
+        recorder.start();
+        draw();
+        await new Promise(resolve => setTimeout(resolve, 4970));
+        recorder.stop();
+        video.pause();
+        stream.getTracks().forEach(track => track.stop());
+        URL.revokeObjectURL(video.src);
+        const blob = await result;
+        const url = URL.createObjectURL(blob);
+        const check = document.createElement("video");
+        await new Promise<void>((resolve,reject) => {
+          check.onloadedmetadata = () => resolve();
+          check.onerror = () => reject(Error("Invalid output"));
+          check.src = url;
+        });
+        if (!(check.duration > 4.6 && check.duration <= 5.08)) throw Error("Duration " + check.duration);
+        const name = "ams-clip-" + i + ".mp4";
+        const data = await new Promise<string>(resolve => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.readAsDataURL(blob);
+        });
+        setExports(prev => [...prev, {name, url, data}]);
+        setStatus(name + " " + check.duration.toFixed(3) + " s");
+      }
+      setStatus("Ready");
+    } catch (error) {
+      setStatus(String(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+  return <div>
+    <button type="button" disabled={busy} onClick={encode}>Prepare silent previews</button>
+    <p role="status">{status}</p>
+    {exports.map(({name,url,data}) => <div key={name}>
+      <a href={url} download={name}>{name}</a>
+      <button type="button" onClick={() => navigator.clipboard.writeText(data)}>Copy {name}</button>
+    </div>)}
+  </div>;
 }
