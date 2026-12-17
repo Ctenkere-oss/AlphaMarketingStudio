@@ -1,3 +1,4 @@
+import { Showcase } from "@/components/sections/Showcase";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { barryAvocat } from "@/content/realisations";
@@ -52,6 +53,7 @@ export function CaseStudySection() {
                 </div>
               ))}
             </dl>
+            <Showcase slot={6} />
             <p className="mt-4 text-small text-mute">{caseStudy.budget}</p>
 
             <p className="mt-shelf max-w-read border-l-2 border-line-strong pl-5 text-small text-mute">
