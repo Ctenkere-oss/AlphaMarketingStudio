@@ -18,13 +18,14 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
  * le serveur affiche, et il doit être le même des deux côtés.
  */
 const groupes: Record<string, number[]> = {
-  adrian: [11, 13, 12, 6],
-  barry: [4, 10, 1, 3],
+  adrian: [11, 13, 12, 1],
+  barry: [4, 10, 3],
+  immobilier: [6],
   rama: [8],
 };
 const premier = 11;
 const groupeDe = (id: number) => Object.keys(groupes).find((g) => groupes[g].includes(id));
-const ordreDeSecours = [11, 4, 8, 13, 10, 12, 1, 6, 3];
+const ordreDeSecours = [11, 4, 8, 13, 10, 12, 6, 1, 3];
 
 function melanger(): number[] {
   const reste = Object.values(groupes).flat().filter((id) => id !== premier);
@@ -50,39 +51,65 @@ function suivre(rappel: () => void) {
 export function HeroVisuel() {
   const [extraits] = useState(melanger);
   const [i, setI] = useState(0);
-  const video = useRef<HTMLVideoElement>(null);
-  const reduit = useSyncExternalStore(suivre, () => window.matchMedia(requete).matches, () => false);
+  const cadre = useRef<HTMLDivElement>(null);
+  const [fondu, setFondu] = useState(false);
+  const prochain = (i + 1) % extraits.length;
+  const reduit = useSyncExternalStore(suivre, () => window.matchMedia(requete).matches, () => true);
 
   useEffect(() => {
-    const v = video.current;
-    if (!v) return;
+    const videos = cadre.current?.querySelectorAll("video");
+    if (!videos?.length) return;
+    const [actuel, suivant] = videos;
     if (reduit) {
-      v.pause();
+      actuel.pause();
       return;
     }
-    const suivant = () => setI((n) => (n + 1) % extraits.length);
-    v.addEventListener("ended", suivant);
-    void v.play().catch(() => {});
-    return () => v.removeEventListener("ended", suivant);
-  }, [i, reduit, extraits.length]);
+    let annule = false;
+    let delai: number | undefined;
+    const avancer = () => {
+      void suivant.play().then(() => {
+        if (annule) return;
+        setFondu(true);
+        delai = window.setTimeout(() => {
+          setI(prochain);
+          setFondu(false);
+        }, 360);
+      }).catch(() => {
+        if (!annule) void actuel.play().catch(() => {});
+      });
+    };
+    actuel.addEventListener("ended", avancer);
+    if (actuel.ended) avancer();
+    else void actuel.play().catch(() => {});
+    return () => {
+      annule = true;
+      window.clearTimeout(delai);
+      actuel.removeEventListener("ended", avancer);
+    };
+  }, [prochain, reduit]);
 
   return (
     <div aria-hidden="true" className="hero-visuel relative mx-auto w-[min(64vw,17.5rem)] lg:w-[min(100%,19rem)]">
       <div className="absolute -inset-10 -z-10 rounded-full bg-indigo/25 blur-3xl" />
       <div className="overflow-hidden rounded-[2.25rem] border border-white/15 bg-black p-2 shadow-[0_30px_80px_-20px_rgba(79,99,255,0.45)]">
-        <div className="relative aspect-[9/16] overflow-hidden rounded-[1.75rem] bg-ink-raised">
-          <video
-            key={extraits[i]}
-            ref={video}
-            src={`/media/ams-clip-${extraits[i]}.mp4`}
-            muted
-            playsInline
-            preload="metadata"
-            disablePictureInPicture
-            disableRemotePlayback
-            tabIndex={-1}
-            className="hero-extrait absolute inset-0 size-full object-cover"
-          />
+        <div ref={cadre} className="relative aspect-[9/16] overflow-hidden rounded-[1.75rem] bg-ink-raised">
+          {(reduit ? [i] : [i, prochain]).map((index) => (
+            <video
+              key={extraits[index]}
+              src={`/media/ams-clip-${extraits[index]}.mp4`}
+              muted
+              playsInline
+              preload={reduit ? "metadata" : "auto"}
+              disablePictureInPicture
+              disableRemotePlayback
+              tabIndex={-1}
+              className="absolute inset-0 size-full object-cover"
+              style={{
+                opacity: index === i || fondu ? 1 : 0,
+                transition: index === i ? "none" : "opacity 340ms ease-in-out",
+              }}
+            />
+          ))}
         </div>
       </div>
     </div>
