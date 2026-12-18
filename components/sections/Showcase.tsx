@@ -48,12 +48,11 @@ function watchMotion(callback: () => void) {
 export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) {
   const ids = slot === undefined ? portfolio : galleries[slot];
   const [index, setIndex] = useState(0);
-  // null : lecture automatique, sauf si l'appareil demande moins d'animations.
-  const [choice, setPaused] = useState<boolean | null>(null);
+  // Lecture continue, sans pause ; seul un appareil réglé pour réduire les animations l'arrête.
   const reduced = useSyncExternalStore(watchMotion, () => window.matchMedia(motionQuery).matches, () => false);
-  const paused = choice ?? reduced;
   const [failed, setFailed] = useState<number[]>([]);
   const player = useRef<HTMLVideoElement>(null);
+  const touch = useRef<number | null>(null);
 
   const slides = ids.filter(clip => !failed.includes(clip));
   const count = slides.length;
@@ -61,11 +60,12 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
   const id = slides[current];
   const heading = slot === 3 ? "AC Productions" : "Portfolio";
   const intro = introduction(slot, en);
+  const go = (step: number) => setIndex(value => (((value % count) + step) % count + count) % count);
 
   useEffect(() => {
     const video = player.current;
     if (!video || !count) return;
-    if (paused) {
+    if (reduced) {
       video.pause();
       return;
     }
@@ -80,20 +80,18 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
       } else {
         video.currentTime = 0;
         finished = false;
-        void video.play().catch(() => setPaused(true));
+        void video.play().catch(() => {});
       }
     }
     const check = () => { if (video.currentTime >= limit) advance(); };
     video.addEventListener("timeupdate", check);
     video.addEventListener("ended", advance);
-    void video.play().catch(error => {
-      if (error.name === "NotAllowedError") setPaused(true);
-    });
+    void video.play().catch(() => {});
     return () => {
       video.removeEventListener("timeupdate", check);
       video.removeEventListener("ended", advance);
     };
-  }, [count, id, paused]);
+  }, [count, id, reduced]);
 
   if (!count) return null;
 
@@ -106,7 +104,16 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
         @keyframes studioSlide { from { opacity: 0; transform: translateX(18px); } }
         .studio-slide { animation: studioSlide 450ms ease-out; }
       }`}</style>
-      <div className="mt-8 overflow-hidden rounded-frame border border-line bg-black">
+      <div
+        className="relative mt-8 overflow-hidden rounded-frame border border-line bg-black"
+        onTouchStart={event => { touch.current = event.touches[0].clientX; }}
+        onTouchEnd={event => {
+          if (touch.current === null || count < 2) return;
+          const distance = event.changedTouches[0].clientX - touch.current;
+          touch.current = null;
+          if (Math.abs(distance) > 40) go(distance < 0 ? 1 : -1);
+        }}
+      >
         <div key={id} className="studio-slide relative grid h-[min(68svh,680px)] place-items-center">
           <video
             ref={player}
@@ -117,15 +124,20 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
             onError={() => setFailed(list => (list.includes(id) ? list : [...list, id]))}
             className="pointer-events-none absolute size-full object-contain"
           />
-          <button
-            type="button"
-            className="absolute bottom-4 right-4 grid size-11 place-items-center rounded-full border border-white/30 bg-black/65 text-white hover:bg-black"
-            aria-label={paused ? (en ? "Resume" : "Reprendre") : "Pause"}
-            onClick={() => setPaused(!paused)}
-          >
-            <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
-          </button>
         </div>
+        {count > 1 && ([-1, 1] as const).map(step => (
+          <button
+            key={step}
+            type="button"
+            className={`absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-black/65 text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${step < 0 ? "left-3" : "right-3"}`}
+            aria-label={step < 0 ? (en ? "Previous video" : "Vidéo précédente") : (en ? "Next video" : "Vidéo suivante")}
+            onClick={() => go(step)}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+              <path d={step < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
+            </svg>
+          </button>
+        ))}
       </div>
     </Container>
   );
