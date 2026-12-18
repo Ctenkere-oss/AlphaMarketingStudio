@@ -40,12 +40,10 @@ export default function BlogIndexPage() {
             ]}
           />
           <h1 className="max-w-3xl text-display-2 text-bone">
-            Ce que nous voyons passer dans les comptes que nous ouvrons
+            Marketing numérique pour les PME du Québec
           </h1>
           <p className="mt-6 max-w-2xl text-lead text-mist">
-            Des textes longs, écrits pour des propriétaires d&apos;entreprise, pas pour des
-            marketeux. Chiffres expliqués, calculs refaisables, et aucune conclusion que nous ne
-            donnerions pas au téléphone.
+            Quel budget prévoir pour une campagne Meta ? Que comprend un site web à 499 $ ? Nos guides expliquent les coûts et les choix à faire avant d’investir.
           </p>
         </Container>
       </div>

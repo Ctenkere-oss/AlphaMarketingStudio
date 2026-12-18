@@ -130,7 +130,7 @@ export const services: Service[] = [
     tier: "appui",
     nav: "Création de site web",
     h1: `Création de site web pour PME à ${site.pricing.website.label}`,
-    metaTitle: "Site web pour PME à Montréal : 499 $, prêt en 5 jours",
+    metaTitle: "Création de sites web à Montréal pour PME | 499 $",
     metaDescription:
       "Site web pour PME à Montréal : 499 $ forfaitaire, prêt 5 jours ouvrables après vos réponses, entretien dès 99 $/mois. Ce qui est inclus, ce qui ne l'est pas.",
     promise:
@@ -292,7 +292,7 @@ export const services: Service[] = [
     metaDescription:
       "Notre vidéaste partenaire tourne vos vidéos et vos photos sur place, puis nous les publions ou les mettons en publicité Meta. Forfaits à partir de 1 999 $.",
     promise:
-      "Notre vidéaste partenaire tourne vos vidéos et vos photos, puis nous les mettons au travail : sur vos réseaux, en publicité Meta, ou les deux.",
+      "Des vidéos tournées dans vos locaux et montées pour vos publicités Facebook et Instagram ou vos publications sur les réseaux sociaux.",
     forWhom:
       "PME qui n'ont pas de vidéos à publier ou à mettre en publicité, et qui veulent un seul mandat, du tournage jusqu'aux résultats.",
     deliverables: [
@@ -313,7 +313,7 @@ export const services: Service[] = [
     ],
     price: tarifsTournage.carte,
     intro: [
-      "Pas de contenu, pas de résultats. Notre vidéaste partenaire tourne vos vidéos et vos photos dans votre commerce ou votre bureau, puis nous les mettons au travail : publication sur vos réseaux, gestion complète de vos pages, campagne de publicité Meta, ou tout ça ensemble. Un seul mandat, une seule équipe.",
+      "Vous voulez présenter un service, montrer une réalisation ou obtenir des demandes de soumission ? Nous préparons le scénario avec vous. AC Productions filme sur place et réalise le montage. Selon votre forfait, nous publions les vidéos ou gérons leur diffusion dans vos campagnes Meta.",
     ],
     sections: [
       {
@@ -325,10 +325,10 @@ export const services: Service[] = [
           { term: "Tournage sur place", text: "vidéos et photos, dans votre commerce ou votre bureau." },
           { term: "Montage", text: "en format vertical, prêt pour Instagram, Facebook, TikTok et la publicité Meta." },
           {
-            term: "Mise au travail",
+            term: "Diffusion",
             text: "publication, gestion des pages ou lancement de la campagne, selon le forfait.",
           },
-          { term: "Suivi et rapport", text: "ce qui a été publié ou dépensé, et ce que ça a donné." },
+          { term: "Suivi et rapport", text: "contenus publiés, dépenses publicitaires et résultats obtenus." },
         ],
       },
     ],

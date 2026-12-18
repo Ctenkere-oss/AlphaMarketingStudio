@@ -1,3 +1,4 @@
+import { ServiceMark } from "@/components/sections/ServiceBlock";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/Section";
@@ -53,6 +54,7 @@ export function ServicesSection() {
         <div className="grid-12 gap-y-shelf p-8 sm:p-12 lg:p-16">
           <div className="col-span-12 lg:col-span-6">
             <div className="flex flex-wrap items-center gap-4">
+              <ServiceMark name="meta" />
               <h3 className="font-display text-display-2 text-bone">{mainService.nav}</h3>
               <span className="rounded-pill border border-indigo/45 bg-indigo/12 px-3 py-1.5 text-micro font-semibold text-link">
                 Produit principal
@@ -127,9 +129,10 @@ export function ServicesSection() {
             <Link
               href={`/services/${service.slug}`}
               className="group flex h-full flex-col justify-between rounded-card border border-line
-                         bg-ink-raised p-8"
+                         bg-ink-raised p-8 motion-safe:transition-colors hover:border-indigo/60"
             >
               <div>
+                <ServiceMark name={service.slug} />
                 <h3 className="font-display text-display-3 text-bone">{service.nav}</h3>
                 <p className="mt-5 text-mist">{service.promise}</p>
               </div>

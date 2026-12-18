@@ -1,3 +1,5 @@
+import { ServiceMark } from "@/components/sections/ServiceBlock";
+import { Showcase, Steps } from "@/components/sections/Showcase";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -85,6 +87,7 @@ export default async function ServiceChildPage({ params }: Props) {
               { name: service.nav, path: `/services/${service.slug}` },
             ]}
           />
+          <ServiceMark name={service.slug} />
           <h1 className="max-w-3xl text-display-2 text-bone">{service.h1}</h1>
           <p className="mt-6 max-w-2xl text-lead text-mist">{service.promise}</p>
         </Container>
@@ -131,6 +134,7 @@ export default async function ServiceChildPage({ params }: Props) {
             ))}
           </div>
 
+          {service.slug === "publicite-meta" && <Steps />}
           {service.slug === "publicite-meta" ? (
             <section
               aria-labelledby="realisation"
@@ -166,6 +170,11 @@ export default async function ServiceChildPage({ params }: Props) {
               </p>
             </section>
           ) : null}
+
+          {service.slug === "publicite-meta" && <Showcase slot={6} />}
+          {service.slug === "gestion-reseaux-sociaux" && <Showcase slot={5} />}
+          {service.slug === "tournage-video-marketing" && <Showcase slot={3} />}
+          <Link className="my-6 inline-block text-link underline" href="/portfolio">Voir tout le portfolio →</Link>
 
           {Tarifs ? <Tarifs /> : null}
 

@@ -1,3 +1,4 @@
+import { ServiceMark } from "@/components/sections/ServiceBlock";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
@@ -312,6 +313,7 @@ export function CarteAgent({
       className="group relative flex flex-col overflow-hidden rounded-frame border border-line bg-ink-raised p-7 transition-colors hover:border-indigo/45 has-[a:focus-visible]:border-link sm:p-9"
     >
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-accent/60" />
+      <ServiceMark name={agent.nom} />
       <h3 className="font-display text-[clamp(1.6rem,1.25rem+1.4vw,2.2rem)] leading-tight font-bold tracking-tight text-bone">
         <Link
           href={`/services/${agent.slug}`}

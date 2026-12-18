@@ -18,6 +18,7 @@ export function ServiceBlock({ service, featured }: { service: Service; featured
           : "scroll-mt-28 border-t border-line pt-10"
       }
     >
+      <ServiceMark name={service.slug} />
       {featured ? <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-accent" /> : null}
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-14">
@@ -110,5 +111,28 @@ export function ServiceBlock({ service, featured }: { service: Service; featured
         </div>
       </div>
     </article>
+  );
+}
+
+const marks = {
+  meta: "M4 10h7l9-5v14l-9-5H4z M7 14l2 6h3l-2-6 M16 8v8",
+  web: "M3 4h18v16H3z M3 9h18 M6 6.5h.1m3 0h.1 M7 13h5m-5 3h9",
+  social: "M3 4h18v13H11l-5 4v-4H3z M8 10h.1m4 0h.1m4 0h.1",
+  video: "M2 6h13v12H2z M15 10l7-4v12l-7-4z M7 10l3 2-3 2z",
+  local: "M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12z M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+  alfa: "M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12l9-9m-4 0v4h4",
+  flair: "M3 14v-3a9 9 0 0 1 18 0v5q0 5-8 5 M3 11h4v7H3z M17 11h4v7h-4z",
+};
+
+export function ServiceMark({ name }: { name: string }) {
+  const key = /alfa/i.test(name) ? "alfa" : /flair/i.test(name) ? "flair"
+    : /seo|local/i.test(name) ? "local" : /site|web/i.test(name) ? "web"
+    : /video|vidéo|tournage/i.test(name) ? "video" : /social|reseaux|réseaux/i.test(name) ? "social" : "meta";
+  return (
+    <span aria-hidden="true" className="mb-5 inline-grid size-16 place-items-center rounded-2xl border border-[#aab4ff]/20 bg-[#4f63ff]/15 text-[#aab4ff] motion-safe:transition-transform motion-safe:group-hover:-translate-y-1">
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d={marks[key]} />
+      </svg>
+    </span>
   );
 }

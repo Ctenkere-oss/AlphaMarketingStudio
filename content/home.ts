@@ -1,7 +1,7 @@
 export const hero = {
-  h1: "Des clients qui vous trouvent avant de trouver votre concurrent.",
+  h1: "Attirez des clients de votre région avec Facebook et Instagram.",
   lead:
-    "Nous gérons des campagnes de publicité Meta pour les PME du Grand Montréal — c'est le cœur du métier. Autour, tout ce qui les rend plus rentables : site web, réseaux sociaux, tournage vidéo, SEO local et agents IA.",
+    "Nous aidons les PME du Grand Montréal à obtenir des demandes de soumission grâce à la publicité Meta. Nous créons aussi des sites web et des vidéos, et automatisons le suivi des demandes.",
   ctaPrimary: { href: "/reservation", label: "Prendre un rendez-vous" },
   ctaSecondary: { href: "/services", label: "Voir les services" },
   assurances: [

@@ -109,9 +109,9 @@ export const footerEn = {
 // ---------------------------------------------------------------------------
 
 export const heroEn = {
-  h1: "Customers who find you before they find your competitor.",
+  h1: "Reach local customers with Facebook and Instagram ads.",
   lead:
-    "We run Meta ad campaigns for small and mid-sized businesses in Greater Montréal — that's the core of what we do. Around it, everything that makes those campaigns more profitable: websites, social media, video production, local SEO and AI agents.",
+    "We help Greater Montréal businesses generate leads with Facebook and Instagram ads. We also build websites, produce videos and automate follow-up so your team can respond faster.",
   ctaPrimary: { href: "/en/book", label: "Book a call" },
   ctaSecondary: { href: "/en/services", label: "See our services" },
   assurances: ["Reply within 2 business days", "No commitment", "Clear monthly report"],
@@ -447,7 +447,7 @@ export const servicesEn: ServiceEn[] = [
     tier: "appui",
     nav: "Website design",
     h1: `Small business websites for ${price(web)}`,
-    metaTitle: `Small business website in Montréal: ${price(web)}, ready in ${jours} days`,
+    metaTitle: `Montréal web design for small businesses | ${price(web)}`,
     metaDescription: `Small business website in Montréal: ${price(web)} flat, ready ${jours} business days after your answers, maintenance from ${price(entretien)}/month. What's included and what isn't.`,
     promise:
       "A site that loads fast, reads well on a phone and makes people want to call. You see a first version before you pay anything.",
@@ -608,7 +608,7 @@ export const servicesEn: ServiceEn[] = [
     metaTitle: "Video production + marketing for Greater Montréal businesses",
     metaDescription: `Our partner videographer shoots your videos and photos on site in Greater Montréal, then we post them or turn them into Meta ads. Packages from ${price(tarifsTournage.grille.lignes[1].prix[0])}.`,
     promise:
-      "Our partner videographer shoots your videos and photos, then we put them to work: on your social accounts, in Meta ads, or both.",
+      "On-site video production for Facebook and Instagram ads and organic social media posts.",
     forWhom:
       "Businesses with no videos to post or advertise, who want a single mandate, from the shoot to the results.",
     deliverables: [
@@ -629,7 +629,7 @@ export const servicesEn: ServiceEn[] = [
     ],
     price: `From ${price(tarifsTournage.grille.lignes[1].prix[0])}.`,
     intro: [
-      "No content, no results. Our partner videographer shoots your videos and photos in your shop or office, then we put them to work: posting on your social accounts, full page management, a Meta ad campaign, or all of it together. One mandate, one team.",
+      "Want to introduce a service, show a completed project or bring in quote requests? We plan the script with you. AC Productions handles filming and editing. Depending on your package, we publish the videos on your social channels or run them as Meta ads.",
     ],
     sections: [
       {
@@ -640,8 +640,8 @@ export const servicesEn: ServiceEn[] = [
           { term: "Content planning", text: "angles, messages and shooting locations." },
           { term: "On-site shoot", text: "videos and photos, in your shop or office." },
           { term: "Editing", text: "in vertical format, ready for Instagram, Facebook, TikTok and Meta ads." },
-          { term: "Putting it to work", text: "posting, page management or launching the campaign, depending on the package." },
-          { term: "Follow-up and report", text: "what was posted or spent, and what it produced." },
+          { term: "Distribution", text: "posting, page management or launching the campaign, depending on the package." },
+          { term: "Follow-up and report", text: "published content, ad spend and campaign results." },
         ],
       },
     ],
