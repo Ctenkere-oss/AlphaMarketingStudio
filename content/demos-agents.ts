@@ -57,12 +57,13 @@ export const demoAlfa = {
   etapes: [
     { cle: "recherche", titre: "Recherche", icone: "loupe" },
     { cle: "verification", titre: "Vérification", icone: "bouclier" },
+    { cle: "note", titre: "Note", icone: "etoile" },
     { cle: "courriel", titre: "Courriel", icone: "enveloppe" },
     { cle: "livraison", titre: "Coordonnées", icone: "fiche" },
     { cle: "appel", titre: "Votre équipe", icone: "telephone" },
   ] satisfies EtapeAlfa[],
   recherche: {
-    requete: "Studios de Pilates · Montréal",
+    requete: "Vos niches : studios de Pilates et de yoga · Montréal",
     resultats: ["Studio Pilates Lumière", "Pilates Atelier Centre", "Corps & Souffle Studio", "Studio Équilibre Est"],
     trouve: 0,
     note: "Fiches d'entreprise Google et sites publics",
@@ -73,6 +74,14 @@ export const demoAlfa = {
     "Absent de votre liste d'exclusion",
     "Correspond à votre cible",
   ],
+  note: {
+    titre: "Classés du plus qualifié au moins qualifié",
+    lignes: [
+      { entreprise: "Studio Pilates Lumière", note: "9/10", commentaire: "Niche exacte, deux succursales à Montréal" },
+      { entreprise: "Corps & Souffle Studio", note: "7/10", commentaire: "Bonne niche, une seule petite salle" },
+      { entreprise: "Studio Équilibre Est", note: "5/10", commentaire: "Niche voisine, surtout des cours en ligne" },
+    ],
+  },
   courriel: {
     de: "vous@votreentreprise.ca",
     a: "info@studio-lumiere.exemple",
@@ -85,6 +94,7 @@ export const demoAlfa = {
     entreprise: "Studio Pilates Lumière",
     telephone: "514 555-0188",
     source: "Numéro publié sur son site, vérifié aujourd'hui",
+    note: "Note 9/10 · Niche exacte, deux succursales à Montréal",
   },
   appel: {
     titre: "Votre équipe appelle",

@@ -137,6 +137,7 @@ const icones: Record<string, string> = {
   bouclier: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4",
   enveloppe: "M3 6h18v12H3z M3 7l9 7 9-7",
   fiche: "M5 4h14v16H5z M9 9h6 M9 13h6 M9 17h3",
+  etoile: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",
   telephone: "M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z",
 };
 
@@ -197,6 +198,30 @@ function PanneauAlfa({ cle }: { cle: string }) {
         </ul>
       </div>
     );
+  if (cle === "note")
+    return (
+      <div>
+        <p className="text-micro font-semibold text-mute">{d.note.titre}</p>
+        <ul className="mt-3 space-y-2">
+          {d.note.lignes.map((l, n) => (
+            <li
+              key={l.entreprise}
+              style={{ animationDelay: `${n * 180}ms` }}
+              className={cn(
+                "demo-bulle flex items-center gap-3 rounded-xl border px-3 py-2.5",
+                n === 0 ? "border-indigo/50 bg-indigo/12" : "border-line bg-white/4",
+              )}
+            >
+              <span className="w-11 shrink-0 font-display text-subtitle font-bold text-bone">{l.note}</span>
+              <span className="min-w-0">
+                <span className="block truncate text-small font-semibold text-bone">{l.entreprise}</span>
+                <span className="block text-micro text-mist">{l.commentaire}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
   if (cle === "courriel")
     return (
       <div className="demo-bulle rounded-xl border border-line bg-white/5 p-4 text-small">
@@ -221,7 +246,8 @@ function PanneauAlfa({ cle }: { cle: string }) {
         <p className="text-micro font-semibold text-emerald-300">{d.livraison.titre}</p>
         <p className="mt-2 font-display text-subtitle font-bold text-bone">{d.livraison.entreprise}</p>
         <p className="mt-1 font-display text-title font-bold text-bone">{d.livraison.telephone}</p>
-        <p className="mt-2 text-micro text-mute">{d.livraison.source}</p>
+        <p className="mt-2 text-micro text-mist">{d.livraison.note}</p>
+        <p className="mt-1 text-micro text-mute">{d.livraison.source}</p>
       </div>
     );
   return (
@@ -259,12 +285,12 @@ export function DemoAlfa() {
     <figure aria-label={demoAlfa.ariaLabel} className="demo-entree">
       <div className={cadre}>
         {/* Le parcours : cinq étapes, la progression se remplit. */}
-        <ol className="relative grid grid-cols-5 gap-1 border-b border-line bg-ink-panel/80 px-3 pt-4 pb-3" role="tablist" aria-label="Étapes du parcours">
-          <span aria-hidden="true" className="absolute top-[2.15rem] right-[10%] left-[10%] h-px bg-line" />
+        <ol className="relative grid grid-cols-6 gap-0.5 border-b border-line bg-ink-panel/80 px-3 pt-4 pb-3" role="tablist" aria-label="Étapes du parcours">
+          <span aria-hidden="true" className="absolute top-[2.15rem] h-px bg-line" style={{ left: `${50 / etapes.length}%`, right: `${50 / etapes.length}%` }} />
           <span
             aria-hidden="true"
-            className="absolute top-[2.15rem] left-[10%] h-px bg-accent motion-safe:transition-[width] motion-safe:duration-700"
-            style={{ width: `${(i / (etapes.length - 1)) * 80}%` }}
+            className="absolute top-[2.15rem] h-px bg-accent motion-safe:transition-[width] motion-safe:duration-700"
+            style={{ left: `${50 / etapes.length}%`, width: `${(i / (etapes.length - 1)) * (100 - 100 / etapes.length)}%` }}
           />
           {etapes.map((e, n) => (
             <li key={e.cle} className="relative flex justify-center">
@@ -286,7 +312,7 @@ export function DemoAlfa() {
                 >
                   <Icone nom={e.icone} className="size-4" />
                 </span>
-                <span className={cn("text-[0.68rem] leading-tight font-semibold", n === i ? "text-bone" : "text-mute")}>{e.titre}</span>
+                <span className={cn("text-[0.62rem] leading-tight font-semibold whitespace-nowrap", n === i ? "text-bone" : "text-mute max-sm:invisible")}>{e.titre}</span>
               </button>
             </li>
           ))}
