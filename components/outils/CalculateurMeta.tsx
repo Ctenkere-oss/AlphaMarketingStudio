@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 
 /*
  * Calculateur de budget Meta — méthode de l'article
- * « Combien coûte une campagne Meta Ads pour une PME au Québec » :
+ * « Combien coûte une campagne Meta Ads pour une entreprise au Québec » :
  * on part de ce que vaut un client pour trouver le coût par demande
  * acceptable, puis on le compare au coût par demande estimé.
  * Toutes les valeurs par défaut sont des exemples, modifiables.

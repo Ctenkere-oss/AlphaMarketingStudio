@@ -14,7 +14,7 @@ La réponse est précise, et elle tient en trois parties. Ce que vous obtenez. C
 
 ## Pourquoi cette offre existe
 
-Nous rencontrons régulièrement des PME qui n'ont aucun site. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort ce jour-là. Trois ans plus tard, leurs clients cherchent leur nom sur Google et tombent sur une page Facebook aux heures d'ouverture périmées.
+Nous rencontrons régulièrement des entreprises qui n'ont aucun site. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort ce jour-là. Trois ans plus tard, leurs clients cherchent leur nom sur Google et tombent sur une page Facebook aux heures d'ouverture périmées.
 
 Pour ces entreprises, le choix réel n'est pas entre un site à 499 $ et un site à 5 000 $. Il est entre un site à 499 $ et **rien du tout**. C'est le seul comparatif qui compte, et il rend la décision beaucoup plus simple.
 
@@ -93,7 +93,7 @@ Si l'un de ces éléments manque, on trouve une solution — mais chaque éléme
 
 ## Comment savoir si c'est pour vous
 
-Le forfait convient si vous êtes une PME de services, un professionnel ou un commerce, que vous n'avez pas de site ou que le vôtre est abandonné, et que vous avez besoin d'exister en ligne de façon crédible cette semaine.
+Le forfait convient si vous êtes une entreprise de services, un professionnel ou un commerce, que vous n'avez pas de site ou que le vôtre est abandonné, et que vous avez besoin d'exister en ligne de façon crédible cette semaine.
 
 Il ne convient pas si vous vendez en ligne, si vous avez besoin d'un système de réservation intégré, ou si votre positionnement exige une identité visuelle créée sur mesure. Dans ces cas, une agence traditionnelle fera mieux, et nous vous le dirons plutôt que de vous livrer un compromis que vous paierez quand même.
 

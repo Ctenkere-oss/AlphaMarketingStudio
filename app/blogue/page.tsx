@@ -10,9 +10,9 @@ import { NewsletterForm } from "@/components/ui/NewsletterForm";
 import { allArticles, formatDate } from "@/lib/blog";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Blogue — marketing numérique pour PME du Grand Montréal",
+  title: "Blogue — marketing numérique dans le Grand Montréal",
   description:
-    "Ce que nous voyons dans les comptes publicitaires et les sites que nous gérons : budgets, coûts réels, erreurs fréquentes. Écrit pour les propriétaires de PME.",
+    "Ce que nous voyons dans les comptes publicitaires et les sites que nous gérons : budgets, coûts réels, erreurs fréquentes. Écrit pour les propriétaires d'entreprise.",
   path: "/blogue",
 });
 
@@ -40,7 +40,7 @@ export default function BlogIndexPage() {
             ]}
           />
           <h1 className="max-w-3xl text-display-2 text-bone">
-            Marketing numérique pour les PME du Québec
+            Marketing numérique pour les entreprises du Québec
           </h1>
           <p className="mt-6 max-w-2xl text-lead text-mist">
             Quel budget prévoir pour une campagne Meta ? Que comprend un site web à 499 $ ? Nos guides expliquent les coûts et les choix à faire avant d’investir.

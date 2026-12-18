@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Alpha Marketing Studio",
     short_name: "Alpha Marketing",
-    description: "Studio d'acquisition numérique pour PME du Grand Montréal.",
+    description: "Studio d'acquisition numérique du Grand Montréal.",
     lang: "fr-CA",
     start_url: "/",
     display: "standalone",

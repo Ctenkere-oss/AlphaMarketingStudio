@@ -43,7 +43,7 @@ export default function CalculatorPageEn() {
         <div className="mt-16 max-w-2xl border-t border-line pt-10">
           <p className="text-mist">
             The method is explained in detail in our article{" "}
-            <TextLink href="/blogue/cout-campagne-meta-ads-pme-quebec">
+            <TextLink href="/blogue/cout-campagne-meta-ads-quebec">
               on what a Meta Ads campaign really costs (in French)
             </TextLink>
             .

@@ -43,8 +43,8 @@ export default function CalculateurPage() {
         <div className="mt-16 max-w-2xl border-t border-line pt-10">
           <p className="text-mist">
             La méthode est expliquée en détail dans notre article{" "}
-            <TextLink href="/blogue/cout-campagne-meta-ads-pme-quebec">
-              Combien coûte vraiment une campagne Meta Ads pour une PME au Québec
+            <TextLink href="/blogue/cout-campagne-meta-ads-quebec">
+              Combien coûte vraiment une campagne Meta Ads pour une entreprise au Québec
             </TextLink>
             .
           </p>

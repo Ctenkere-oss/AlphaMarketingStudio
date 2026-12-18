@@ -41,9 +41,9 @@ export const metadata: Metadata = {
   // Pas de `template` : chaque page écrit son titre en entier, calibré
   // entre 50 et 60 caractères. Un gabarit qui ajoute la marque produit
   // des titres tronqués par Google dès que la page en contient déjà une.
-  title: "Publicités Meta pour PME à Montréal | Alpha Marketing",
+  title: "Publicités Meta à Montréal | Alpha Marketing Studio",
   description:
-    "Studio d'acquisition numérique à Montréal : publicités Meta pour PME, sites web, réseaux sociaux, tournage vidéo et agents IA sur mesure.",
+    "Studio d'acquisition numérique à Montréal : publicités Meta, sites web, réseaux sociaux, tournage vidéo et agents IA sur mesure.",
   applicationName: site.name,
   authors: [{ name: site.founder.name }],
   creator: site.founder.name,
