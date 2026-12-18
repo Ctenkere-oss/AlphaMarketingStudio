@@ -1,5 +1,6 @@
 import { TextLink } from "@/components/ui/Button";
 import { GrilleTarifs } from "@/components/tarifs/GrilleTarifs";
+import { ForfaitsSiteWeb } from "@/components/tarifs/ForfaitsSiteWeb";
 import {
   NOTE_TAXES,
   prix,
@@ -163,4 +164,5 @@ export const tarifsParService: Record<string, () => React.ReactNode> = {
   "publicite-meta": TarifsMeta,
   "gestion-reseaux-sociaux": TarifsReseaux,
   "tournage-video-marketing": TarifsTournage,
+  "creation-site-web": () => <ForfaitsSiteWeb />,
 };

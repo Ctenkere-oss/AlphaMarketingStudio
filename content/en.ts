@@ -265,7 +265,7 @@ export const faqsEn: { question: string; answer: string[] }[] = [
   {
     question: "How much do your services cost?",
     answer: [
-      `Our prices are listed on each service page. Meta ad management starts at ${price(949)} a month, social media management at ${price(349)} a month, video production with marketing at ${price(1999)}, and a website is ${price(web)}. The FLAIR AI assistant is installed from ${price(949)}, and the ALFA prospecting agent starts at ${price(649)} a month.`,
+      `Our prices are listed on each service page. Meta ad management starts at ${price(949)} a month, social media management at ${price(349)} a month, video production with marketing at ${price(1999)}, and a website is ${price(web)}, or ${price(site.pricing.websiteGoogle.amount)} with your Google Business Profile and SEO. The FLAIR AI assistant is installed from ${price(949)}, and the ALFA prospecting agent starts at ${price(649)} a month.`,
       `${taxNote} The ad budget is never included: you pay it directly to Meta. Custom projects get a written quote before any commitment.`,
     ],
   },
@@ -342,7 +342,7 @@ export const agentsEn = {
 export const websiteOfferEn = {
   label: "The website offer",
   title: `A ${price(web)} website, ready ${jours} business days after your answers`,
-  body: `Three to six pages, written for you, built for phones first, with your Google profile set up. You see a first version before you pay anything.`,
+  body: `Three to six pages, written for you, built for phones first. Add your Google Business Profile and SEO for ${price(site.pricing.websiteGoogle.amount)}. You see a first version before you pay anything.`,
   cta: "See what's included",
   href: "/en/services/website-design",
   orderNote: "The order form is in French; we're happy to do it with you on a 15-minute call.",
@@ -456,7 +456,6 @@ export const servicesEn: ServiceEn[] = [
       "A 3 to 6 page site, written and built from your real information",
       "Copywriting based on your answers to our forms",
       "Designed for phones first, then tablets and desktops",
-      "Google Business Profile created or cleaned up, linked to the site",
       "A working contact form that lands in your inbox",
       "Launch, hosting and security certificate setup, access handed over",
     ],
@@ -472,7 +471,7 @@ export const servicesEn: ServiceEn[] = [
       "Hosting, domain name and any site-specific service fees, paid directly by you",
       "Writing dozens of SEO content pages — that's a separate mandate",
     ],
-    price: `${price(web)} flat. Maintenance from ${price(entretien)} a month (rate varies with certain criteria). Hosting and site-specific fees are yours.`,
+    price: `${price(web)} flat for the website alone, or ${price(site.pricing.websiteGoogle.amount)} with your Google Business Profile and SEO. Maintenance from ${price(entretien)} a month (rate varies with certain criteria). Hosting and site-specific fees are yours.`,
     intro: [
       `A ${price(web)} website for a business raises an eyebrow. That's normal: the same thing is commonly billed between $3,000 and $8,000 in Montréal. This page explains exactly what you get for that price, what you don't, and why the price is possible without a rushed result.`,
       "The offer exists because we meet too many businesses with no website at all. Not because they don't want one: because the first quote they got was $5,000 and the project died there. Meanwhile, their customers search their name on Google and land on an incomplete Facebook page.",
@@ -485,7 +484,6 @@ export const servicesEn: ServiceEn[] = [
           { term: "A first version before you pay", text: "You answer two short forms and we prepare a first version of your site. You decide once you see it." },
           { term: "The copy, written", text: "Your answers to the two forms are enough, or a 15-minute call if you'd rather talk. We write, you correct, we adjust once." },
           { term: "Phone first", text: "More than half of your visitors will be on mobile. The site is designed at 390 pixels wide, then widened." },
-          { term: "Your Google profile", text: "Created or cleaned up, right categories, current hours, linked to the site. It's often what pays off fastest." },
           { term: "A form that works", text: "Requests arrive in your inbox, tested before launch." },
           { term: "Access", text: "The domain and the site are in your name. If you leave, they leave with you." },
         ],

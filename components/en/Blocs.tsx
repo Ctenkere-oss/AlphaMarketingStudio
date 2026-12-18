@@ -6,6 +6,7 @@ import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/Section";
 import { GrilleTarifs } from "@/components/tarifs/GrilleTarifs";
+import { ForfaitsSiteWeb } from "@/components/tarifs/ForfaitsSiteWeb";
 import { barryAvocat } from "@/content/realisations";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
@@ -758,4 +759,5 @@ export const tarifsEnParService: Record<string, () => React.ReactNode> = {
   "meta-ads": TarifsMetaEn,
   "social-media-management": TarifsReseauxEn,
   "video-production": TarifsTournageEn,
+  "website-design": () => <ForfaitsSiteWeb langue="en" />,
 };

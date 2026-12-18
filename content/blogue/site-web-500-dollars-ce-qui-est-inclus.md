@@ -26,7 +26,7 @@ Pour ces entreprises, le choix réel n'est pas entre un site à 499 $ et un sit
 
 **Une conception pensée pour le téléphone d'abord.** Plus de la moitié de vos visiteurs seront sur mobile, souvent en réseau cellulaire. Le site est construit à 390 pixels de large, puis élargi vers la tablette et l'ordinateur — jamais l'inverse.
 
-**Votre fiche Google Entreprise.** Créée si elle n'existe pas, nettoyée si elle existe : bonne catégorie principale, services listés, zone desservie, heures exactes, photos, lien vers le nouveau site. Pour une entreprise locale, c'est souvent ce qui rapporte le plus vite de tout le projet.
+**En option, votre fiche Google.** Le forfait Site web + Google, à 749 $, ajoute la création ou la reprise de votre fiche d'établissement Google (bonne catégorie principale, services listés, zone desservie, heures exactes, photos, lien vers le nouveau site) et le référencement du site. Pour une entreprise locale, c'est souvent ce qui rapporte le plus vite.
 
 **Un formulaire de contact qui fonctionne.** Testé avant la mise en ligne, avec les demandes qui arrivent dans votre boîte courriel — pas dans un tableau de bord que vous n'ouvrirez jamais.
 
