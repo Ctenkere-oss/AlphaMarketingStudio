@@ -1,3 +1,4 @@
+import { DemoFlair } from "@/components/agents/Demos";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/jsonld";
@@ -61,6 +62,7 @@ export default function FlairPage() {
         titre={flair.h1}
         promesse={flair.promesse}
         actions={[CONSULTATION, FORFAITS]}
+        visuel={<DemoFlair />}
       />
 
       <Section className="pt-6 lg:pt-10">

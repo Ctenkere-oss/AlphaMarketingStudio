@@ -1,3 +1,4 @@
+import { DemoAlfa } from "@/components/agents/Demos";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/jsonld";
@@ -57,6 +58,7 @@ export default function AlfaPage() {
         titre={alfa.h1}
         promesse={alfa.promesse}
         actions={[{ href: "#forfaits", label: alfa.boutonHero }]}
+        visuel={<DemoAlfa />}
       />
 
       <Section className="pt-6 lg:pt-10">
