@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ServiceMark } from "./ServiceBlock";
 
@@ -26,7 +27,9 @@ const galleries: Record<number, number[]> = {
   5: [3],
   6: [4],
 };
-const portfolio = [4, 1, 5, 8, 3, 6, 0, 9, 7, 2];
+// La version sous-titrée d'Entrée express (10) remplace l'ancienne (0) dans le portfolio.
+const portfolio = [4, 1, 11, 5, 8, 13, 3, 6, 10, 9, 12, 7, 2];
+const siteAcProductions = "https://www.ac-production.com/";
 
 function introduction(slot: number | undefined, en: boolean) {
   if (slot === 6) return en ? "The video used in the Bill C-12 campaign" : "La publicité vidéo de la campagne sur la loi C-12";
@@ -143,6 +146,15 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
           </button>
         ))}
       </div>
+      {slot === 3 && (
+        <p className="mt-4">
+          <TextLink href={siteAcProductions} standalone>
+            {en ? "Visit the AC Productions website" : "Visiter le site d’AC Productions"}
+            <span aria-hidden="true">&nbsp;↗</span>
+            <span className="sr-only">{en ? " (opens in a new tab)" : " (s’ouvre dans un nouvel onglet)"}</span>
+          </TextLink>
+        </p>
+      )}
     </Container>
   );
 }
