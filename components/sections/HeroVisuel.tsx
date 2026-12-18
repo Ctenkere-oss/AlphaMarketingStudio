@@ -64,6 +64,8 @@ export function HeroVisuel() {
       actuel.pause();
       return;
     }
+    actuel.playbackRate = 0.9;
+    suivant.playbackRate = 0.9;
     let annule = false;
     let delai: number | undefined;
     const avancer = () => {
@@ -73,7 +75,7 @@ export function HeroVisuel() {
         delai = window.setTimeout(() => {
           setI(prochain);
           setFondu(false);
-        }, 360);
+        }, 640);
       }).catch(() => {
         if (!annule) void actuel.play().catch(() => {});
       });
@@ -106,7 +108,7 @@ export function HeroVisuel() {
               className="absolute inset-0 size-full object-cover"
               style={{
                 opacity: index === i || fondu ? 1 : 0,
-                transition: index === i ? "none" : "opacity 340ms ease-in-out",
+                transition: index === i ? "none" : "opacity 600ms ease-in-out",
               }}
             />
           ))}
