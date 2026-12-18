@@ -821,7 +821,7 @@ export const aboutEn = {
   difference: {
     heading: "What a big agency does differently",
     paragraphs: [
-      "At an agency, a $1,499-a-month budget doesn't land on the best strategist's desk. It goes to an account manager, who relays your questions to someone you'll never meet. Part of what you pay keeps that chain running.",
+      "At an agency, a $1,500-a-month budget doesn't land on the best strategist's desk. It goes to an account manager, who relays your questions to someone you'll never meet. Part of what you pay keeps that chain running.",
       "Here there's no chain. The studio that builds your ad account is also the one answering your emails and walking you through your report. When something isn't working, you know the day we see it.",
       "The honest trade-off: we take on a limited number of mandates at a time, and we sometimes turn work down. A thirty-person agency will never tell you no.",
     ],
