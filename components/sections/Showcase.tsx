@@ -36,6 +36,17 @@ const galleries: Record<number, number[]> = {
 const restePortfolio = [5, 6, 12, 7, 4, 14, 3, 9, 15, 2, 1];
 const siteAcProductions = "https://www.ac-production.com/";
 
+// Légende très courte sous chaque vidéo du portfolio : type · secteur.
+const capsule: [string, string] = ["Capsule · Immigration", "Short video · Immigration"];
+const visite: [string, string] = ["Visite immobilière", "Property tour"];
+const legendes: Record<number, [string, string]> = {
+  0: capsule, 1: ["Capsule · Réseaux sociaux", "Short video · Social media"], 2: capsule, 3: capsule,
+  4: ["Publicité · Immigration", "Ad · Immigration"], 5: visite, 6: visite, 7: visite, 8: capsule, 9: capsule,
+  10: capsule, 11: ["Publicité · Construction", "Ad · Construction"], 12: ["Capsule · Marketing", "Short video · Marketing"],
+  13: ["Publicité · Concessionnaire auto", "Ad · Car dealership"], 14: capsule, 15: capsule,
+  16: ["Day in the Life · Cabinet d'avocats", "Day in the life · Law firm"],
+};
+
 function introduction(slot: number | undefined, en: boolean) {
   if (slot === 6) return en ? "The video used in the Bill C-12 campaign" : "La publicité vidéo de la campagne sur la loi C-12";
   if (slot === 5) return en ? "Social media content for Barry Avocat" : "Une publication pour les réseaux sociaux de Barry Avocat";
@@ -151,6 +162,9 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
           </button>
         ))}
       </div>
+      {slot === undefined && id !== undefined && legendes[id] ? (
+        <p className="mt-3 text-small text-mist">{legendes[id][en ? 1 : 0]}</p>
+      ) : null}
       {slot === 3 && (
         <p className="mt-4">
           <TextLink href={siteAcProductions} standalone>
