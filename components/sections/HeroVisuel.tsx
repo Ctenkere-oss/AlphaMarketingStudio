@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 /**
  * Visuel de l'accueil : un téléphone qui fait défiler, sans son, des
- * extraits du portfolio (Adrian, Me Barry et Rama, mélangés). Il apparaît en fondu après le texte, qui reste
+ * extraits du portfolio (Adrian, Me Barry, Rama et d'autres, mélangés). Il apparaît en fondu après le texte, qui reste
  * le premier élément affiché (et la plus grande image peinte).
  *
  * Purement décoratif : masqué aux lecteurs d'écran, aucun contrôle. Sous
@@ -18,17 +18,22 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
  * le serveur affiche, et il doit être le même des deux côtés.
  */
 const groupes: Record<string, number[]> = {
+  // Publicités tournées par Adrian (AC Productions), sans personne cliente en vedette.
   adrian: [11, 13, 12, 6],
-  barry: [4, 10, 1, 3],
-  rama: [8],
+  // Me Barry : Loi C-12, Permis refusé, Demandeur d'asile, Convocation ASFC, Day in the Life.
+  barry: [4, 3, 14, 15, 16],
+  // Rama : Les 3 mythes, Entrée express (version sous-titrée).
+  rama: [8, 10],
+  // 5 raisons : une autre personne.
+  autre: [1],
 };
 const premier = 11;
 const groupeDe = (id: number) => Object.keys(groupes).find((g) => groupes[g].includes(id));
-const ordreDeSecours = [11, 4, 8, 13, 10, 12, 1, 6, 3];
+const ordreDeSecours = [11, 4, 8, 14, 13, 15, 10, 16, 12, 3, 6, 1];
 
 function melanger(): number[] {
   const reste = Object.values(groupes).flat().filter((id) => id !== premier);
-  for (let essai = 0; essai < 400; essai++) {
+  for (let essai = 0; essai < 3000; essai++) {
     const tirage = [...reste];
     for (let k = tirage.length - 1; k > 0; k--) {
       const j = Math.floor(Math.random() * (k + 1));

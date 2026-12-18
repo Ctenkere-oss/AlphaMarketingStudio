@@ -5,7 +5,7 @@ import { TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ServiceMark } from "./ServiceBlock";
 
-// Libellés accessibles (français, anglais), dans l'ordre des fichiers ams-clip-0 à ams-clip-13.
+// Libellés accessibles (français, anglais), dans l'ordre des fichiers ams-clip-0 à ams-clip-16.
 const clips = [
   ["Entrée express", "Express Entry"],
   ["5 raisons", "5 reasons"],
@@ -21,6 +21,9 @@ const clips = [
   ["Publicité pour la construction réalisée par Adrian", "Construction ad by Adrian"],
   ["Capsule « grandes marques » réalisée par Adrian", "“Big brands” video by Adrian"],
   ["Publicité pour concessionnaire automobile réalisée par Adrian", "Car dealership ad by Adrian"],
+  ["Demandeur d'asile : pas encore de représentant ?", "Asylum claimant: no representative yet?"],
+  ["Convocation de l'ASFC : ce qu'il faut faire", "CBSA summons: what to do"],
+  ["Day in the Life", "Day in the Life"],
 ];
 const galleries: Record<number, number[]> = {
   3: [1, 8, 10, 11, 12, 13, 5, 6, 7],
@@ -28,7 +31,8 @@ const galleries: Record<number, number[]> = {
   6: [4],
 };
 // La version sous-titrée d'Entrée express (10) remplace l'ancienne (0) dans le portfolio.
-const portfolio = [4, 1, 11, 5, 8, 13, 3, 6, 10, 9, 12, 7, 2];
+// Jamais deux vidéos de la même personne à la suite (Me Barry, Rama, Adrian).
+const portfolio = [4, 1, 11, 14, 5, 8, 13, 16, 6, 3, 10, 9, 12, 15, 7, 2];
 const siteAcProductions = "https://www.ac-production.com/";
 
 function introduction(slot: number | undefined, en: boolean) {
