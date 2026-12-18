@@ -1,7 +1,7 @@
 export const hero = {
   h1: "Attirez des clients de votre région avec Facebook et Instagram.",
   lead:
-    "Nous aidons les PME du Grand Montréal à obtenir des demandes de soumission grâce à la publicité Meta. Nous créons aussi des sites web et des vidéos, et automatisons le suivi des demandes.",
+    "Nous aidons les PME du Grand Montréal à obtenir des demandes de soumission grâce à la publicité Meta.",
   ctaPrimary: { href: "/reservation", label: "Prendre un rendez-vous" },
   ctaSecondary: { href: "/services", label: "Voir les services" },
   assurances: [

@@ -109,7 +109,7 @@ export const footerEn = {
 export const heroEn = {
   h1: "Reach local customers with Facebook and Instagram ads.",
   lead:
-    "We help Greater Montréal businesses generate leads with Facebook and Instagram ads. We also build websites, produce videos and automate follow-up so your team can respond faster.",
+    "We help Greater Montréal businesses generate leads with Facebook and Instagram ads.",
   ctaPrimary: { href: "/en/book", label: "Book a call" },
   ctaSecondary: { href: "/en/services", label: "See our services" },
   assurances: ["Reply within 2 business days", "No commitment", "Clear monthly report"],

@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { barryAvocat } from "@/content/realisations";
 import { caseStudy } from "@/content/home";
+import { accueil } from "@/content/accueil";
 
 /**
  * Étude de cas : la campagne Loi C-12 de Barry Avocat.
@@ -35,7 +36,6 @@ export function CaseStudySection() {
               </TextLink>{" "}
               — site conçu et mis en ligne par le studio.
             </p>
-            <p className="mt-6 max-w-read text-mist">{caseStudy.context}</p>
 
             {/* Les quatre chiffres qui résument la campagne. */}
             <dl className="mt-shelf grid grid-cols-2 gap-px overflow-hidden rounded-frame border border-line bg-line">
@@ -56,30 +56,10 @@ export function CaseStudySection() {
             <Showcase slot={6} />
             <p className="mt-4 text-small text-mute">{caseStudy.budget}</p>
 
-            <p className="mt-shelf max-w-read border-l-2 border-line-strong pl-5 text-small text-mute">
-              {caseStudy.contenu}
-            </p>
           </div>
 
           <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-            <h3 className="text-small font-semibold text-bone">{caseStudy.qualiteTitre}</h3>
-            <dl className="mt-6 space-y-px overflow-hidden rounded-card border border-line bg-line">
-              {caseStudy.qualite.map((q) => (
-                <div key={q.libelle} className="flex items-baseline gap-5 bg-ink-raised px-5 py-4">
-                  <dt className="sr-only">{q.libelle}</dt>
-                  <dd className="flex items-baseline gap-5">
-                    <span className="w-[4.5rem] shrink-0 font-display text-subtitle font-bold whitespace-nowrap text-bone">
-                      {q.valeur}
-                    </span>
-                    <span aria-hidden="true" className="text-small text-mist">
-                      {q.libelle}
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <h3 className="mt-shelf text-small font-semibold text-bone">{caseStudy.evolutionTitre}</h3>
+            <h3 className="text-small font-semibold text-bone">{caseStudy.evolutionTitre}</h3>
             <ol className="mt-6 space-y-4">
               {caseStudy.evolution.map((s, i) => {
                 const derniere = i === caseStudy.evolution.length - 1;
@@ -104,9 +84,31 @@ export function CaseStudySection() {
                 );
               })}
             </ol>
-            <p className="mt-5 max-w-read text-small text-mist">{caseStudy.evolutionNote}</p>
+            <details className="group mt-shelf rounded-card border border-line bg-ink-raised/60 px-5 py-2">
+              <summary className="flex min-h-12 cursor-pointer items-center text-small font-semibold text-link">
+                {accueil.fr.detailCampagne}
+              </summary>
+              <div className="pb-5">
+            <p className="mt-3 max-w-read text-small text-mist">{caseStudy.context}</p>
+            <p className="mt-4 max-w-read text-small text-mist">{caseStudy.evolutionNote}</p>
+            <h3 className="mt-6 text-small font-semibold text-bone">{caseStudy.qualiteTitre}</h3>
+            <dl className="mt-6 space-y-px overflow-hidden rounded-card border border-line bg-line">
+              {caseStudy.qualite.map((q) => (
+                <div key={q.libelle} className="flex items-baseline gap-5 bg-ink-raised px-5 py-4">
+                  <dt className="sr-only">{q.libelle}</dt>
+                  <dd className="flex items-baseline gap-5">
+                    <span className="w-[4.5rem] shrink-0 font-display text-subtitle font-bold whitespace-nowrap text-bone">
+                      {q.valeur}
+                    </span>
+                    <span aria-hidden="true" className="text-small text-mist">
+                      {q.libelle}
+                    </span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
-            <h3 className="mt-shelf text-small font-semibold text-bone">Ce qui a été fait</h3>
+            <h3 className="mt-6 text-small font-semibold text-bone">Ce qui a été fait</h3>
             <ul className="mt-6 space-y-4 border-t border-line pt-6">
               {caseStudy.work.map((item) => (
                 <li key={item} className="relative max-w-read pl-6 text-mist">
@@ -118,7 +120,11 @@ export function CaseStudySection() {
                 </li>
               ))}
             </ul>
-
+            <p className="mt-6 max-w-read border-l-2 border-line-strong pl-5 text-small text-mute">
+              {caseStudy.contenu}
+            </p>
+              </div>
+            </details>
             <p className="mt-6 max-w-read text-micro text-mute">{caseStudy.source}</p>
 
             <ButtonLink href="/reservation" variant="secondary" className="mt-shelf">
