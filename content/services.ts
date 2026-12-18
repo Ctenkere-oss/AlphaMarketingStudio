@@ -46,14 +46,14 @@ export const services: Service[] = [
     slug: "publicite-meta",
     tier: "principal",
     nav: "Publicités Meta",
-    h1: "Gestion de publicités Meta pour les PME de Montréal",
-    metaTitle: "Publicité Facebook et Instagram à Montréal pour PME",
+    h1: "Gestion de publicités Meta à Montréal",
+    metaTitle: "Publicité Facebook et Instagram à Montréal",
     metaDescription:
-      "Gestion de campagnes Facebook et Instagram pour PME du Grand Montréal : structure de compte, tests en continu, optimisation au coût d'acquisition réel.",
+      "Gestion de campagnes Facebook et Instagram dans le Grand Montréal : structure de compte, tests en continu, optimisation au coût d'acquisition réel.",
     promise:
       "Structurer le compte, tester sans arrêt, et juger chaque publicité sur le coût réel d'un client — pas sur le coût d'un clic.",
     forWhom:
-      "PME qui ont déjà essayé de « booster une publication » et qui veulent savoir ce qu'un client leur coûte vraiment.",
+      "Entreprises qui ont déjà essayé de « booster une publication » et qui veulent savoir ce qu'un client leur coûte vraiment.",
     deliverables: [
       "Montage ou reconstruction complète du compte publicitaire et du gestionnaire d'entreprise",
       "Installation du pixel Meta et de l'API de conversions, avec vérification des événements",
@@ -72,21 +72,21 @@ export const services: Service[] = [
     ],
     price: tarifsMeta.carte,
     intro: [
-      "La publicité Meta est la seule ligne de notre offre où nous passons du temps tous les jours. Facebook et Instagram restent, pour une PME du Grand Montréal, la façon la moins chère d'atteindre des gens qui n'ont jamais entendu parler de vous et de les amener à poser un geste dans la même semaine.",
+      "La publicité Meta est la seule ligne de notre offre où nous passons du temps tous les jours. Facebook et Instagram restent, pour une entreprise du Grand Montréal, la façon la moins chère d'atteindre des gens qui n'ont jamais entendu parler de vous et de les amener à poser un geste dans la même semaine.",
       "Le problème n'est presque jamais la plateforme. Il est dans la façon dont le compte est monté et dans ce qu'on lui demande d'optimiser. Un compte qui court après des clics livrera des clics. Un compte configuré pour livrer des demandes de soumission livrera des demandes de soumission, souvent avec le même budget.",
     ],
     sections: [
       {
         heading: "Ce qui ne va pas dans la plupart des comptes que nous ouvrons",
         paragraphs: [
-          "Quand un propriétaire de PME nous donne accès à son gestionnaire d'entreprise, nous retrouvons presque toujours les mêmes quatre choses. Un objectif de campagne réglé sur l'engagement ou le trafic, parce que c'est ce que la plateforme propose par défaut quand on clique sur « Booster ». Le pixel installé mais aucun événement de conversion configuré, donc l'algorithme n'a aucune idée de ce qui compte comme un succès. Huit ensembles de publicités qui se partagent 600 $ par mois, ce qui empêche chacun d'accumuler assez de données pour sortir de la phase d'apprentissage. Et une seule publicité, en ligne depuis quatre mois, qui a épuisé son audience.",
+          "Quand un propriétaire d'entreprise nous donne accès à son gestionnaire d'entreprise, nous retrouvons presque toujours les mêmes quatre choses. Un objectif de campagne réglé sur l'engagement ou le trafic, parce que c'est ce que la plateforme propose par défaut quand on clique sur « Booster ». Le pixel installé mais aucun événement de conversion configuré, donc l'algorithme n'a aucune idée de ce qui compte comme un succès. Huit ensembles de publicités qui se partagent 600 $ par mois, ce qui empêche chacun d'accumuler assez de données pour sortir de la phase d'apprentissage. Et une seule publicité, en ligne depuis quatre mois, qui a épuisé son audience.",
           "Aucun de ces problèmes ne demande plus d'argent pour être réglé. Ils demandent que quelqu'un ouvre le compte et remette les choses dans le bon ordre.",
         ],
       },
       {
         heading: "La structure de compte que nous montons",
         paragraphs: [
-          "Nous travaillons avec une structure volontairement simple, parce qu'un budget de PME ne supporte pas la complexité. Une campagne par objectif d'affaires, rarement plus de deux en même temps. À l'intérieur, deux ou trois ensembles de publicités au maximum : une audience large laissée à l'algorithme, une audience de reciblage sur les visiteurs et les gens qui ont regardé plus de la moitié d'une vidéo, et parfois une audience similaire bâtie sur votre liste de clients.",
+          "Nous travaillons avec une structure volontairement simple, parce qu'un budget modeste ne supporte pas la complexité. Une campagne par objectif d'affaires, rarement plus de deux en même temps. À l'intérieur, deux ou trois ensembles de publicités au maximum : une audience large laissée à l'algorithme, une audience de reciblage sur les visiteurs et les gens qui ont regardé plus de la moitié d'une vidéo, et parfois une audience similaire bâtie sur votre liste de clients.",
           "Le budget est géré à l'échelle de la campagne plutôt que réparti à la main entre les ensembles. Meta répartit mieux qu'un humain, à condition qu'on lui laisse assez de volume dans un même contenant. En dessous de 1 000 $ par mois, multiplier les ensembles est le moyen le plus rapide de ne jamais sortir de l'apprentissage.",
         ],
       },
@@ -129,14 +129,14 @@ export const services: Service[] = [
     slug: "creation-site-web",
     tier: "appui",
     nav: "Création de site web",
-    h1: `Création de site web pour PME à ${site.pricing.website.label}`,
-    metaTitle: "Création de sites web à Montréal pour PME | 499 $",
+    h1: `Création de site web à ${site.pricing.website.label}`,
+    metaTitle: "Création de sites web à Montréal | 499 $",
     metaDescription:
-      "Site web pour PME à Montréal : 499 $ forfaitaire, prêt 5 jours ouvrables après vos réponses, entretien dès 99 $/mois. Ce qui est inclus, ce qui ne l'est pas.",
+      "Site web à Montréal : 499 $ forfaitaire, prêt 5 jours ouvrables après vos réponses, entretien dès 99 $/mois. Ce qui est inclus, ce qui ne l'est pas.",
     promise:
       "Un site qui charge vite, se lit au téléphone et donne envie d'appeler. Vous voyez une première version avant de payer quoi que ce soit.",
     forWhom:
-      "PME sans site, ou avec un site abandonné depuis des années que plus personne ne sait modifier.",
+      "Entreprises sans site, ou avec un site abandonné depuis des années que plus personne ne sait modifier.",
     deliverables: [
       "Une première version de votre site, avant tout paiement",
       "Site de 3 à 6 pages, écrit et monté à partir de votre information réelle",
@@ -160,7 +160,7 @@ export const services: Service[] = [
     price: `${site.pricing.website.label} forfaitaire pour le site seul, ou ${site.pricing.websiteGoogle.label} avec la fiche Google et le SEO. Entretien à partir de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}). Hébergement et frais propres au site à votre charge.`,
     intro: [
       `Un site web à ${site.pricing.website.label} pour une entreprise, ça fait lever un sourcil. C'est normal : la même chose se facture couramment entre 3 000 $ et 8 000 $ à Montréal. La page qui suit explique exactement ce que vous obtenez pour ce prix, ce que vous n'obtenez pas, et pourquoi ce prix est possible sans que le résultat soit bâclé.`,
-      "L'offre existe parce que nous rencontrons trop de PME qui n'ont pas de site du tout. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort là. Pendant ce temps, leurs clients cherchent leur nom sur Google et tombent sur une fiche Facebook incomplète.",
+      "L'offre existe parce que nous rencontrons trop d'entreprises qui n'ont pas de site du tout. Pas parce qu'elles n'en veulent pas : parce que la première soumission reçue était à 5 000 $ et que le projet est mort là. Pendant ce temps, leurs clients cherchent leur nom sur Google et tombent sur une fiche Facebook incomplète.",
     ],
     sections: [
       {
@@ -202,7 +202,7 @@ export const services: Service[] = [
         paragraphs: [
           "Ce n'est pas une boutique en ligne. Dès qu'il y a un panier, des paiements, de l'inventaire et des taxes à calculer, on change de projet et de budget, et nous vous le dirons avant de commencer.",
           "Ce n'est pas un site sur mesure avec une identité visuelle créée de zéro, un système de réservation intégré et quarante pages de contenu. Si c'est ce qu'il vous faut, une agence traditionnelle fera mieux, et nous préférons vous le dire plutôt que de livrer un compromis.",
-          "C'est un site propre, rapide, à jour et crédible, mis en ligne cette semaine plutôt que l'an prochain. Pour une PME qui n'a rien en ligne, c'est la différence entre exister et ne pas exister.",
+          "C'est un site propre, rapide, à jour et crédible, mis en ligne cette semaine plutôt que l'an prochain. Pour une entreprise qui n'a rien en ligne, c'est la différence entre exister et ne pas exister.",
         ],
       },
     ],
@@ -215,7 +215,7 @@ export const services: Service[] = [
     h1: "Gestion de contenu Instagram et TikTok à Montréal",
     metaTitle: "Gestion de réseaux sociaux à Montréal : Instagram, TikTok",
     metaDescription:
-      "Ligne éditoriale, calendrier, publication et gestion de vos pages Instagram, Facebook et TikTok, à partir de 349 $ par mois, pour les PME du Grand Montréal.",
+      "Ligne éditoriale, calendrier, publication et gestion de vos pages Instagram, Facebook et TikTok, à partir de 349 $ par mois, pour les entreprises du Grand Montréal.",
     promise:
       "Une ligne éditoriale tenue dans la durée, vos vidéos et vos photos publiées avec régularité, et une présence qui ne s'arrête pas au bout de trois semaines.",
     forWhom:
@@ -285,14 +285,14 @@ export const services: Service[] = [
     slug: "tournage-video-marketing",
     tier: "appui",
     nav: "Tournage vidéo + marketing",
-    h1: "Tournage vidéo + marketing pour les PME de Montréal",
-    metaTitle: "Tournage vidéo + marketing pour PME du Grand Montréal",
+    h1: "Tournage vidéo + marketing à Montréal",
+    metaTitle: "Tournage vidéo + marketing dans le Grand Montréal",
     metaDescription:
       "Notre vidéaste partenaire tourne vos vidéos et vos photos sur place, puis nous les publions ou les mettons en publicité Meta. Forfaits à partir de 1 999 $.",
     promise:
       "Des vidéos tournées dans vos locaux et montées pour vos publicités Facebook et Instagram ou vos publications sur les réseaux sociaux.",
     forWhom:
-      "PME qui n'ont pas de vidéos à publier ou à mettre en publicité, et qui veulent un seul mandat, du tournage jusqu'aux résultats.",
+      "Entreprises qui n'ont pas de vidéos à publier ou à mettre en publicité, et qui veulent un seul mandat, du tournage jusqu'aux résultats.",
     deliverables: [
       "Appel stratégique et planification du contenu : angles, messages, lieux",
       "Tournage sur place par notre vidéaste partenaire, vidéos et photos",
@@ -344,7 +344,7 @@ export const servicesPage = {
   h1: "La publicité Meta au centre, trois services autour",
   metaTitle: "Publicité Meta à Montréal — services d'Alpha Marketing",
   metaDescription:
-    "Publicités Meta pour PME du Grand Montréal, trois services qui les rendent plus rentables, et deux agents IA : prospection B2B et réceptionniste 24/7.",
+    "Publicités Meta pour les entreprises du Grand Montréal, trois services qui les rendent plus rentables, et deux agents IA : prospection B2B et réceptionniste 24/7.",
   intro:
     "Notre produit principal, c'est la gestion de campagnes de publicité Meta : c'est là que nous passons nos journées, et c'est ce qui produit des résultats en semaines plutôt qu'en mois. Autour, trois services qui se prennent seuls ou avec la publicité, et qui rendent chaque dollar investi plus rentable. À côté, le studio conçoit deux agents IA : l'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
   mainLabel: "Le produit principal",

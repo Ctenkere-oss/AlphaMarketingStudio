@@ -18,7 +18,7 @@ import {
 } from "@/components/en/Blocs";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Meta ads for Montréal small businesses | Alpha Marketing",
+  title: "Meta ads in Montréal | Alpha Marketing Studio",
   description:
     "Facebook and Instagram ads for Greater Montréal businesses, plus $499 websites, social media, video production and AI agents. No middleman, ever.",
   path: "/en",

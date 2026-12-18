@@ -17,7 +17,7 @@ export function organizationSchema() {
     email: site.email,
     ...(site.phone ? { telephone: site.phoneTel } : {}),
     description:
-      "Studio d'acquisition numérique à Montréal spécialisé en publicités Meta pour PME. Création de sites web, gestion des réseaux sociaux, tournage vidéo et agents IA sur mesure.",
+      "Studio d'acquisition numérique à Montréal spécialisé en publicités Meta. Création de sites web, gestion des réseaux sociaux, tournage vidéo et agents IA sur mesure.",
     founder: { "@id": PERSON_ID },
     knowsLanguage: site.languages,
     priceRange: "$$",

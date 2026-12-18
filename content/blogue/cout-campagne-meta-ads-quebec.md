@@ -1,14 +1,14 @@
 ---
-title: "Combien coûte vraiment une campagne Meta Ads pour une PME au Québec ?"
-metaTitle: "Combien coûte une campagne Meta Ads pour une PME au Québec"
-description: "Budget média, honoraires, production du contenu : les trois montants qu'on confond. Le calcul pour savoir ce qu'une campagne Facebook coûte à une PME."
+title: "Combien coûte vraiment une campagne Meta Ads pour une entreprise au Québec ?"
+metaTitle: "Combien coûte une campagne Meta Ads pour une entreprise au Québec"
+description: "Budget média, honoraires, production du contenu : les trois montants qu'on confond. Le calcul pour savoir ce qu'une campagne Facebook coûte à une entreprise."
 published: "2026-02-11"
 updated: "2026-12-14"
 tags: ["Publicité Meta", "Budget"]
 lead: "Trois postes de dépense qu'on confond systématiquement, un seuil en dessous duquel ça ne vaut pas la peine, et un calcul que vous pouvez faire ce soir sans parler à personne."
 ---
 
-Quand un propriétaire de PME nous demande combien coûte « faire de la publicité Facebook », il attend un chiffre. Le problème, c'est que la question en cache trois, et qu'un fournisseur qui répond « 800 $ » sans préciser laquelle il vient de répondre vous prépare une mauvaise surprise.
+Quand un propriétaire d'entreprise nous demande combien coûte « faire de la publicité Facebook », il attend un chiffre. Le problème, c'est que la question en cache trois, et qu'un fournisseur qui répond « 800 $ » sans préciser laquelle il vient de répondre vous prépare une mauvaise surprise.
 
 Voici les trois montants, le seul chiffre qui compte vraiment, et la façon de faire le calcul avant d'engager quoi que ce soit.
 
@@ -26,7 +26,7 @@ C'est le poste le plus important et le plus visible. C'est aussi celui que vous 
 
 C'est ce que vous payez à la personne ou à l'agence qui monte le compte, produit les publicités, surveille les résultats et prend les décisions. Deux modèles dominent au Québec : un pourcentage du budget média, généralement entre 15 % et 20 %, ou un montant fixe mensuel.
 
-Le pourcentage a un défaut structurel qu'il faut connaître : il récompense celui qui vous fait dépenser plus. Le montant fixe est plus lisible pour une PME, et il aligne mieux les intérêts. Posez la question directement, et méfiez-vous d'une réponse floue.
+Le pourcentage a un défaut structurel qu'il faut connaître : il récompense celui qui vous fait dépenser plus. Le montant fixe est plus lisible pour une entreprise, et il aligne mieux les intérêts. Posez la question directement, et méfiez-vous d'une réponse floue.
 
 ### 3. La production du contenu publicitaire
 
@@ -64,7 +64,7 @@ Faites ce calcul avant votre premier appel avec un fournisseur. Vous saurez imm�
 
 ## Le seuil en dessous duquel ça ne vaut pas la peine
 
-L'algorithme de Meta a besoin d'un volume minimum de conversions pour sortir de sa phase d'apprentissage et cesser de tâtonner. La référence donnée par Meta est d'une cinquantaine de conversions par semaine et par ensemble de publicités. Presque aucune PME québécoise n'atteint ce chiffre, et ce n'est pas grave — mais plus on s'en éloigne, plus les décisions se prennent sur du bruit.
+L'algorithme de Meta a besoin d'un volume minimum de conversions pour sortir de sa phase d'apprentissage et cesser de tâtonner. La référence donnée par Meta est d'une cinquantaine de conversions par semaine et par ensemble de publicités. Presque aucune entreprise québécoise de cette taille n'atteint ce chiffre, et ce n'est pas grave — mais plus on s'en éloigne, plus les décisions se prennent sur du bruit.
 
 Concrètement : avec un coût par demande de 25 $, un budget de 300 $ par mois produit une douzaine de demandes. Sur quatre semaines, réparties entre trois ensembles de publicités, ça ne permet de conclure absolument rien. Vous paierez pour apprendre, sans jamais atteindre le moment où l'apprentissage sert.
 
@@ -82,7 +82,7 @@ Si votre budget ne permet pas encore ce seuil, ne le forcez pas. Mettez cet arge
 
 ## En résumé
 
-Pour une PME du Grand Montréal qui démarre sérieusement en publicité Meta, comptez :
+Pour une entreprise du Grand Montréal qui démarre sérieusement en publicité Meta, comptez :
 
 - **au moins 20 $ par jour** de budget média (environ 300 $ pour deux semaines, 600 $ par mois), payés à Meta — le minimum peut varier selon votre objectif de demandes ;
 - des **honoraires de gestion** en montant fixe ou en pourcentage, à clarifier avant de signer ;

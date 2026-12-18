@@ -43,6 +43,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/blogue/cout-campagne-meta-ads-pme-quebec",
+        destination: "/blogue/cout-campagne-meta-ads-quebec",
+        permanent: true,
+      },
+      {
         source: "/en/services/local-seo",
         destination: "/en/services/website-design",
         permanent: true,

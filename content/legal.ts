@@ -158,7 +158,7 @@ export const terms: LegalDoc = {
     {
       heading: "Nature des services",
       paragraphs: [
-        "Alpha Marketing Studio offre des services de gestion de publicités Meta, de gestion des réseaux sociaux, de tournage vidéo avec notre vidéaste partenaire, de création de sites web et de référencement local, ainsi que deux agents d'intelligence artificielle : ALFA, pour la prospection entre entreprises, et FLAIR, pour la réception des appels et des messages. Ces services s'adressent principalement aux PME du Québec.",
+        "Alpha Marketing Studio offre des services de gestion de publicités Meta, de gestion des réseaux sociaux, de tournage vidéo avec notre vidéaste partenaire, de création de sites web et de référencement local, ainsi que deux agents d'intelligence artificielle : ALFA, pour la prospection entre entreprises, et FLAIR, pour la réception des appels et des messages. Ces services s'adressent principalement aux entreprises du Québec.",
         "Le contenu du site est informatif. Il ne constitue ni une offre contractuelle, ni un conseil juridique, comptable ou fiscal.",
       ],
     },

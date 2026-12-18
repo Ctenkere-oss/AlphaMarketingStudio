@@ -1,4 +1,7 @@
 import { Showcase } from "@/components/sections/Showcase";
+import { HeroVisuel } from "@/components/sections/HeroVisuel";
+import { GrilleServices, PointsIcones } from "@/components/sections/Compact";
+import { accueil } from "@/content/accueil";
 import { ServiceMark } from "@/components/sections/ServiceBlock";
 import Link from "next/link";
 import { Accordion } from "@/components/ui/Accordion";
@@ -22,7 +25,6 @@ import {
   methodEn,
   problemEn,
   sectorsEn,
-  serviceCardMetaEn,
   servicesPageEn,
   supportServicesEn,
   tarifsMetaEn,
@@ -52,30 +54,37 @@ export function HeroEn() {
     <section className="relative isolate overflow-hidden pt-shelf pb-section">
       <div className="backdrop-halo" aria-hidden="true" />
       <div className="backdrop-grid" aria-hidden="true" />
+
+      {/* Texte à gauche, visuel à droite. Sur téléphone, le visuel
+          passe sous les boutons. */}
       <Container className="relative z-10">
-        <div className="grid-12">
-          <h1 className="col-span-12 text-display-1 text-bone lg:col-span-11">{heroEn.h1}</h1>
-          <p className="col-span-12 mt-shelf text-lead text-mist md:col-span-8 lg:col-span-5 lg:col-start-2">
-            {heroEn.lead}
-          </p>
-          <div className="col-span-12 mt-10 flex flex-col gap-5 sm:flex-row sm:items-center lg:col-span-10 lg:col-start-2">
-            <ButtonLink href={heroEn.ctaPrimary.href} size="lg">
-              {heroEn.ctaPrimary.label}
-            </ButtonLink>
-            <ButtonLink href={heroEn.ctaSecondary.href} size="lg" variant="secondary">
-              {heroEn.ctaSecondary.label}
-            </ButtonLink>
+        <div className="grid-12 items-center gap-y-12">
+          <div className="col-span-12 lg:col-span-7">
+            <h1 className="max-w-[19ch] text-[length:clamp(2.25rem,1.35rem+2.5vw,3.6rem)] leading-[1.02] font-bold tracking-[-0.03em] text-bone">
+              {heroEn.h1}
+            </h1>
+            <p className="mt-6 max-w-[34rem] text-lead text-mist">{heroEn.lead}</p>
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <ButtonLink href={heroEn.ctaPrimary.href} size="lg">
+                {heroEn.ctaPrimary.label}
+              </ButtonLink>
+              <ButtonLink href={heroEn.ctaSecondary.href} size="lg" variant="secondary">
+                {heroEn.ctaSecondary.label}
+              </ButtonLink>
+            </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+              {heroEn.assurances.map((item) => (
+                <li key={item} className="flex items-center gap-2 text-small text-mist">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="col-span-12 lg:col-span-5">
+            <HeroVisuel />
           </div>
         </div>
-      </Container>
-      <Container className="relative z-10 mt-shelf">
-        <ul className="grid-12 border-t border-line pt-6">
-          {heroEn.assurances.map((item) => (
-            <li key={item} className="col-span-12 py-2 text-title text-mist sm:col-span-4">
-              {item}
-            </li>
-          ))}
-        </ul>
       </Container>
     </section>
   );
@@ -210,120 +219,11 @@ export function AgentCardsEn() {
   );
 }
 
-const structure = [
-  { level: 0, label: "Campaign", detail: "one business goal, budget managed here" },
-  { level: 1, label: "Broad audience", detail: "the algorithm searches" },
-  { level: 1, label: "Retargeting", detail: "site visitors and video viewers" },
-  { level: 2, label: "Ads in testing", detail: "we keep the ones that hold up" },
-];
-
 export function ServicesHomeEn() {
   return (
     <Container as="section" id="services" className="py-section">
-      <SectionHeading
-        title={servicesPageEn.h1}
-        intro="Meta advertising is our core service. The four others can be taken alone or with it, and each one makes it more profitable."
-      />
-
-      <p className="mt-shelf flex items-center gap-3 text-small text-mute">
-        <span aria-hidden="true" className="h-px w-8 bg-accent" />
-        {servicesPageEn.mainLabel}
-      </p>
-
-      <article data-reveal className="mt-6 overflow-hidden rounded-frame border border-line bg-ink-raised">
-        <span aria-hidden="true" className="block h-px w-full bg-accent" />
-        <div className="grid-12 gap-y-shelf p-8 sm:p-12 lg:p-16">
-          <div className="col-span-12 lg:col-span-6">
-            <div className="flex flex-wrap items-center gap-4">
-              <ServiceMark name="meta" />
-              <h3 className="font-display text-display-2 text-bone">{mainServiceEn.nav}</h3>
-              <span className="rounded-pill border border-indigo/45 bg-indigo/12 px-3 py-1.5 text-micro font-semibold text-link">
-                {servicesPageEn.badge}
-              </span>
-            </div>
-            <p className="mt-8 max-w-read text-lead text-mist">{mainServiceEn.promise}</p>
-
-            <h4 className="mt-shelf text-small font-semibold text-bone">{servicesPageEn.deliver}</h4>
-            <ul className="mt-5 space-y-3">
-              {mainServiceEn.deliverables.map((item) => (
-                <li key={item} className="relative max-w-read pl-6 text-mist">
-                  <span aria-hidden="true" className="absolute top-[0.65em] left-0 size-1.5 rounded-full bg-accent" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <Link
-              href={`/en/services/${mainServiceEn.slug}`}
-              className="mt-shelf inline-flex min-h-11 items-center text-title font-semibold text-link
-                         underline decoration-link/40 underline-offset-8"
-            >
-              How we build an ad account
-            </Link>
-          </div>
-
-          <div className="col-span-12 rounded-card border border-line bg-ink-panel/70 p-6 lg:col-span-5 lg:col-start-8">
-            <p className="text-micro text-mute">The structure we build</p>
-            <ul className="mt-5 space-y-2.5">
-              {structure.map((node) => (
-                <li
-                  key={node.label}
-                  style={{ marginLeft: `${node.level * 18}px` }}
-                  className="relative overflow-hidden rounded-[14px] border border-line bg-ink-raised px-4 py-3"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-y-0 left-0 w-0.5 bg-accent"
-                    style={{ opacity: 1 - node.level * 0.28 }}
-                  />
-                  <span className="block text-small font-semibold text-bone">{node.label}</span>
-                  <span className="block text-micro text-mute">{node.detail}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-micro text-mute">
-              Simple by design: under $1,000 a month, every extra ad set delays the end of the learning phase.
-            </p>
-          </div>
-        </div>
-      </article>
-
-      <p className="mt-shelf flex items-center gap-3 text-small text-mute">
-        <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
-        {servicesPageEn.supportLabel}
-      </p>
-      <p className="mt-4 max-w-read text-mist">{servicesPageEn.supportIntro}</p>
-
-      <ul className="mt-shelf grid-12 gap-y-gap">
-        {supportServicesEn.map((service, i) => (
-          <li
-            key={service.slug}
-            data-reveal
-            className={`col-span-12 md:col-span-6 ${i % 2 === 1 ? "lg:translate-y-10" : ""}`}
-          >
-            <Link
-              href={`/en/services/${service.slug}`}
-              className="group flex h-full flex-col justify-between rounded-card border border-line bg-ink-raised p-8 motion-safe:transition-colors hover:border-indigo/60"
-            >
-              <div>
-                <ServiceMark name={service.slug} />
-                <h3 className="font-display text-display-3 text-bone">{service.nav}</h3>
-                <p className="mt-5 text-mist">{service.promise}</p>
-              </div>
-              <p className="mt-shelf border-t border-line pt-5 text-micro text-mute">
-                {serviceCardMetaEn[service.slug]}
-              </p>
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      <p className="mt-shelf flex items-center gap-3 text-small text-mute lg:mt-[calc(var(--spacing-shelf)+2.5rem)]">
-        <span aria-hidden="true" className="h-px w-8 bg-accent" />
-        {agentsEn.label}
-      </p>
-      <p className="mt-4 max-w-read text-mist">{agentsEn.intro}</p>
-      <AgentCardsEn />
+      <SectionHeading title={servicesPageEn.h1} intro={accueil.en.servicesIntro} />
+      <GrilleServices langue="en" />
     </Container>
   );
 }
@@ -378,7 +278,6 @@ export function CaseStudyEn() {
               </TextLink>{" "}
               {c.siteNote}
             </p>
-            <p className="mt-6 max-w-read text-mist">{c.context}</p>
 
             <dl className="mt-shelf grid grid-cols-2 gap-px overflow-hidden rounded-frame border border-line bg-line">
               {c.chiffres.map((x) => (
@@ -398,28 +297,10 @@ export function CaseStudyEn() {
             <Showcase en slot={6} />
             <p className="mt-4 text-small text-mute">{c.budget}</p>
 
-            <p className="mt-shelf max-w-read border-l-2 border-line-strong pl-5 text-small text-mute">{c.contenu}</p>
           </div>
 
           <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-            <h3 className="text-small font-semibold text-bone">{c.qualiteTitre}</h3>
-            <dl className="mt-6 space-y-px overflow-hidden rounded-card border border-line bg-line">
-              {c.qualite.map((q) => (
-                <div key={q.libelle} className="flex items-baseline gap-5 bg-ink-raised px-5 py-4">
-                  <dt className="sr-only">{q.libelle}</dt>
-                  <dd className="flex items-baseline gap-5">
-                    <span className="w-[4.5rem] shrink-0 font-display text-subtitle font-bold whitespace-nowrap text-bone">
-                      {q.valeur}
-                    </span>
-                    <span aria-hidden="true" className="text-small text-mist">
-                      {q.libelle}
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <h3 className="mt-shelf text-small font-semibold text-bone">{c.evolutionTitre}</h3>
+            <h3 className="text-small font-semibold text-bone">{c.evolutionTitre}</h3>
             <ol className="mt-6 space-y-4">
               {c.evolution.map((s, i) => {
                 const derniere = i === c.evolution.length - 1;
@@ -450,9 +331,31 @@ export function CaseStudyEn() {
                 );
               })}
             </ol>
-            <p className="mt-5 max-w-read text-small text-mist">{c.evolutionNote}</p>
+            <details className="group mt-shelf rounded-card border border-line bg-ink-raised/60 px-5 py-2">
+              <summary className="flex min-h-12 cursor-pointer items-center text-small font-semibold text-link">
+                {accueil.en.detailCampagne}
+              </summary>
+              <div className="pb-5">
+            <p className="mt-3 max-w-read text-small text-mist">{c.context}</p>
+            <p className="mt-4 max-w-read text-small text-mist">{c.evolutionNote}</p>
+            <h3 className="mt-6 text-small font-semibold text-bone">{c.qualiteTitre}</h3>
+            <dl className="mt-6 space-y-px overflow-hidden rounded-card border border-line bg-line">
+              {c.qualite.map((q) => (
+                <div key={q.libelle} className="flex items-baseline gap-5 bg-ink-raised px-5 py-4">
+                  <dt className="sr-only">{q.libelle}</dt>
+                  <dd className="flex items-baseline gap-5">
+                    <span className="w-[4.5rem] shrink-0 font-display text-subtitle font-bold whitespace-nowrap text-bone">
+                      {q.valeur}
+                    </span>
+                    <span aria-hidden="true" className="text-small text-mist">
+                      {q.libelle}
+                    </span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
-            <h3 className="mt-shelf text-small font-semibold text-bone">{c.workTitle}</h3>
+            <h3 className="mt-6 text-small font-semibold text-bone">{c.workTitle}</h3>
             <ul className="mt-6 space-y-4 border-t border-line pt-6">
               {c.work.map((item) => (
                 <li key={item} className="relative max-w-read pl-6 text-mist">
@@ -461,7 +364,9 @@ export function CaseStudyEn() {
                 </li>
               ))}
             </ul>
-
+            <p className="mt-6 max-w-read border-l-2 border-line-strong pl-5 text-small text-mute">{c.contenu}</p>
+              </div>
+            </details>
             <p className="mt-6 max-w-read text-micro text-mute">{c.source}</p>
 
             <ButtonLink href="/en/book" variant="secondary" className="mt-shelf">
@@ -497,18 +402,14 @@ export function WebsiteOfferEn() {
 export function AboutShortEn() {
   return (
     <Container as="section" id="about" className="py-section">
-      <div className="grid-12 items-center gap-y-shelf">
-        <div data-reveal className="col-span-12 lg:col-span-8">
-          <h2 className="text-display-2 text-bone">{aboutShortEn.title}</h2>
-          {aboutShortEn.body.map((p) => (
-            <p key={p} className="mt-6 max-w-read text-lead text-mist">
-              {p}
-            </p>
-          ))}
-          <p className="mt-8 text-small text-mute">
+      <div data-reveal>
+        <h2 className="text-display-2 text-bone">{aboutShortEn.title}</h2>
+        <PointsIcones langue="en" />
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <p className="text-small text-mute">
             {site.founder.name} — {aboutShortEn.founderTitle}
           </p>
-          <ButtonLink href={aboutShortEn.cta.href} variant="secondary" className="mt-shelf">
+          <ButtonLink href={aboutShortEn.cta.href} variant="secondary">
             {aboutShortEn.cta.label}
           </ButtonLink>
         </div>
@@ -528,7 +429,7 @@ export function FaqEn() {
         />
         <div data-reveal className="col-span-12 lg:col-span-7 lg:col-start-6">
           <Accordion
-            items={faqsEn.map((faq) => ({
+            items={faqsEn.slice(0, 5).map((faq) => ({
               question: faq.question,
               answer: faq.answer.map((p) => (
                 <p key={p} className="mt-0 mb-4 max-w-read last:mb-0">
@@ -537,6 +438,23 @@ export function FaqEn() {
               )),
             }))}
           />
+          {faqsEn.length > 5 ? (
+            <details className="group mt-6">
+              <summary className="inline-flex min-h-11 cursor-pointer items-center text-small font-semibold text-link group-open:mb-4">
+                {accueil.en.autresQuestions}
+              </summary>
+              <Accordion
+                items={faqsEn.slice(5).map((faq) => ({
+                  question: faq.question,
+                  answer: faq.answer.map((p) => (
+                    <p key={p} className="mt-0 mb-4 max-w-read last:mb-0">
+                      {p}
+                    </p>
+                  )),
+                }))}
+              />
+            </details>
+          ) : null}
         </div>
       </div>
     </Container>

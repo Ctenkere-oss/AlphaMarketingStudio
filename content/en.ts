@@ -109,7 +109,7 @@ export const footerEn = {
 export const heroEn = {
   h1: "Reach local customers with Facebook and Instagram ads.",
   lead:
-    "We help Greater Montréal businesses generate leads with Facebook and Instagram ads. We also build websites, produce videos and automate follow-up so your team can respond faster.",
+    "We help Greater Montréal businesses generate leads with Facebook and Instagram ads.",
   ctaPrimary: { href: "/en/book", label: "Book a call" },
   ctaSecondary: { href: "/en/services", label: "See our services" },
   assurances: ["Reply within 2 business days", "No commitment", "Clear monthly report"],
@@ -308,7 +308,7 @@ export const faqsEn: { question: string; answer: string[] }[] = [
   {
     question: "Why work with a studio rather than a big agency?",
     answer: [
-      "Because at an agency, a small business budget rarely lands on the best strategist's desk. You talk to an account manager, who relays to someone you'll never meet, and part of your fees pays for that chain.",
+      "Because at an agency, a budget like yours rarely lands on the best strategist's desk. You talk to an account manager, who relays to someone you'll never meet, and part of your fees pays for that chain.",
       "Here there's no middleman: the studio that builds your ad account is also the one answering your emails and walking you through your report. The honest trade-off: we take on a limited number of mandates at a time, and sometimes we have to say no.",
     ],
   },
@@ -360,8 +360,8 @@ export const servicesEn: ServiceEn[] = [
     frSlug: "publicite-meta",
     tier: "principal",
     nav: "Meta ads",
-    h1: "Meta ad management for Montréal small businesses",
-    metaTitle: "Facebook and Instagram ads for Montréal small businesses",
+    h1: "Meta ad management in Montréal",
+    metaTitle: "Facebook and Instagram ads in Montréal",
     metaDescription:
       "Facebook and Instagram campaign management for Greater Montréal businesses: account structure, constant testing, optimized for the real cost of a customer.",
     promise:
@@ -400,7 +400,7 @@ export const servicesEn: ServiceEn[] = [
       {
         heading: "The account structure we build",
         paragraphs: [
-          "We use a deliberately simple structure, because a small business budget can't support complexity. One campaign per business goal, rarely more than two at once. Inside, two or three ad sets at most: a broad audience left to the algorithm, a retargeting audience of site visitors and people who watched more than half of a video, and sometimes a lookalike audience built from your customer list.",
+          "We use a deliberately simple structure, because a modest budget can't support complexity. One campaign per business goal, rarely more than two at once. Inside, two or three ad sets at most: a broad audience left to the algorithm, a retargeting audience of site visitors and people who watched more than half of a video, and sometimes a lookalike audience built from your customer list.",
           "The budget is managed at the campaign level rather than split by hand between ad sets. Meta allocates better than a human, as long as it has enough volume in one place. Under $1,000 a month, multiplying ad sets is the fastest way to never leave the learning phase.",
         ],
       },
@@ -444,9 +444,9 @@ export const servicesEn: ServiceEn[] = [
     frSlug: "creation-site-web",
     tier: "appui",
     nav: "Website design",
-    h1: `Small business websites for ${price(web)}`,
-    metaTitle: `Montréal web design for small businesses | ${price(web)}`,
-    metaDescription: `Small business website in Montréal: ${price(web)} flat, ready ${jours} business days after your answers, maintenance from ${price(entretien)}/month. What's included and what isn't.`,
+    h1: `Business websites for ${price(web)}`,
+    metaTitle: `Montréal web design | ${price(web)}`,
+    metaDescription: `Business website in Montréal: ${price(web)} flat, ready ${jours} business days after your answers, maintenance from ${price(entretien)}/month. What's included and what isn't.`,
     promise:
       "A site that loads fast, reads well on a phone and makes people want to call. You see a first version before you pay anything.",
     forWhom:
@@ -821,7 +821,7 @@ export const aboutEn = {
   difference: {
     heading: "What a big agency does differently",
     paragraphs: [
-      "At an agency, a small business's $1,500-a-month budget doesn't land on the best strategist's desk. It goes to an account manager, who relays your questions to someone you'll never meet. Part of what you pay keeps that chain running.",
+      "At an agency, a $1,500-a-month budget doesn't land on the best strategist's desk. It goes to an account manager, who relays your questions to someone you'll never meet. Part of what you pay keeps that chain running.",
       "Here there's no chain. The studio that builds your ad account is also the one answering your emails and walking you through your report. When something isn't working, you know the day we see it.",
       "The honest trade-off: we take on a limited number of mandates at a time, and we sometimes turn work down. A thirty-person agency will never tell you no.",
     ],
