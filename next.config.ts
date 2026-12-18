@@ -36,6 +36,17 @@ const nextConfig: NextConfig = {
         destination: "/services/tournage-video-marketing",
         permanent: true,
       },
+      // Le SEO local n'est plus un service seul : il fait partie de la création de site web.
+      {
+        source: "/services/seo-local",
+        destination: "/services/creation-site-web",
+        permanent: true,
+      },
+      {
+        source: "/en/services/local-seo",
+        destination: "/en/services/website-design",
+        permanent: true,
+      },
     ];
   },
 

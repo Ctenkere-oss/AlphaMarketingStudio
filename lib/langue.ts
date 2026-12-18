@@ -19,7 +19,6 @@ export const pagesAnglaises: Record<string, string> = {
   "/services/creation-site-web": "/en/services/website-design",
   "/services/gestion-reseaux-sociaux": "/en/services/social-media-management",
   "/services/tournage-video-marketing": "/en/services/video-production",
-  "/services/seo-local": "/en/services/local-seo",
   "/a-propos": "/en/about",
   "/contact": "/en/contact",
   "/reservation": "/en/book",

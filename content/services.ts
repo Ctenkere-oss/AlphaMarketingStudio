@@ -335,73 +335,6 @@ export const services: Service[] = [
     closing:
       "Réservez une consultation gratuite : vous nous parlez de votre entreprise et de vos objectifs, et nous vous proposons le forfait qui vous convient.",
   },
-  {
-    slug: "seo-local",
-    tier: "appui",
-    nav: "SEO local",
-    h1: "SEO local à Montréal pour PME et professionnels",
-    metaTitle: "SEO local à Montréal et Laval pour PME et professionnels",
-    metaDescription:
-      "Référencement local pour PME de Montréal et Laval : fiche Google Entreprise, fondations techniques et pages de service qui répondent aux recherches réelles.",
-    promise:
-      "Apparaître quand quelqu'un de votre quartier cherche exactement ce que vous vendez, sans payer pour chaque clic.",
-    forWhom:
-      "Entreprises avec une clientèle géographique : celles dont les clients écrivent le nom d'une ville ou d'un quartier dans leur recherche.",
-    deliverables: [
-      "Fiche Google Entreprise complète : catégories, services, zone, photos, questions",
-      "Analyse technique du site : vitesse, structure des titres, données structurées, mobile",
-      "Une page par service et par zone principale, écrite pour la recherche réelle",
-      "Cohérence du nom, de l'adresse et du téléphone sur les annuaires qui comptent",
-      "Suivi des positions sur les expressions qui amènent des clients",
-    ],
-    measure: [
-      "Appels et demandes d'itinéraire issus de la fiche Google",
-      "Positions sur les expressions locales visées, pas sur des mots vides de volume",
-      "Trafic de recherche non payé vers les pages de service",
-    ],
-    excluded: [
-      "L'achat de liens entrants, qui finit par coûter une pénalité",
-      "Les garanties de première position : personne ne contrôle l'algorithme de Google",
-      "Le référencement national ou international, hors de notre terrain",
-    ],
-    price: "Sur soumission. Souvent inclus dans un mandat plus large.",
-    intro: [
-      "Le SEO local, c'est le levier qui continue de produire quand vous arrêtez de payer. Il est plus lent que la publicité, il demande des fondations propres, et c'est précisément pour ça qu'il est encore accessible : la plupart de vos concurrents ne s'en occupent pas.",
-      "Pour une PME du Grand Montréal, la bataille ne se joue pas sur des expressions générales. Elle se joue sur les recherches faites avec une intention immédiate, souvent depuis un téléphone, avec un nom de quartier ou de ville dedans.",
-    ],
-    sections: [
-      {
-        heading: "La fiche Google avant le site",
-        paragraphs: [
-          "Sur une recherche locale, l'encadré de cartes occupe la première chose que voit un utilisateur mobile. Y figurer dépend d'abord de votre fiche Google Entreprise, pas de votre site.",
-          "Une fiche qui travaille est une fiche complète : la bonne catégorie principale, les services listés un par un, la zone desservie, des photos récentes, les heures exactes incluant les congés fériés, et les questions fréquentes remplies. Ça se règle en quelques heures et c'est souvent le geste qui donne le résultat le plus rapide de tout un mandat.",
-        ],
-      },
-      {
-        heading: "Les fondations techniques",
-        paragraphs: [
-          "Google sert en priorité les pages qui s'affichent vite sur un téléphone en réseau cellulaire. Un site lourd, mal découpé ou sans structure de titres cohérente part avec un handicap que le contenu ne rattrape pas complètement.",
-          "L'analyse technique couvre la vitesse de chargement et la stabilité de l'affichage, la hiérarchie des titres, les données structurées qui décrivent votre entreprise et vos services, les balises de titre et de description propres à chaque page, et l'absence de pages orphelines ou dupliquées.",
-        ],
-      },
-      {
-        heading: "Une page par intention",
-        paragraphs: [
-          "Une page « Services » qui liste sept prestations en un paragraphe chacune ne se positionne sur aucune. La solution est d'écrire une page complète par service, et lorsque le volume le justifie, par zone : le service, les cas concrets, les prix ou les fourchettes, les questions fréquentes, et un moyen évident d'entrer en contact.",
-          "Ces pages ont un deuxième effet, souvent sous-estimé : elles font baisser le coût de vos publicités. Une annonce qui envoie vers une page précise convertit mieux qu'une annonce qui envoie vers l'accueil, et Meta comme Google récompensent cette pertinence.",
-        ],
-      },
-      {
-        heading: "Le temps que ça prend",
-        paragraphs: [
-          "La fiche Google peut bouger en deux à quatre semaines. Les pages de service demandent généralement trois à six mois avant de se stabiliser dans les résultats, davantage dans un secteur concurrentiel comme le droit ou la rénovation à Montréal.",
-          "C'est pour cette raison que nous recommandons rarement de commencer par le SEO seul. La combinaison qui fonctionne pour une PME : la publicité Meta amène des clients tout de suite, le SEO local réduit la dépendance à ce budget au fil des mois.",
-        ],
-      },
-    ],
-    closing:
-      "Réservez une consultation gratuite : vous nous parlez de votre entreprise et de votre secteur, et nous vous préparons une soumission.",
-  },
 ];
 
 export const servicesBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
@@ -410,16 +343,16 @@ export const mainService = services.find((s) => s.tier === "principal")!;
 export const supportServices = services.filter((s) => s.tier === "appui");
 
 export const servicesPage = {
-  h1: "La publicité Meta au centre, quatre services autour",
+  h1: "La publicité Meta au centre, trois services autour",
   metaTitle: "Publicité Meta à Montréal — services d'Alpha Marketing",
   metaDescription:
-    "Publicités Meta pour PME du Grand Montréal, quatre services qui les rendent plus rentables, et deux agents IA : prospection B2B et réceptionniste 24/7.",
+    "Publicités Meta pour PME du Grand Montréal, trois services qui les rendent plus rentables, et deux agents IA : prospection B2B et réceptionniste 24/7.",
   intro:
-    "Notre produit principal, c'est la gestion de campagnes de publicité Meta : c'est là que nous passons nos journées, et c'est ce qui produit des résultats en semaines plutôt qu'en mois. Autour, quatre services qui se prennent seuls ou avec la publicité, et qui rendent chaque dollar investi plus rentable. À côté, le studio conçoit deux agents IA : l'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
+    "Notre produit principal, c'est la gestion de campagnes de publicité Meta : c'est là que nous passons nos journées, et c'est ce qui produit des résultats en semaines plutôt qu'en mois. Autour, trois services qui se prennent seuls ou avec la publicité, et qui rendent chaque dollar investi plus rentable. À côté, le studio conçoit deux agents IA : l'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
   mainLabel: "Le produit principal",
   supportLabel: "Les services complémentaires",
   supportIntro:
     "Chacun se prend seul ou avec la publicité, et chacun règle un problème qui fait monter votre coût par client : une page d'arrivée qui ne convertit pas, un profil social endormi que le prospect consulte avant d'appeler, un manque de vidéos pour alimenter vos publicités, une absence en recherche locale qui vous rend dépendant du budget publicitaire.",
   pricingNote:
-    `${mentionPrix} Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Le SEO local et les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.`,
+    `${mentionPrix} Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.`,
 } as const;

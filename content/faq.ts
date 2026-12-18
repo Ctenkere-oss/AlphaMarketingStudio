@@ -15,7 +15,7 @@ export const faqs: Faq[] = [
     question: "Combien coûtent vos services ?",
     answer: [
       `Nos prix sont affichés sur la page de chaque service. La gestion des publicités Meta commence à ${prix(949)} par mois, la gestion des réseaux sociaux à ${prix(349)} par mois, le tournage vidéo avec sa mise en marché à ${prix(1999)}, et le site web est à ${prix(site.pricing.website.amount)}. L'assistant IA FLAIR s'installe à partir de ${prix(949)}, et l'agent de prospection ALFA commence à ${prix(649)} par mois.`,
-      `${mentionPrix} Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Le SEO local et les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.`,
+      `${mentionPrix} Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.`,
     ],
   },
   {
@@ -36,7 +36,7 @@ export const faqs: Faq[] = [
     question: "Combien de temps avant de voir des résultats ?",
     answer: [
       "Pour la publicité Meta, les premières demandes arrivent généralement dans les deux à trois semaines, le temps que les campagnes sortent de leur phase d'apprentissage. Le premier mois sert autant à apprendre qu'à vendre : c'est là qu'on découvre quelles publicités et quelles audiences tiennent.",
-      "Pour le SEO local, la fiche Google peut bouger en deux à quatre semaines, tandis que les pages de service demandent trois à six mois. Pour le contenu organique, l'effet se mesure sur six mois de régularité, pas sur trois publications.",
+      "Pour votre fiche d'établissement Google, les résultats peuvent bouger en deux à quatre semaines, tandis que les pages de service de votre site demandent trois à six mois pour se positionner. Pour le contenu organique, l'effet se mesure sur six mois de régularité, pas sur trois publications.",
     ],
   },
   {

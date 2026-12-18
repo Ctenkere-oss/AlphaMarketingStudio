@@ -13,7 +13,7 @@ Voici ce que nous proposons, et c'est simple : une consultation gratuite.
 **Pendant l'appel, on parle :**
 
 - de votre entreprise, de vos clients et de vos objectifs ;
-- des services qui correspondent à votre besoin : publicité Meta, site web, réseaux sociaux, SEO local ;
+- des services qui correspondent à votre besoin : publicité Meta, site web, réseaux sociaux, tournage vidéo ;
 - de ce que ça coûterait, et dans quels délais ;
 - et, si vos clients vous joignent par téléphone ou par messages, de ce qu'un assistant IA pourrait prendre en charge.
 
