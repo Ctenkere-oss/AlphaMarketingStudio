@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ordreAvecDebut } from "@/lib/ordre-videos";
 import { TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ServiceMark } from "./ServiceBlock";
@@ -30,9 +31,9 @@ const galleries: Record<number, number[]> = {
   5: [3],
   6: [4],
 };
-// La version sous-titrée d'Entrée express (10) remplace l'ancienne (0) dans le portfolio.
-// Jamais deux vidéos de la même personne à la suite (Me Barry, Rama, Adrian).
-const portfolio = [4, 1, 11, 14, 5, 8, 13, 16, 6, 3, 10, 9, 12, 15, 7, 2];
+// Portfolio : Adrian, Rama, Adrian, Rama, Me Barry, puis le reste mélangé (voir lib/ordre-videos).
+// La version sous-titrée d'Entrée express (10) remplace l'ancienne (0).
+const restePortfolio = [5, 6, 12, 7, 4, 14, 3, 9, 15, 2, 1];
 const siteAcProductions = "https://www.ac-production.com/";
 
 function introduction(slot: number | undefined, en: boolean) {
@@ -57,7 +58,7 @@ function watchMotion(callback: () => void) {
 }
 
 export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) {
-  const ids = slot === undefined ? portfolio : galleries[slot];
+  const [ids] = useState(() => (slot === undefined ? ordreAvecDebut(restePortfolio) : galleries[slot]));
   const [index, setIndex] = useState(0);
   // Lecture continue, sans pause ; seul un appareil réglé pour réduire les animations l'arrête.
   const reduced = useSyncExternalStore(watchMotion, () => window.matchMedia(motionQuery).matches, () => false);
