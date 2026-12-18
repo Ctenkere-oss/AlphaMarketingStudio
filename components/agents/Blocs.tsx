@@ -26,6 +26,7 @@ export function AgentHero({
   titre,
   promesse,
   actions,
+  visuel,
 }: {
   trail: { name: string; path: string }[];
   nom: string;
@@ -35,12 +36,11 @@ export function AgentHero({
   titre: string;
   promesse: string;
   actions: Lien[];
+  /** Démonstration affichée à droite du texte (sous le texte sur téléphone). */
+  visuel?: React.ReactNode;
 }) {
-  return (
-    <div className="relative isolate overflow-hidden">
-      <div className="backdrop-halo opacity-60" aria-hidden="true" />
-      <Container className="relative z-10 pt-12 pb-10 lg:pb-14">
-        <Breadcrumbs trail={trail} />
+  const texte = (
+    <>
         <p className="flex items-center gap-3 text-small text-mute">
           <span aria-hidden="true" className="h-px w-8 bg-accent" />
           {etiquette}
@@ -60,6 +60,21 @@ export function AgentHero({
             </ButtonLink>
           ))}
         </div>
+    </>
+  );
+  return (
+    <div className="relative isolate overflow-hidden">
+      <div className="backdrop-halo opacity-60" aria-hidden="true" />
+      <Container className="relative z-10 pt-12 pb-10 lg:pb-14">
+        <Breadcrumbs trail={trail} />
+        {visuel ? (
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16">
+            <div>{texte}</div>
+            <div>{visuel}</div>
+          </div>
+        ) : (
+          texte
+        )}
       </Container>
     </div>
   );

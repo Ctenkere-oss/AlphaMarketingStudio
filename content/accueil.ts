@@ -30,7 +30,7 @@ export const accueil = {
       { href: "/services/creation-site-web", mark: "web", nom: "Création de site web", ligne: "Un site rapide, prêt en 5 jours ouvrables.", prix: `${prix(web)} ou ${prix(google)} avec Google` },
       { href: "/services/gestion-reseaux-sociaux", mark: "social", nom: "Gestion des réseaux sociaux", ligne: "Des profils actifs, sans y passer vos soirées.", prix: `Dès ${prix(349)} par mois` },
       { href: "/services/tournage-video-marketing", mark: "video", nom: "Tournage vidéo + marketing", ligne: "Des vidéos tournées sur place pour vos publicités.", prix: `Dès ${prix(1999)}` },
-      { href: "/services/alfa-prospection-b2b", mark: "alfa", nom: "ALFA, prospection B2B", ligne: "Un agent IA qui trouve vos prochains clients.", prix: `Dès ${prix(649)} par mois` },
+      { href: "/services/alfa-prospection-b2b", mark: "alfa", nom: "ALFA, prospection B2B", ligne: "Un agent IA qui trouve et note vos prochains clients.", prix: `Dès ${prix(649)} par mois` },
       { href: "/services/flair-receptionniste-ia", mark: "flair", nom: "FLAIR, réceptionniste IA", ligne: "Un agent IA qui répond à vos clients, jour et nuit.", prix: `Dès ${prix(949)}` },
     ] satisfies CarteService[],
     sansIntermediaire: [
@@ -49,7 +49,7 @@ export const accueil = {
       { href: "/en/services/website-design", mark: "web", nom: "Website design", ligne: "A fast site, ready in 5 business days.", prix: `${price(web)} or ${price(google)} with Google` },
       { href: "/en/services/social-media-management", mark: "social", nom: "Social media management", ligne: "Active profiles without spending your evenings on them.", prix: `From ${price(349)} a month` },
       { href: "/en/services/video-production", mark: "video", nom: "Video production + marketing", ligne: "Videos shot on site to feed your ads.", prix: `From ${price(1999)}` },
-      { href: "/services/alfa-prospection-b2b", mark: "alfa", nom: "ALFA, B2B prospecting", ligne: "An AI agent that finds your next customers.", prix: `From ${price(649)} a month` },
+      { href: "/services/alfa-prospection-b2b", mark: "alfa", nom: "ALFA, B2B prospecting", ligne: "An AI agent that finds and scores your next customers.", prix: `From ${price(649)} a month` },
       { href: "/services/flair-receptionniste-ia", mark: "flair", nom: "FLAIR, AI receptionist", ligne: "An AI agent that answers your customers, day and night.", prix: `From ${price(949)}` },
     ] satisfies CarteService[],
     sansIntermediaire: [

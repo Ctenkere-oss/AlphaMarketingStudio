@@ -325,7 +325,7 @@ export const agentsEn = {
       acronyme: "Autonomous Lead Finding Agent",
       href: "/services/alfa-prospection-b2b",
       carte:
-        "An AI agent that finds B2B prospects, checks each one, writes to them from your own inbox and hands your team phone numbers to call. Built to follow Canada's anti-spam law (CASL) and Québec's Law 25.",
+        "An AI agent that finds B2B prospects in your niches, scores how relevant each one is, writes to them from your own inbox and hands your team phone numbers to call. Built to follow Canada's anti-spam law (CASL) and Québec's Law 25.",
       prix: `From ${price(649)} / month`,
     },
     {

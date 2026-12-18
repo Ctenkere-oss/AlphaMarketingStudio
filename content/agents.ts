@@ -53,9 +53,9 @@ export const alfa = {
 
   h1: "Des prospects trouvés, vérifiés et contactés pour vous",
   promesse:
-    "Dans le respect des règles canadiennes anti-pourriel. ALFA trouve des entreprises qui correspondent à votre cible, vérifie chacune, leur envoie un premier courriel personnalisé depuis votre propre boîte, et remet à votre équipe une liste de numéros d'entreprise à appeler. Côté courriel, vous n'avez rien à faire.",
+    "Dans le respect des règles canadiennes anti-pourriel. ALFA trouve des entreprises pertinentes pour vos niches, vérifie et note chacune selon sa pertinence, leur envoie un premier courriel personnalisé depuis votre propre boîte, et remet à votre équipe une liste de numéros d'entreprise à appeler. Côté courriel, vous n'avez rien à faire.",
   carte:
-    "Un agent IA qui trouve des prospects B2B, vérifie chacun, leur écrit depuis votre boîte et livre à votre équipe des numéros à appeler.",
+    "Un agent IA qui trouve des prospects B2B dans vos niches, note leur pertinence, leur écrit depuis votre boîte et livre à votre équipe des numéros à appeler.",
   prixCarte: "À partir de 649 $ / mois",
   boutonHero: "Choisir mon forfait",
 
@@ -65,12 +65,12 @@ export const alfa = {
     {
       titre: "Recherche",
       texte:
-        "ALFA cherche les entreprises qui correspondent à votre cible — un secteur dans une ville, par exemple les studios de Pilates à Montréal — dans les fiches d'entreprise Google.",
+        "ALFA cherche les entreprises qui correspondent précisément à vos niches — un secteur dans une ville, par exemple les studios de Pilates à Montréal — dans les fiches d'entreprise Google.",
     },
     {
-      titre: "Vérification",
+      titre: "Vérification et note",
       texte:
-        "Il écarte les doublons, vos clients, les entreprises déjà contactées et celles de votre liste d'exclusion. Puis il visite le site de chacune, en respectant ses consignes aux robots, pour relever le courriel général et le numéro qu'elle publie elle-même — et il note où et quand il les a trouvés.",
+        "Il écarte les doublons, vos clients, les entreprises déjà contactées et celles de votre liste d'exclusion. Puis il visite le site de chacune, en respectant ses consignes aux robots, pour relever le courriel général et le numéro qu'elle publie elle-même — et il note où et quand il les a trouvés. Il attribue ensuite à chacune une note de pertinence, critère par critère, accompagnée d'un court commentaire qui explique pourquoi elle correspond à vos niches : vous voyez d'un coup d'œil les prospects les plus qualifiés.",
     },
     {
       titre: "Courriel personnalisé",
@@ -85,7 +85,7 @@ export const alfa = {
     {
       titre: "Liste d'appels",
       texte:
-        "Chaque jour, votre équipe reçoit des numéros d'entreprise vérifiés à appeler. Ce sont de vraies personnes de votre équipe qui appellent.",
+        "Chaque jour, votre équipe reçoit des numéros d'entreprise vérifiés, classés du plus qualifié au moins qualifié, avec la note et les commentaires de chacun. Ce sont de vraies personnes de votre équipe qui appellent.",
     },
     {
       titre: "Réponses et rapports",
@@ -138,7 +138,7 @@ export const alfa = {
     {
       titre: "Chaque jour",
       texte:
-        "Prospects trouvés, courriels envoyés, numéros livrés, et la justification légale de chaque courriel.",
+        "Prospects trouvés et notés, courriels envoyés, numéros livrés, et la justification légale de chaque courriel.",
     },
     { titre: "Chaque semaine", texte: "Les sept derniers jours, regroupés." },
     { titre: "Chaque mois", texte: "Le mois complet, regroupé." },
