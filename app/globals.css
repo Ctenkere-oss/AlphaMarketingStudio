@@ -252,27 +252,6 @@ html.fenetre-ouverte {
   }
 }
 
-/* ---- Voile de transition entre pages ---- */
-.voile-transition {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  pointer-events: none;
-  transform: scaleY(0);
-  transform-origin: bottom;
-  background: linear-gradient(120deg, var(--color-indigo-deep), var(--color-violet-deep));
-}
-.voile-transition[data-balaie="true"] {
-  animation: voile-balaie 380ms var(--ease-out-soft) both;
-}
-
-@keyframes voile-balaie {
-  0% { transform: scaleY(0); transform-origin: bottom; }
-  45% { transform: scaleY(1); transform-origin: bottom; }
-  55% { transform: scaleY(1); transform-origin: top; }
-  100% { transform: scaleY(0); transform-origin: top; }
-}
-
 /* ============================================================
    Texte long (blogue, pages légales)
    ============================================================ */

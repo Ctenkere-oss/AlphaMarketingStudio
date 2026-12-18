@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ServiceMark } from "./ServiceBlock";
 
-// Libellés accessibles (français, anglais), dans l'ordre des fichiers ams-clip-0 à ams-clip-9.
+// Libellés accessibles (français, anglais), dans l'ordre des fichiers ams-clip-0 à ams-clip-13.
 const clips = [
   ["Entrée express", "Express Entry"],
   ["5 raisons", "5 reasons"],
@@ -16,13 +17,19 @@ const clips = [
   ["Vidéo immobilière réalisée par Adrian", "Real estate video by Adrian"],
   ["Les trois erreurs avec Rama", "Three mistakes with Rama"],
   ["Capsule vidéo", "Video clip"],
+  ["Entrée express, version sous-titrée par Adrian", "Express Entry, subtitled version by Adrian"],
+  ["Publicité pour la construction réalisée par Adrian", "Construction ad by Adrian"],
+  ["Capsule « grandes marques » réalisée par Adrian", "“Big brands” video by Adrian"],
+  ["Publicité pour concessionnaire automobile réalisée par Adrian", "Car dealership ad by Adrian"],
 ];
 const galleries: Record<number, number[]> = {
-  3: [1, 8, 5, 6, 7],
+  3: [1, 8, 10, 11, 12, 13, 5, 6, 7],
   5: [3],
   6: [4],
 };
-const portfolio = [4, 1, 5, 8, 3, 6, 0, 9, 7, 2];
+// La version sous-titrée d'Entrée express (10) remplace l'ancienne (0) dans le portfolio.
+const portfolio = [4, 1, 11, 5, 8, 13, 3, 6, 10, 9, 12, 7, 2];
+const siteAcProductions = "https://www.ac-production.com/";
 
 function introduction(slot: number | undefined, en: boolean) {
   if (slot === 6) return en ? "The video used in the Bill C-12 campaign" : "La publicité vidéo de la campagne sur la loi C-12";
@@ -139,6 +146,15 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
           </button>
         ))}
       </div>
+      {slot === 3 && (
+        <p className="mt-4">
+          <TextLink href={siteAcProductions} standalone>
+            {en ? "Visit the AC Productions website" : "Visiter le site d’AC Productions"}
+            <span aria-hidden="true">&nbsp;↗</span>
+            <span className="sr-only">{en ? " (opens in a new tab)" : " (s’ouvre dans un nouvel onglet)"}</span>
+          </TextLink>
+        </p>
+      )}
     </Container>
   );
 }

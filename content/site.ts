@@ -148,6 +148,8 @@ export const site = {
 
   pricing: {
     website: { amount: 499, currency: "CAD", label: "499 $" },
+    /** Deuxième forfait : le site, plus la fiche d'établissement Google et le SEO. */
+    websiteGoogle: { amount: 749, currency: "CAD", label: "749 $" },
     /**
      * Entretien du site. Prix de base minimum : il peut
      * augmenter selon la taille de l'entreprise, le trafic, etc.

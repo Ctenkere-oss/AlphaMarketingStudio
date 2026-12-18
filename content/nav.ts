@@ -19,7 +19,6 @@ export const servicesMenu: { title: string; items: NavItem[] }[] = [
       { href: "/services/creation-site-web", label: "Création de site web" },
       { href: "/services/gestion-reseaux-sociaux", label: "Gestion des réseaux sociaux" },
       { href: "/services/tournage-video-marketing", label: "Tournage vidéo + marketing" },
-      { href: "/services/seo-local", label: "SEO local" },
     ],
   },
   {
@@ -39,7 +38,6 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { href: "/services/creation-site-web", label: "Création de site web" },
       { href: "/services/gestion-reseaux-sociaux", label: "Gestion des réseaux sociaux" },
       { href: "/services/tournage-video-marketing", label: "Tournage vidéo + marketing" },
-      { href: "/services/seo-local", label: "SEO local" },
       { href: "/services/alfa-prospection-b2b", label: "ALFA — prospection B2B" },
       { href: "/services/flair-receptionniste-ia", label: "FLAIR — réceptionniste IA" },
     ],

@@ -19,9 +19,6 @@ export const motion = {
 
   /** Parallaxe. Le §2.5 borne le déplacement à ±8 % de la hauteur. */
   parallax: { amount: 0.07 },
-
-  /** Voile de transition entre pages. */
-  transition: { duration: 0.38 },
 } as const;
 
 /** Vrai quand la personne a demandé à réduire les animations. */

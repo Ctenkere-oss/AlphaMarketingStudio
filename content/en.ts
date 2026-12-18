@@ -46,7 +46,6 @@ export const navEn = {
         { href: "/en/services/website-design", label: "Website design" },
         { href: "/en/services/social-media-management", label: "Social media management" },
         { href: "/en/services/video-production", label: "Video production + marketing" },
-        { href: "/en/services/local-seo", label: "Local SEO" },
       ],
     },
     {
@@ -78,7 +77,6 @@ export const footerEn = {
         { href: "/en/services/website-design", label: "Website design" },
         { href: "/en/services/social-media-management", label: "Social media management" },
         { href: "/en/services/video-production", label: "Video production + marketing" },
-        { href: "/en/services/local-seo", label: "Local SEO" },
         { href: "/en/meta-budget-calculator", label: "Meta budget calculator" },
       ],
     },
@@ -267,8 +265,8 @@ export const faqsEn: { question: string; answer: string[] }[] = [
   {
     question: "How much do your services cost?",
     answer: [
-      `Our prices are listed on each service page. Meta ad management starts at ${price(949)} a month, social media management at ${price(349)} a month, video production with marketing at ${price(1999)}, and a website is ${price(web)}. The FLAIR AI assistant is installed from ${price(949)}, and the ALFA prospecting agent starts at ${price(649)} a month.`,
-      `${taxNote} The ad budget is never included: you pay it directly to Meta. Local SEO and custom projects get a written quote before any commitment.`,
+      `Our prices are listed on each service page. Meta ad management starts at ${price(949)} a month, social media management at ${price(349)} a month, video production with marketing at ${price(1999)}, and a website is ${price(web)}, or ${price(site.pricing.websiteGoogle.amount)} with your Google Business Profile and SEO. The FLAIR AI assistant is installed from ${price(949)}, and the ALFA prospecting agent starts at ${price(649)} a month.`,
+      `${taxNote} The ad budget is never included: you pay it directly to Meta. Custom projects get a written quote before any commitment.`,
     ],
   },
   {
@@ -289,7 +287,7 @@ export const faqsEn: { question: string; answer: string[] }[] = [
     question: "How long before I see results?",
     answer: [
       "For Meta ads, the first leads usually come in within two to three weeks, once campaigns are out of their learning phase. The first month is as much about learning as selling: that's when we find out which ads and audiences hold up.",
-      "For local SEO, your Google profile can move within two to four weeks, while service pages take three to six months. For organic content, the effect shows over six months of consistency, not three posts.",
+      "For your Google Business Profile, results can move within two to four weeks, while your website's service pages take three to six months to rank. For organic content, the effect shows over six months of consistency, not three posts.",
     ],
   },
   {
@@ -344,7 +342,7 @@ export const agentsEn = {
 export const websiteOfferEn = {
   label: "The website offer",
   title: `A ${price(web)} website, ready ${jours} business days after your answers`,
-  body: `Three to six pages, written for you, built for phones first, with your Google profile set up. You see a first version before you pay anything.`,
+  body: `Three to six pages, written for you, built for phones first. Add your Google Business Profile and SEO for ${price(site.pricing.websiteGoogle.amount)}. You see a first version before you pay anything.`,
   cta: "See what's included",
   href: "/en/services/website-design",
   orderNote: "The order form is in French; we're happy to do it with you on a 15-minute call.",
@@ -458,7 +456,6 @@ export const servicesEn: ServiceEn[] = [
       "A 3 to 6 page site, written and built from your real information",
       "Copywriting based on your answers to our forms",
       "Designed for phones first, then tablets and desktops",
-      "Google Business Profile created or cleaned up, linked to the site",
       "A working contact form that lands in your inbox",
       "Launch, hosting and security certificate setup, access handed over",
     ],
@@ -474,7 +471,7 @@ export const servicesEn: ServiceEn[] = [
       "Hosting, domain name and any site-specific service fees, paid directly by you",
       "Writing dozens of SEO content pages — that's a separate mandate",
     ],
-    price: `${price(web)} flat. Maintenance from ${price(entretien)} a month (rate varies with certain criteria). Hosting and site-specific fees are yours.`,
+    price: `${price(web)} flat for the website alone, or ${price(site.pricing.websiteGoogle.amount)} with your Google Business Profile and SEO. Maintenance from ${price(entretien)} a month (rate varies with certain criteria). Hosting and site-specific fees are yours.`,
     intro: [
       `A ${price(web)} website for a business raises an eyebrow. That's normal: the same thing is commonly billed between $3,000 and $8,000 in Montréal. This page explains exactly what you get for that price, what you don't, and why the price is possible without a rushed result.`,
       "The offer exists because we meet too many businesses with no website at all. Not because they don't want one: because the first quote they got was $5,000 and the project died there. Meanwhile, their customers search their name on Google and land on an incomplete Facebook page.",
@@ -487,7 +484,6 @@ export const servicesEn: ServiceEn[] = [
           { term: "A first version before you pay", text: "You answer two short forms and we prepare a first version of your site. You decide once you see it." },
           { term: "The copy, written", text: "Your answers to the two forms are enough, or a 15-minute call if you'd rather talk. We write, you correct, we adjust once." },
           { term: "Phone first", text: "More than half of your visitors will be on mobile. The site is designed at 390 pixels wide, then widened." },
-          { term: "Your Google profile", text: "Created or cleaned up, right categories, current hours, linked to the site. It's often what pays off fastest." },
           { term: "A form that works", text: "Requests arrive in your inbox, tested before launch." },
           { term: "Access", text: "The domain and the site are in your name. If you leave, they leave with you." },
         ],
@@ -648,74 +644,6 @@ export const servicesEn: ServiceEn[] = [
     closing:
       "Book a free consultation: tell us about your business and your goals, and we'll suggest the package that fits.",
   },
-  {
-    slug: "local-seo",
-    frSlug: "seo-local",
-    tier: "appui",
-    nav: "Local SEO",
-    h1: "Local SEO in Montréal for businesses and professionals",
-    metaTitle: "Local SEO in Montréal and Laval for small businesses",
-    metaDescription:
-      "Local SEO for Montréal and Laval businesses: Google Business Profile, technical foundations and service pages that answer what people actually search for.",
-    promise:
-      "Show up when someone nearby searches for exactly what you sell, without paying for every click.",
-    forWhom:
-      "Businesses with a local customer base: those whose customers type a city or neighbourhood name into their search.",
-    deliverables: [
-      "Complete Google Business Profile: categories, services, area, photos, Q&A",
-      "Technical review of the site: speed, heading structure, structured data, mobile",
-      "One page per service and main area, written for real searches",
-      "Consistent name, address and phone number across the directories that matter",
-      "Ranking tracking on the phrases that bring in customers",
-    ],
-    measure: [
-      "Calls and direction requests from your Google profile",
-      "Rankings on the targeted local phrases, not on words nobody searches",
-      "Unpaid search traffic to your service pages",
-    ],
-    excluded: [
-      "Buying backlinks, which ends up costing you a penalty",
-      "First-place guarantees: nobody controls Google's algorithm",
-      "National or international SEO, outside our field",
-    ],
-    price: "By quote. Often included in a broader mandate.",
-    intro: [
-      "Local SEO is the lever that keeps producing when you stop paying. It's slower than advertising and needs clean foundations, and that's exactly why it's still within reach: most of your competitors don't bother with it.",
-      "For a Greater Montréal business, the battle isn't fought on broad phrases. It's fought on searches made with immediate intent, often from a phone, with a neighbourhood or city name in them.",
-    ],
-    sections: [
-      {
-        heading: "Your Google profile before your website",
-        paragraphs: [
-          "On a local search, the map box is the first thing a mobile user sees. Appearing there depends first on your Google Business Profile, not your website.",
-          "A profile that works is a complete one: the right main category, services listed one by one, the area served, recent photos, exact hours including holidays, and the FAQ filled in. It takes a few hours and is often the single step that produces the fastest result of a whole mandate.",
-        ],
-      },
-      {
-        heading: "Technical foundations",
-        paragraphs: [
-          "Google favours pages that load quickly on a phone over a cellular network. A heavy site, badly organized or without a coherent heading structure starts with a handicap that content can't fully make up.",
-          "The technical review covers loading speed and display stability, heading hierarchy, structured data describing your business and services, unique title and description tags for each page, and no orphan or duplicate pages.",
-        ],
-      },
-      {
-        heading: "One page per intent",
-        paragraphs: [
-          "A “Services” page listing seven offerings in one paragraph each ranks for none of them. The fix is to write a full page per service, and when the volume justifies it, per area: the service, concrete cases, prices or ranges, common questions, and an obvious way to get in touch.",
-          "Those pages have a second, often underestimated effect: they lower your ad costs. An ad that sends people to a specific page converts better than one that sends them to the home page, and both Meta and Google reward that relevance.",
-        ],
-      },
-      {
-        heading: "How long it takes",
-        paragraphs: [
-          "Your Google profile can move within two to four weeks. Service pages generally take three to six months to settle in the results, longer in a competitive field like law or renovation in Montréal.",
-          "That's why we rarely recommend starting with SEO alone. The combination that works for a small business: Meta ads bring customers in right away, and local SEO reduces your reliance on that budget over the months.",
-        ],
-      },
-    ],
-    closing:
-      "Book a free consultation: tell us about your business and your industry, and we'll prepare a quote.",
-  },
 ];
 
 export const servicesEnBySlug = Object.fromEntries(servicesEn.map((s) => [s.slug, s]));
@@ -723,17 +651,17 @@ export const mainServiceEn = servicesEn.find((s) => s.tier === "principal")!;
 export const supportServicesEn = servicesEn.filter((s) => s.tier === "appui");
 
 export const servicesPageEn = {
-  h1: "Meta ads at the centre, four services around them",
+  h1: "Meta ads at the centre, three services around them",
   metaTitle: "Meta advertising in Montréal — Alpha Marketing services",
   metaDescription:
-    "Meta ads for Greater Montréal businesses, four services that make them more profitable, and two AI agents: B2B prospecting and a 24/7 receptionist.",
+    "Meta ads for Greater Montréal businesses, three services that make them more profitable, and two AI agents: B2B prospecting and a 24/7 receptionist.",
   intro:
-    "Our core service is managing Meta ad campaigns: that's where we spend our days, and it's what produces results in weeks rather than months. Around it, four services you can take alone or with advertising, each making every dollar invested more profitable. Alongside, the studio builds two AI agents: one finds new customers, the other answers the people who write to you or call you.",
+    "Our core service is managing Meta ad campaigns: that's where we spend our days, and it's what produces results in weeks rather than months. Around it, three services you can take alone or with advertising, each making every dollar invested more profitable. Alongside, the studio builds two AI agents: one finds new customers, the other answers the people who write to you or call you.",
   mainLabel: "Our core service",
   supportLabel: "Supporting services",
   supportIntro:
     "Each one can be taken alone or with advertising, and each one fixes a problem that drives up your cost per customer: a landing page that doesn't convert, a dormant social profile that prospects check before calling, not enough videos to feed your ads, no presence in local search leaving you dependent on ad spend.",
-  pricingNote: `${taxNote} The ad budget is never included: you pay it directly to Meta. Local SEO and custom mandates get a written quote before any commitment.`,
+  pricingNote: `${taxNote} The ad budget is never included: you pay it directly to Meta. Custom mandates get a written quote before any commitment.`,
   badge: "Core service",
   forWhom: "Who it's for",
   priceLabel: "Price",
@@ -748,7 +676,6 @@ export const serviceCardMetaEn: Record<string, string> = {
   "social-media-management": "Instagram, Facebook and TikTok",
   "video-production": "Videos and photos shot on site",
   "website-design": `${price(web)} flat, ready in ${jours} business days`,
-  "local-seo": "Montréal, Laval and the North Shore",
 };
 
 // ---------------------------------------------------------------------------
@@ -983,7 +910,7 @@ export const bookingEn = {
 export const contactEn = {
   metaTitle: "Contact us — Alpha Marketing Studio, Montréal agency",
   metaDescription:
-    "Write, call or text us: Meta ads, a $499 website, social media, local SEO or AI agents for Québec businesses. Reply within 2 business days, no commitment.",
+    "Write, call or text us: Meta ads, a $499 website, social media, video or AI agents for Québec businesses. Reply within 2 business days, no commitment.",
   h1: "Let's talk about your business",
   lead:
     "Tell us in a few lines what you sell, to whom, and what you want to fix: advertising, website, social media, video or an AI agent. We reply within 2 business days, with specific questions or a call proposal.",

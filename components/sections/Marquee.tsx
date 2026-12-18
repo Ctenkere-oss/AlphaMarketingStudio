@@ -5,7 +5,7 @@ import { agentsApercu } from "@/content/agents";
 /**
  * Bande horizontale du §2.5.
  *
- * Elle ne peut afficher que ce qui existe : les quatre services, les deux
+ * Elle ne peut afficher que ce qui existe : les services, les deux
  * agents IA et les six secteurs. Pas de logos clients — aucun n'est dans le dépôt — et
  * pas de statistiques, les chiffres de l'étude de cas étant toujours
  * vides. C'était relevé en Phase 1.

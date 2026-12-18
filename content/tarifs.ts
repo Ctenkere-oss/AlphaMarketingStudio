@@ -4,7 +4,7 @@
  * lignes « Prix » des cartes et les données structurées lisent ces
  * valeurs. Changer un prix ici le change partout.
  *
- * Création de site web, SEO local, ALFA et FLAIR ont leurs propres
+ * Création de site web, ALFA et FLAIR ont leurs propres
  * sources (content/site.ts, content/services.ts, content/agents.ts).
  *
  * Règle de rédaction : on ne nomme jamais le vidéaste ni l'entreprise

@@ -45,10 +45,7 @@ export default function HomePageEn() {
       </details>
       <ServicesHomeEn />
       <div className="mx-auto max-w-7xl px-6 pb-10"><Link className="group flex items-center justify-between gap-4 rounded-frame bg-[#4f63ff] p-8 font-display text-3xl text-white motion-safe:transition-colors hover:bg-[#3748cd] sm:p-14 sm:text-5xl" href="/en/portfolio">Explore the portfolio <span aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-2">→</span></Link></div>
-      <details className="mx-auto max-w-7xl px-6 py-4">
-        <summary className="cursor-pointer rounded-2xl border border-line px-6 py-5 font-display text-xl text-bone hover:border-indigo/60">Explore our method</summary>
-        <MethodEn />
-      </details>
+      <MethodEn />
       <CaseStudyEn />
       <details className="mx-auto max-w-7xl px-6 py-4">
         <summary className="cursor-pointer rounded-2xl border border-line px-6 py-5 font-display text-xl text-bone hover:border-indigo/60">See the $499 website package</summary>
