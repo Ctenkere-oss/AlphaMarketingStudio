@@ -1,45 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ordreAvecDebut } from "@/lib/ordre-videos";
 
 /**
  * Visuel de l'accueil : un téléphone qui fait défiler, sans son, des
- * extraits du portfolio (Adrian, Me Barry et Rama, mélangés). Il apparaît en fondu après le texte, qui reste
+ * extraits du portfolio. Il apparaît en fondu après le texte, qui reste
  * le premier élément affiché (et la plus grande image peinte).
+ *
+ * Ordre : Adrian, Rama, Adrian, Rama, Me Barry, puis le reste mélangé à
+ * chaque visite (voir lib/ordre-videos). L'extrait suivant est préchargé et
+ * apparaît en fondu de 600 ms ; lecture à 90 % de la vitesse.
  *
  * Purement décoratif : masqué aux lecteurs d'écran, aucun contrôle. Sous
  * `prefers-reduced-motion`, ni fondu ni lecture : la première image reste.
  */
 
-/**
- * Extraits par personne en vedette. L'ordre est mélangé à chaque visite,
- * sans jamais deux extraits du même groupe à la suite (y compris entre
- * le dernier et le premier). Le premier reste fixe : c'est le seul que
- * le serveur affiche, et il doit être le même des deux côtés.
- */
-const groupes: Record<string, number[]> = {
-  adrian: [11, 13, 12, 1],
-  barry: [4, 10, 3],
-  immobilier: [6],
-  rama: [8],
-};
-const premier = 11;
-const groupeDe = (id: number) => Object.keys(groupes).find((g) => groupes[g].includes(id));
-const ordreDeSecours = [11, 4, 8, 13, 10, 12, 6, 1, 3];
-
-function melanger(): number[] {
-  const reste = Object.values(groupes).flat().filter((id) => id !== premier);
-  for (let essai = 0; essai < 400; essai++) {
-    const tirage = [...reste];
-    for (let k = tirage.length - 1; k > 0; k--) {
-      const j = Math.floor(Math.random() * (k + 1));
-      [tirage[k], tirage[j]] = [tirage[j], tirage[k]];
-    }
-    const ordre = [premier, ...tirage];
-    if (ordre.every((id, n) => groupeDe(id) !== groupeDe(ordre[(n + 1) % ordre.length]))) return ordre;
-  }
-  return ordreDeSecours;
-}
+const reste = [12, 6, 4, 3, 14, 15, 1];
 
 const requete = "(prefers-reduced-motion: reduce)";
 function suivre(rappel: () => void) {
@@ -49,7 +26,7 @@ function suivre(rappel: () => void) {
 }
 
 export function HeroVisuel() {
-  const [extraits] = useState(melanger);
+  const [extraits] = useState(() => ordreAvecDebut(reste));
   const [i, setI] = useState(0);
   const cadre = useRef<HTMLDivElement>(null);
   const [fondu, setFondu] = useState(false);
@@ -60,7 +37,7 @@ export function HeroVisuel() {
     const videos = cadre.current?.querySelectorAll("video");
     if (!videos?.length) return;
     const [actuel, suivant] = videos;
-    if (reduit) {
+    if (reduit || !suivant) {
       actuel.pause();
       return;
     }

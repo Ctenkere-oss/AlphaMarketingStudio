@@ -30,10 +30,10 @@ export function Footer() {
   const path = usePathname().replace(/\/$/, "") || "/";
   const en = estAnglais(path);
   const credits: Record<string, string> = {
-    "/": "Sélection de vidéos réalisées par",
-    "/en": "Selected videos by",
-    "/portfolio": "La capsule avec Rama et les visites immobilières ont été réalisées par",
-    "/en/portfolio": "The video featuring Rama and the property tours were produced by",
+    "/": "Certaines vidéos réalisées par",
+    "/en": "Some videos produced by",
+    "/portfolio": "Plusieurs vidéos de ce portfolio ont été réalisées par",
+    "/en/portfolio": "Several videos in this portfolio were produced by",
     "/services/tournage-video-marketing": "Vidéos réalisées par",
     "/en/services/video-production": "Videos produced by",
     "/services/publicite-meta": "Notre partenaire en production vidéo",

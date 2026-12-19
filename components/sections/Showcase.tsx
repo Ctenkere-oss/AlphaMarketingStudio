@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ordreAvecDebut } from "@/lib/ordre-videos";
 import { Container } from "@/components/ui/Container";
 import { ServiceMark } from "./ServiceBlock";
 
-// Libellés accessibles (français, anglais), dans l'ordre des fichiers ams-clip-0 à ams-clip-13.
+// Libellés accessibles (français, anglais), dans l'ordre des fichiers ams-clip-0 à ams-clip-16.
 const clips = [
   ["Entrée express", "Express Entry"],
   ["5 raisons", "5 reasons"],
@@ -20,14 +21,29 @@ const clips = [
   ["Publicité pour la construction réalisée par Adrian", "Construction ad by Adrian"],
   ["Capsule « grandes marques » réalisée par Adrian", "“Big brands” video by Adrian"],
   ["Publicité pour concessionnaire automobile réalisée par Adrian", "Car dealership ad by Adrian"],
+  ["Demandeur d'asile : pas encore de représentant ?", "Asylum claimant: no representative yet?"],
+  ["Convocation de l'ASFC : ce qu'il faut faire", "CBSA summons: what to do"],
+  ["Day in the Life", "Day in the Life"],
 ];
 const galleries: Record<number, number[]> = {
   3: [1, 8, 10, 11, 12, 13, 5, 6, 7],
   5: [3],
   6: [4],
 };
-// La version sous-titrée d'Entrée express (10) remplace l'ancienne (0) dans le portfolio.
-const portfolio = [4, 1, 11, 5, 8, 13, 3, 6, 10, 9, 12, 7, 2];
+// Portfolio : Adrian, Rama, Adrian, Rama, Me Barry, puis le reste mélangé (voir lib/ordre-videos).
+// La version sous-titrée d'Entrée express (10) remplace l'ancienne (0).
+const restePortfolio = [5, 6, 12, 7, 4, 14, 3, 9, 15, 2, 1];
+
+// Légende très courte sous chaque vidéo du portfolio : type · secteur.
+const capsule: [string, string] = ["Capsule · Immigration", "Short video · Immigration"];
+const visite: [string, string] = ["Visite immobilière", "Property tour"];
+const legendes: Record<number, [string, string]> = {
+  0: capsule, 1: ["Capsule · Réseaux sociaux", "Short video · Social media"], 2: capsule, 3: capsule,
+  4: ["Publicité · Immigration", "Ad · Immigration"], 5: visite, 6: visite, 7: visite, 8: capsule, 9: capsule,
+  10: capsule, 11: ["Publicité · Construction", "Ad · Construction"], 12: ["Capsule · Marketing", "Short video · Marketing"],
+  13: ["Publicité · Concessionnaire auto", "Ad · Car dealership"], 14: capsule, 15: capsule,
+  16: ["Day in the Life · Cabinet d'avocats", "Day in the life · Law firm"],
+};
 
 function introduction(slot: number | undefined, en: boolean) {
   if (slot === 6) return en ? "The video used in the Bill C-12 campaign" : "La publicité vidéo de la campagne sur la loi C-12";
@@ -51,7 +67,7 @@ function watchMotion(callback: () => void) {
 }
 
 export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) {
-  const ids = slot === undefined ? portfolio : galleries[slot];
+  const [ids] = useState(() => (slot === undefined ? ordreAvecDebut(restePortfolio) : galleries[slot]));
   const [index, setIndex] = useState(0);
   // Lecture continue, sans pause ; seul un appareil réglé pour réduire les animations l'arrête.
   const reduced = useSyncExternalStore(watchMotion, () => window.matchMedia(motionQuery).matches, () => false);
@@ -144,6 +160,9 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
           </button>
         ))}
       </div>
+      {slot === undefined && id !== undefined && legendes[id] ? (
+        <p className="mt-3 text-small text-mist">{legendes[id][en ? 1 : 0]}</p>
+      ) : null}
     </Container>
   );
 }
