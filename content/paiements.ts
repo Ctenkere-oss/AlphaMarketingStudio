@@ -12,11 +12,13 @@
  */
 export type OffrePayable = "site-web" | "site-web-google" | "alfa-essentiel" | "alfa-croissance";
 
+// ⚠️ LIENS DE TEST Stripe (buy.stripe.com/test_…) : aucun vrai paiement.
+// À remplacer par les liens du compte réel avant toute fusion en production.
 export const liensPaiement: Record<OffrePayable, string> = {
-  "site-web": "",
-  "site-web-google": "",
-  "alfa-essentiel": "",
-  "alfa-croissance": "",
+  "site-web": "https://buy.stripe.com/test_00waEP9AjgHa1ck4hOdQQ00",
+  "site-web-google": "https://buy.stripe.com/test_dRm4gr7sbduYdZ615CdQQ01",
+  "alfa-essentiel": "https://buy.stripe.com/test_eVq14fdQz1MgdZ67u0dQQ02",
+  "alfa-croissance": "https://buy.stripe.com/test_9B63cncMvfD62go7u0dQQ03",
 };
 
 export const lienRemboursement = "/conditions-utilisation#remboursement-et-annulation";
