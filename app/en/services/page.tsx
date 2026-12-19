@@ -5,8 +5,8 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { AgentCardsEn, ServiceBlockEn, WebsiteOfferEn } from "@/components/en/Blocs";
-import { agentsEn, mainServiceEn, servicesEn, servicesPageEn, supportServicesEn } from "@/content/en";
+import { GrilleServices } from "@/components/sections/Compact";
+import { servicesEn, servicesPageEn } from "@/content/en";
 
 const trail = [
   { name: "Home", path: "/en" },
@@ -43,35 +43,11 @@ export default function ServicesPageEn() {
       <Section className="pt-10">
         <h2 className="flex items-center gap-3 text-small text-mute">
           <span aria-hidden="true" className="h-px w-8 bg-accent" />
-          {servicesPageEn.mainLabel}
+          {servicesPageEn.grilleLabel}
         </h2>
-        <div className="mt-4">
-          <ServiceBlockEn service={mainServiceEn} featured />
-        </div>
-
-        <h2 className="mt-20 flex items-center gap-3 text-small text-mute">
-          <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
-          {servicesPageEn.supportLabel}
-        </h2>
-        <p className="mt-3 max-w-2xl text-mist">{servicesPageEn.supportIntro}</p>
-
-        <div className="mt-10 space-y-16 lg:space-y-20">
-          {supportServicesEn.map((service) => (
-            <ServiceBlockEn key={service.slug} service={service} />
-          ))}
-        </div>
-
-        <p className="mt-16 max-w-2xl border-t border-line pt-8 text-small text-mute">{servicesPageEn.pricingNote}</p>
-
-        <h2 id="ai-agents" className="mt-24 flex scroll-mt-28 items-center gap-3 text-small text-mute">
-          <span aria-hidden="true" className="h-px w-8 bg-accent" />
-          {agentsEn.label}
-        </h2>
-        <p className="mt-3 max-w-2xl text-mist">{agentsEn.intro}</p>
-        <AgentCardsEn />
+        <GrilleServices langue="en" />
+        <p className="mt-12 max-w-2xl border-t border-line pt-8 text-small text-mute">{servicesPageEn.pricingNote}</p>
       </Section>
-
-      <WebsiteOfferEn />
     </>
   );
 }

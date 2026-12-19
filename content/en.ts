@@ -452,7 +452,7 @@ export const servicesEn: ServiceEn[] = [
     tier: "appui",
     nav: "Website design",
     h1: `Business websites for ${price(web)}`,
-    metaTitle: `Montréal web design | ${price(web)}`,
+    metaTitle: `Website design in Montréal | ${price(web)} flat rate`,
     metaDescription: `Business website in Montréal: ${price(web)} flat, ready ${jours} business days after your answers, maintenance from ${price(entretien)}/month. What's included and what isn't.`,
     promise:
       "A site that loads fast, reads well on a phone and makes people want to call. You see a first version before you pay anything.",
@@ -663,11 +663,8 @@ export const servicesPageEn = {
   metaDescription:
     "Meta ads for businesses across Canada, three services that make them more profitable, and two AI agents: B2B prospecting and a 24/7 receptionist.",
   intro:
-    "Our core service is managing Meta ad campaigns: that's where we spend our days, and it's what produces results in weeks rather than months. Around it, three services you can take alone or with advertising, each making every dollar invested more profitable. Alongside, the studio builds two AI agents: one finds new customers, the other answers the people who write to you or call you.",
-  mainLabel: "Our core service",
-  supportLabel: "Supporting services",
-  supportIntro:
-    "Each one can be taken alone or with advertising, and each one fixes a problem that drives up your cost per customer: a landing page that doesn't convert, a dormant social profile that prospects check before calling, not enough videos to feed your ads, no presence in local search leaving you dependent on ad spend.",
+    "Meta ads are our core service. Three services make them more profitable, and two AI agents find your customers and answer them.",
+  grilleLabel: "Services and AI agents",
   pricingNote: `${taxNote} The ad budget is never included: you pay it directly to Meta. Custom mandates get a written quote before any commitment.`,
   badge: "Core service",
   forWhom: "Who it's for",

@@ -5,11 +5,9 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { ServiceBlock } from "@/components/sections/ServiceBlock";
-import { WebOffer } from "@/components/sections/WebOffer";
-import { CarteAgent } from "@/components/agents/Blocs";
+import { GrilleServices } from "@/components/sections/Compact";
 import { agentsApercu } from "@/content/agents";
-import { mainService, services, servicesPage, supportServices } from "@/content/services";
+import { services, servicesPage } from "@/content/services";
 import { site } from "@/content/site";
 import { offresSchema } from "@/content/tarifs";
 
@@ -73,41 +71,11 @@ export default function ServicesPage() {
       <Section className="pt-10">
         <h2 className="flex items-center gap-3 text-small text-mute">
           <span aria-hidden="true" className="h-px w-8 bg-accent" />
-          {servicesPage.mainLabel}
+          {servicesPage.grilleLabel}
         </h2>
-        <div className="mt-4">
-          <ServiceBlock service={mainService} featured />
-        </div>
-
-        <h2 className="mt-20 flex items-center gap-3 text-small text-mute">
-          <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
-          {servicesPage.supportLabel}
-        </h2>
-        <p className="mt-3 max-w-2xl text-mist">{servicesPage.supportIntro}</p>
-
-        <div className="mt-10 space-y-16 lg:space-y-20">
-          {supportServices.map((service) => (
-            <ServiceBlock key={service.slug} service={service} />
-          ))}
-        </div>
-
-        <p className="mt-16 max-w-2xl border-t border-line pt-8 text-small text-mute">
-          {servicesPage.pricingNote}
-        </p>
-
-        <h2 id="agents-ia" className="mt-24 flex scroll-mt-28 items-center gap-3 text-small text-mute">
-          <span aria-hidden="true" className="h-px w-8 bg-accent" />
-          {agentsApercu.label}
-        </h2>
-        <p className="mt-3 max-w-2xl text-mist">{agentsApercu.intro}</p>
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          {agentsApercu.agents.map((agent) => (
-            <CarteAgent key={agent.slug} agent={agent} />
-          ))}
-        </div>
+        <GrilleServices />
+        <p className="mt-12 max-w-2xl border-t border-line pt-8 text-small text-mute">{servicesPage.pricingNote}</p>
       </Section>
-
-      <WebOffer />
     </>
   );
 }

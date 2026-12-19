@@ -58,14 +58,32 @@ export default function AboutPage() {
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
           <div className="prose-ams max-w-read">
             <h2>{about.story.heading}</h2>
-            {about.story.paragraphs.map((paragraph) => (
+            {about.story.paragraphs.slice(0, 2).map((paragraph) => (
               <p key={paragraph}><Marked text={paragraph} /></p>
             ))}
+            <details className="group">
+              <summary className="cursor-pointer list-none text-body font-semibold text-link [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">Lire la suite ▾</span>
+                <span className="hidden group-open:inline">Réduire ▴</span>
+              </summary>
+              {about.story.paragraphs.slice(2).map((paragraph) => (
+                <p key={paragraph} className="mt-5"><Marked text={paragraph} /></p>
+              ))}
+            </details>
 
             <h2>{about.difference.heading}</h2>
-            {about.difference.paragraphs.map((paragraph) => (
+            {about.difference.paragraphs.slice(0, 1).map((paragraph) => (
               <p key={paragraph}><Marked text={paragraph} /></p>
             ))}
+            <details className="group">
+              <summary className="cursor-pointer list-none text-body font-semibold text-link [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">Lire la suite ▾</span>
+                <span className="hidden group-open:inline">Réduire ▴</span>
+              </summary>
+              {about.difference.paragraphs.slice(1).map((paragraph) => (
+                <p key={paragraph} className="mt-5"><Marked text={paragraph} /></p>
+              ))}
+            </details>
           </div>
 
           <aside className="lg:sticky lg:top-28 lg:h-fit">

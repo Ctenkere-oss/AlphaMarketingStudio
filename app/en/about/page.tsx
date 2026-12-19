@@ -47,13 +47,31 @@ export default function AboutPageEn() {
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
           <div className="prose-ams max-w-read">
             <h2>{aboutEn.story.heading}</h2>
-            {aboutEn.story.paragraphs.map((p) => (
+            {aboutEn.story.paragraphs.slice(0, 2).map((p) => (
               <p key={p}>{p}</p>
             ))}
+            <details className="group">
+              <summary className="cursor-pointer list-none text-body font-semibold text-link [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">Read more ▾</span>
+                <span className="hidden group-open:inline">Show less ▴</span>
+              </summary>
+              {aboutEn.story.paragraphs.slice(2).map((p) => (
+                <p key={p} className="mt-5">{p}</p>
+              ))}
+            </details>
             <h2>{aboutEn.difference.heading}</h2>
-            {aboutEn.difference.paragraphs.map((p) => (
+            {aboutEn.difference.paragraphs.slice(0, 1).map((p) => (
               <p key={p}>{p}</p>
             ))}
+            <details className="group">
+              <summary className="cursor-pointer list-none text-body font-semibold text-link [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">Read more ▾</span>
+                <span className="hidden group-open:inline">Show less ▴</span>
+              </summary>
+              {aboutEn.difference.paragraphs.slice(1).map((p) => (
+                <p key={p} className="mt-5">{p}</p>
+              ))}
+            </details>
           </div>
           <aside className="lg:sticky lg:top-28 lg:h-fit">
             <dl className="divide-y divide-line rounded-card border border-line bg-ink-raised">

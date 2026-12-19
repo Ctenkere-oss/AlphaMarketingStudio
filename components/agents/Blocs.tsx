@@ -1,3 +1,4 @@
+import { TexteDepliable } from "@/components/sections/SectionsLisibles";
 import { ServiceMark } from "@/components/sections/ServiceBlock";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -98,7 +99,7 @@ export function Etapes({ etapes, className }: { etapes: readonly Etape[]; classN
             {String(i + 1).padStart(2, "0")}
           </span>
           <h3 className="mt-5 font-display text-subtitle font-bold text-bone">{etape.titre}</h3>
-          <p className="mt-2 text-small text-mist">{etape.texte}</p>
+          <TexteDepliable texte={etape.texte} className="mt-2 text-small text-mist" />
         </li>
       ))}
     </ol>
@@ -142,15 +143,18 @@ export function Puces({
   items,
   className,
   colonnes,
+  limite,
 }: {
   items: readonly string[];
   className?: string;
   /** Deux colonnes à partir de la largeur `sm`. */
   colonnes?: boolean;
+  /** Au-delà de ce nombre, le reste se déplie avec « Voir les N autres » (texte gardé dans le HTML). */
+  limite?: number;
 }) {
-  return (
-    <ul className={cn(colonnes ? "grid gap-x-8 gap-y-3 sm:grid-cols-2" : "space-y-3", className)}>
-      {items.map((item) => (
+  const liste = (elements: readonly string[], classe?: string) => (
+    <ul className={cn(colonnes ? "grid gap-x-8 gap-y-3 sm:grid-cols-2" : "space-y-3", classe)}>
+      {elements.map((item) => (
         <li key={item} className="relative pl-6 text-small text-mist">
           <span
             aria-hidden="true"
@@ -160,6 +164,20 @@ export function Puces({
         </li>
       ))}
     </ul>
+  );
+  if (!limite || items.length <= limite + 1) return liste(items, className);
+  const reste = items.slice(limite);
+  return (
+    <div className={className}>
+      {liste(items.slice(0, limite))}
+      <details className="group mt-3">
+        <summary className="cursor-pointer list-none text-small font-semibold text-link [&::-webkit-details-marker]:hidden">
+          <span className="group-open:hidden">Voir les {reste.length} autres ▾</span>
+          <span className="hidden group-open:inline">Réduire ▴</span>
+        </summary>
+        {liste(reste, "mt-3")}
+      </details>
+    </div>
   );
 }
 

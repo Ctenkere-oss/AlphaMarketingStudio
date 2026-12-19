@@ -1,4 +1,5 @@
 import { ServiceMark } from "@/components/sections/ServiceBlock";
+import { SectionsLisibles } from "@/components/sections/SectionsLisibles";
 import { Showcase, Steps } from "@/components/sections/Showcase";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -11,8 +12,6 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { services, servicesBySlug } from "@/content/services";
 import { site } from "@/content/site";
-import { slugify } from "@/lib/slug";
-import { WebOffer } from "@/components/sections/WebOffer";
 import { BoutonOffre } from "@/components/site-web/BoutonOffre";
 import { barryAvocat } from "@/content/realisations";
 import { caseStudy } from "@/content/home";
@@ -95,44 +94,7 @@ export default async function ServiceChildPage({ params }: Props) {
 
       <Container className="grid gap-14 py-14 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16 lg:py-20">
         <div>
-          <div className="prose-ams max-w-read">
-            {service.intro.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-
-            {service.sections.map((section) => (
-              <section key={section.heading}>
-                <h2 id={slugify(section.heading)}>{section.heading}</h2>
-                {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                {section.list && section.ordered ? (
-                  <ol>
-                    {section.list.map((item) => (
-                      <li key={item.text}>
-                        {item.term ? <strong>{item.term} : </strong> : null}
-                        {item.text}
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
-                {section.list && !section.ordered ? (
-                  <ul>
-                    {section.list.map((item) => (
-                      <li key={item.text}>
-                        {item.term ? <strong>{item.term} — </strong> : null}
-                        {item.text}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {section.link ? (
-                  <p>
-                    {section.link.before ? <>{section.link.before} </> : null}
-                    <Link href={section.link.href}>{section.link.label}</Link>
-                  </p>
-                ) : null}
-              </section>
-            ))}
-          </div>
+          <SectionsLisibles intro={service.intro} sections={service.sections} />
 
           {service.slug === "publicite-meta" && <Steps />}
           {service.slug === "publicite-meta" ? (
@@ -257,7 +219,6 @@ export default async function ServiceChildPage({ params }: Props) {
       </Container>
 
       {/* La carte de l'offre, avec son bouton : c'est là que le parcours commence. */}
-      {offreSiteWeb ? <WebOffer surLaPage /> : null}
     </>
   );
 }

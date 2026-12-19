@@ -167,7 +167,7 @@ export function CarteForfaitFlair({ forfait }: { forfait: ForfaitFlair }) {
         <span className="sr-only"> — forfait {forfait.nom}</span>
       </ButtonLink>
 
-      <Puces items={forfait.fonctionnalites} className="relative mt-7 border-t border-line pt-6" />
+      <Puces items={forfait.fonctionnalites} limite={6} className="relative mt-7 border-t border-line pt-6" />
       {forfait.nonInclus ? (
         <p className="relative mt-5 text-small text-mute">{forfait.nonInclus}</p>
       ) : null}
@@ -396,7 +396,7 @@ export function MaintenanceOptions() {
           ))}
         </dl>
         <p className="mt-5 text-small text-mist">{geree.couverture}</p>
-        <Puces items={geree.points} className="mt-6 border-t border-line pt-6" />
+        <Puces items={geree.points} limite={5} className="mt-6 border-t border-line pt-6" />
         <p className="mt-6 text-micro text-mute">{geree.note}</p>
       </article>
     </div>
