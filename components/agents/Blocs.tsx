@@ -1,4 +1,6 @@
+import { Lock } from "lucide-react";
 import { TexteDepliable } from "@/components/sections/SectionsLisibles";
+import { liensPaiement, paiement } from "@/content/paiements";
 import { ServiceMark } from "@/components/sections/ServiceBlock";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -191,9 +193,10 @@ export function CarteForfait({
   forfait: Forfait;
   bouton: string;
 }) {
-  // TODO Stripe : quand `checkoutUrl` est rempli dans content/agents.ts,
-  // le bouton mène au paiement ; vide, au formulaire de contact pré-rempli.
-  const href = forfait.checkoutUrl || `/contact?plan=${forfait.cle}`;
+  // Lien Stripe rempli (content/paiements.ts) : paiement par carte en premier,
+  // l'appel en second. Vide : le bouton mène au formulaire de contact pré-rempli.
+  const lienStripe = liensPaiement[forfait.cle];
+  const contact = `/contact?plan=${forfait.cle}`;
   const misEnAvant = Boolean(forfait.badge);
 
   return (
@@ -237,15 +240,31 @@ export function CarteForfait({
 
       <Puces items={forfait.inclus} className="relative mt-7 flex-1 border-t border-line pt-7" />
 
-      <ButtonLink
-        href={href}
-        size="lg"
-        variant={misEnAvant ? "primary" : "secondary"}
-        className="relative mt-8 w-full"
-      >
-        {bouton}
-        <span className="sr-only"> — {forfait.nom}</span>
-      </ButtonLink>
+      {lienStripe ? (
+        <div className="relative mt-8">
+          <ButtonLink href={lienStripe} memeOnglet size="lg" variant="primary" className="w-full">
+            <Lock aria-hidden="true" className="size-4" strokeWidth={2.25} />
+            {paiement.fr.bouton}
+            <span className="sr-only"> — {forfait.nom}</span>
+          </ButtonLink>
+          <p className="mt-3 text-center text-small text-mist">
+            {paiement.fr.alfaApres}{" "}
+            <Link href={contact} className="font-semibold text-link underline underline-offset-4">
+              {paiement.fr.alfaAutre}
+            </Link>
+          </p>
+        </div>
+      ) : (
+        <ButtonLink
+          href={contact}
+          size="lg"
+          variant={misEnAvant ? "primary" : "secondary"}
+          className="relative mt-8 w-full"
+        >
+          {bouton}
+          <span className="sr-only"> — {forfait.nom}</span>
+        </ButtonLink>
+      )}
     </article>
   );
 }

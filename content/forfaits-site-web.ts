@@ -31,7 +31,7 @@ export const forfaitsSiteWeb = {
           "Conçu pour le téléphone d'abord",
           "Formulaire de contact relié à votre boîte courriel",
           "Mise en ligne, hébergement configuré et certificat de sécurité",
-          "Une première version avant tout paiement",
+          "Une première version avant de payer, si vous le préférez",
         ],
       },
       {
@@ -65,7 +65,7 @@ export const forfaitsSiteWeb = {
           "Designed for phones first",
           "Contact form connected to your inbox",
           "Launch, hosting setup and security certificate",
-          "A first version before any payment",
+          "A first version before you pay, if you prefer",
         ],
       },
       {

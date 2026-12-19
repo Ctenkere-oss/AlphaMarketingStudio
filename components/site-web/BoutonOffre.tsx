@@ -34,10 +34,13 @@ export function BoutonOffre({
   variant = "primary",
   size = "lg",
   className,
+  libelle,
 }: {
   variant?: "primary" | "secondary";
   size?: "md" | "lg";
   className?: string;
+  /** Texte du bouton, si différent de « Choisir l'offre à 499 $ ». */
+  libelle?: string;
 }) {
   function ouvrir(e: React.MouseEvent<HTMLAnchorElement>) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -58,7 +61,7 @@ export function BoutonOffre({
       onFocus={charger}
       aria-haspopup="dialog"
     >
-      {siteWeb.bouton}
+      {libelle ?? siteWeb.bouton}
     </ButtonLink>
   );
 }

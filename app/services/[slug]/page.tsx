@@ -1,5 +1,6 @@
 import { ServiceMark } from "@/components/sections/ServiceBlock";
 import { SectionsLisibles } from "@/components/sections/SectionsLisibles";
+import { BoutonPaiement, paiementActif } from "@/components/site-web/BoutonPaiement";
 import { Showcase, Steps } from "@/components/sections/Showcase";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -165,7 +166,12 @@ export default async function ServiceChildPage({ params }: Props) {
 
           <div className="mt-12 rounded-frame border border-line bg-ink-raised p-6 sm:p-8">
             <p className="max-w-xl text-lead text-bone">{service.closing}</p>
-            {offreSiteWeb ? (
+            {offreSiteWeb && paiementActif("site-web") ? (
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <BoutonPaiement offre="site-web" size="lg" montant={site.pricing.website.label} />
+                <BoutonOffre variant="secondary" libelle="Voir une première version d'abord" />
+              </div>
+            ) : offreSiteWeb ? (
               <BoutonOffre className="mt-6" />
             ) : (
               <ButtonLink href="/reservation" size="lg" className="mt-6">
@@ -194,7 +200,9 @@ export default async function ServiceChildPage({ params }: Props) {
               <span className="block text-bone">Prix</span>
               {service.price}
             </p>
-            {offreSiteWeb ? (
+            {offreSiteWeb && paiementActif("site-web") ? (
+              <BoutonPaiement offre="site-web" montant={site.pricing.website.label} className="mt-5 w-full" />
+            ) : offreSiteWeb ? (
               <BoutonOffre size="md" className="mt-5 w-full" />
             ) : null}
           </div>
