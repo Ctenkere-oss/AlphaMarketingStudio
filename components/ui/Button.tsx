@@ -52,8 +52,13 @@ export function ButtonLink({
   size = "md",
   className,
   children,
+  memeOnglet,
   ...props
-}: CommonProps & { href: string } & Omit<React.ComponentProps<typeof Link>, "href" | "className">) {
+}: CommonProps & {
+  href: string;
+  /** Lien externe ouvert dans le même onglet (paiement Stripe, par exemple). */
+  memeOnglet?: boolean;
+} & Omit<React.ComponentProps<typeof Link>, "href" | "className">) {
   const external = href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:");
   const classes = cn(base, variants[variant], sizes[size], className);
 
@@ -62,7 +67,7 @@ export function ButtonLink({
       <a
         href={href}
         className={classes}
-        {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...(href.startsWith("http") && !memeOnglet ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
         {children}
       </a>

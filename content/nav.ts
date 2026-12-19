@@ -56,6 +56,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/politique-de-confidentialite", label: "Politique de confidentialité" },
       { href: "/conditions-utilisation", label: "Conditions d'utilisation" },
+      { href: "/conditions-utilisation#remboursement-et-annulation", label: "Remboursement et annulation" },
     ],
   },
 ];
