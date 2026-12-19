@@ -19,6 +19,8 @@ export const liensPaiement: Record<OffrePayable, string> = {
   "alfa-croissance": "",
 };
 
+export const lienRemboursement = "/conditions-utilisation#remboursement-et-annulation";
+
 export const paiement = {
   fr: {
     bouton: "Payer par carte",
@@ -26,6 +28,7 @@ export const paiement = {
     siteWebApres: "Livré en 5 jours ouvrables après vos réponses. Vous préférez voir une première version avant de payer ? C'est possible aussi.",
     alfaApres: "Abonnement mensuel, engagement minimal de 3 mois. Vous préférez en parler d'abord ?",
     alfaAutre: "Réserver un appel",
+    remboursement: "Politique de remboursement",
   },
   en: {
     bouton: "Pay by card",
@@ -33,5 +36,6 @@ export const paiement = {
     siteWebApres: "Delivered within 5 business days of your answers. Prefer to see a first version before paying? You can do that too.",
     alfaApres: "Monthly subscription, 3-month minimum. Prefer to talk first?",
     alfaAutre: "Book a call",
+    remboursement: "Refund policy (FR)",
   },
 } as const;

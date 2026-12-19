@@ -1,6 +1,6 @@
 import { Lock } from "lucide-react";
 import { TexteDepliable } from "@/components/sections/SectionsLisibles";
-import { liensPaiement, paiement } from "@/content/paiements";
+import { lienRemboursement, liensPaiement, paiement } from "@/content/paiements";
 import { ServiceMark } from "@/components/sections/ServiceBlock";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -251,6 +251,12 @@ export function CarteForfait({
             {paiement.fr.alfaApres}{" "}
             <Link href={contact} className="font-semibold text-link underline underline-offset-4">
               {paiement.fr.alfaAutre}
+            </Link>
+          </p>
+          <p className="mt-1 text-center text-micro text-mute">
+            {paiement.fr.securite}{" "}
+            <Link href={lienRemboursement} className="underline underline-offset-4 hover:text-bone">
+              {paiement.fr.remboursement}
             </Link>
           </p>
         </div>

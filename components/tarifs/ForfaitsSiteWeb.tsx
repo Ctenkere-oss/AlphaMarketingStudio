@@ -1,7 +1,8 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { BoutonOffre } from "@/components/site-web/BoutonOffre";
 import { BoutonPaiement, paiementActif } from "@/components/site-web/BoutonPaiement";
-import { paiement } from "@/content/paiements";
+import Link from "next/link";
+import { lienRemboursement, paiement } from "@/content/paiements";
 import { forfaitsSiteWeb } from "@/content/forfaits-site-web";
 import { NOTE_TAXES, prix } from "@/content/tarifs";
 import { price, type Langue } from "@/lib/langue";
@@ -98,7 +99,10 @@ export function ForfaitsSiteWeb({ langue = "fr" }: { langue?: Langue }) {
 
       {paiementActif("site-web") ? (
         <p className="mt-6 max-w-read text-small text-mist">
-          {paiement[langue].securite} {paiement[langue].siteWebApres}
+          {paiement[langue].securite} {paiement[langue].siteWebApres}{" "}
+          <Link href={lienRemboursement} className="font-semibold text-link underline underline-offset-4">
+            {paiement[langue].remboursement}
+          </Link>
         </p>
       ) : null}
       <p className="mt-6 max-w-read text-small text-mist">{t.note}</p>

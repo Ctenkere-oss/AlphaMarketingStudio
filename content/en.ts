@@ -94,6 +94,7 @@ export const footerEn = {
       items: [
         { href: "/politique-de-confidentialite", label: "Privacy policy (FR)" },
         { href: "/conditions-utilisation", label: "Terms of use (FR)" },
+        { href: "/conditions-utilisation#remboursement-et-annulation", label: "Refunds and cancellation (FR)" },
       ],
     },
   ] as { title: string; items: NavItem[] }[],

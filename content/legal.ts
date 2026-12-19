@@ -16,7 +16,7 @@ export type LegalDoc = {
 };
 
 /** Date de dernière révision affichée sur les deux documents. */
-const UPDATED = "2026-12-15";
+const UPDATED = "2026-12-19";
 
 /** Statut fiscal, repris dans les conditions d'utilisation. */
 const clauseTaxes = site.taxes.inscrit
@@ -50,6 +50,7 @@ export const privacy: LegalDoc = {
         "Formulaire de contact : votre nom, votre adresse courriel, votre numéro de téléphone et le contenu de votre message, ainsi que le forfait choisi lorsque vous arrivez depuis une page de service.",
         "Demande de site web : le nom de votre entreprise, votre nom, votre adresse courriel, votre numéro de téléphone et vos réponses aux questions sur votre projet — activité, site actuel et liens vers vos réseaux sociaux s'il y a lieu, logo si vous le transmettez, couleurs, style, objectif et langue du site, ainsi que vos disponibilités si vous demandez un appel.",
         "Assistant FLAIR (fenêtre de clavardage) : les messages que vous écrivez et les réponses de l'assistant, la page et la langue d'où vous écrivez, et un identifiant de conversation aléatoire. Si vous demandez à être rappelé et que vous l'acceptez explicitement : votre nom, votre adresse courriel ou votre numéro de téléphone, le nom de votre entreprise et votre besoin.",
+        "Paiement en ligne : votre nom, votre adresse courriel, votre numéro de téléphone, le nom de votre entreprise et l'offre achetée. Les données de votre carte sont saisies directement chez Stripe : nous n'y avons jamais accès.",
         "Infolettre : votre adresse courriel, la date de votre inscription, la confirmation de votre consentement et le point du site depuis lequel vous vous êtes inscrit.",
         "Mesure d'audience : uniquement si vous avez accepté les témoins, des données d'utilisation agrégées (pages consultées, provenance, type d'appareil) recueillies par Google Analytics 4 et le pixel Meta.",
         "Journaux techniques : votre adresse IP et l'horodatage de vos requêtes, conservés brièvement pour limiter les envois automatisés et protéger les formulaires.",
@@ -61,6 +62,7 @@ export const privacy: LegalDoc = {
         "Vous répondre lorsque vous nous écrivez, et préparer une proposition adaptée à votre situation.",
         "Préparer la première version de votre site web lorsque vous en faites la demande, vous envoyer le lien vers le second formulaire et, si vous l'avez demandé, vous proposer un appel.",
         "Répondre à vos questions dans la fenêtre de clavardage de l'assistant FLAIR et, si vous l'acceptez, transmettre votre demande de rappel à Ibrahima Sory Barry. Les conversations servent aussi à vérifier et à améliorer les réponses de l'assistant.",
+        "Traiter votre paiement ou votre abonnement, vous envoyer vos reçus et démarrer le service acheté.",
         "Vous envoyer l'infolettre à laquelle vous vous êtes inscrit, et uniquement s'il y a eu inscription confirmée.",
         "Comprendre quelles pages du site sont utiles, si et seulement si vous avez consenti à la mesure d'audience.",
         "Protéger les formulaires contre les envois automatisés.",
@@ -85,7 +87,7 @@ export const privacy: LegalDoc = {
         "Conversations avec l'assistant FLAIR : douze mois après le dernier message, puis suppression. Demandes de rappel faites dans la fenêtre de clavardage : trois ans après le dernier échange, puis suppression.",
         "Données de mesure d'audience : quatorze mois, la durée maximale configurée dans Google Analytics 4.",
         "Journaux techniques de protection des formulaires : moins de vingt-quatre heures.",
-        "Documents liés à un mandat en cours ou terminé (soumissions, contrats, factures) : six ans après la fin de l'année d'imposition à laquelle ils se rapportent, comme l'exigent Revenu Québec et l'Agence du revenu du Canada, puis suppression.",
+        "Documents liés à un mandat en cours ou terminé (soumissions, contrats, factures et reçus de paiement) : six ans après la fin de l'année d'imposition à laquelle ils se rapportent, comme l'exigent Revenu Québec et l'Agence du revenu du Canada, puis suppression.",
       ],
     },
     {
@@ -101,6 +103,7 @@ export const privacy: LegalDoc = {
         "Neon (serveurs hors du Québec) — base de données où sont conservés les conversations avec l'assistant FLAIR et les demandes de rappel qui y sont faites.",
         "Google (Google Sheets et Google Drive) — enregistrement des réponses aux formulaires de demande de site web et des logos transmis (États-Unis et réseau mondial).",
         "Cloudflare — vérification anti-robot Turnstile, sans témoin de suivi (réseau mondial).",
+        "Stripe (Stripe, Inc., États-Unis) — traitement des paiements par carte et des abonnements mensuels. Les numéros de carte sont saisis et conservés par Stripe, jamais par Alpha Marketing Studio.",
         "Square (Block, Inc.) — calendrier de prise de rendez-vous sur la page Réservation, chargé uniquement après que vous avez cliqué pour l'afficher (États-Unis).",
         "Google Analytics 4 et Meta (pixel) — mesure d'audience, uniquement après votre consentement (États-Unis).",
       ],
@@ -171,6 +174,27 @@ export const terms: LegalDoc = {
         "Les forfaits de l'agent ALFA sont des abonnements mensuels, avec un engagement minimal de trois mois, puis de mois en mois ; ils ne comportent pas de frais d'installation. Ces montants sont en dollars canadiens.",
         "Les forfaits de l'assistant FLAIR comportent des frais d'installation, affichés « à partir de », payables en deux versements de 50 % : le premier au démarrage, pour la conception et l'installation ; le second à la fin d'un pilote de 30 jours, seulement si le client décide de conserver la solution. Si le client ne poursuit pas, le premier versement demeure acquis pour le travail réalisé, la solution est désactivée et les workflows ne lui sont pas transférés. Après le paiement intégral, l'assistant, ses configurations et ses workflows sont remis au client selon les modalités du contrat ; les licences, logiciels et services de fournisseurs tiers demeurent soumis à leurs propres conditions. La maintenance mensuelle est facultative. Les frais d'utilisation des services technologiques tiers (téléphonie, SMS, plateformes d'automatisation, hébergement, modèles d'intelligence artificielle) sont distincts et varient selon la consommation. Ces montants sont en dollars canadiens.",
         "Les tarifs peuvent être modifiés en tout temps pour les nouveaux mandats. Un mandat en cours conserve les conditions acceptées au moment de sa signature.",
+      ],
+    },
+    {
+      heading: "Paiement en ligne",
+      paragraphs: [
+        "Les forfaits de création de site web et les abonnements ALFA peuvent être payés par carte de crédit directement sur le site. Le paiement est traité par Stripe : Alpha Marketing Studio ne reçoit ni ne conserve votre numéro de carte. Un reçu est envoyé par courriel à l'adresse utilisée pour le paiement.",
+        "Les abonnements ALFA sont prélevés automatiquement chaque mois, à la date anniversaire du premier paiement, jusqu'à leur annulation.",
+      ],
+    },
+    {
+      heading: "Remboursement et annulation",
+      paragraphs: [
+        `Toute demande de remboursement ou d'annulation se fait par courriel à ${site.email}. Les remboursements sont versés sur la carte utilisée pour le paiement ; selon votre banque, ils apparaissent généralement dans un délai de 5 à 10 jours ouvrables. Si vous êtes un consommateur au sens de la Loi sur la protection du consommateur, cette politique s'ajoute aux droits que cette loi vous accorde.`,
+      ],
+      list: [
+        "Site web, avant le début des travaux : si vous annulez avant d'avoir répondu au questionnaire, nous vous remboursons en entier.",
+        "Site web, à la première version : si vous avez payé avant de voir votre première version et qu'elle ne vous convient pas, avisez-nous dans les 7 jours suivant sa réception. Nous vous remboursons en entier et le site n'est pas mis en ligne.",
+        "Site web, après la mise en ligne : le forfait n'est plus remboursable. Les corrections sont couvertes par la ronde de révision incluse.",
+        "ALFA : l'engagement minimal est de trois mois. Après ces trois mois, vous pouvez annuler en tout temps ; l'annulation prend effet à la fin de la période mensuelle en cours, et aucun autre prélèvement n'est fait. Une annulation demandée pendant les trois premiers mois prend effet à la fin du troisième mois. Le mois entamé n'est pas remboursé.",
+        "Erreur de facturation ou paiement en double : remboursé en entier, dès qu'il est constaté.",
+        "Autres services (publicités Meta, réseaux sociaux, tournage vidéo, assistant FLAIR, entretien de site) : selon l'entente écrite du mandat et la section Résiliation ci-dessous.",
       ],
     },
     {
