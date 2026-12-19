@@ -10,7 +10,7 @@ import { NewsletterForm } from "@/components/ui/NewsletterForm";
 import { allArticles, formatDate } from "@/lib/blog";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Blogue — marketing numérique dans le Grand Montréal",
+  title: "Blogue — publicité Meta, sites web et marketing numérique",
   description:
     "Ce que nous voyons dans les comptes publicitaires et les sites que nous gérons : budgets, coûts réels, erreurs fréquentes. Écrit pour les propriétaires d'entreprise.",
   path: "/blogue",

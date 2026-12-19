@@ -118,8 +118,7 @@ export function Footer() {
               <p>{footerEn.area}</p>
             ) : (
               <p>
-                {site.city}, {site.regionName}. Dessert {site.areaServed.slice(0, 3).join(", ")} et la
-                Rive-Nord.
+                Basé à {site.city}, {site.regionName}. {site.zoneService}
               </p>
             )}
             <p>

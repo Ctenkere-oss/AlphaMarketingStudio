@@ -32,10 +32,7 @@ export function organizationSchema() {
       latitude: site.geo.latitude,
       longitude: site.geo.longitude,
     },
-    areaServed: site.areaServed.map((name) => ({
-      "@type": "City",
-      name,
-    })),
+    areaServed: zoneEnLigne,
     ...(sameAsFor("studio").length ? { sameAs: sameAsFor("studio") } : {}),
   };
 }
@@ -74,6 +71,12 @@ export function personSchema() {
 
 type Offre = { name?: string; price: number; currency: string; description?: string };
 
+/** Services offerts à distance : partout au Canada et à l'international. */
+const zoneEnLigne = [
+  { "@type": "Country", name: "Canada" },
+  { "@type": "Place", name: "International" },
+];
+
 export function serviceSchema(input: {
   name: string;
   description: string;
@@ -99,7 +102,10 @@ export function serviceSchema(input: {
     description: input.description,
     url: absoluteUrl(input.path),
     provider: { "@id": ORG_ID },
-    areaServed: site.areaServed.map((name) => ({ "@type": "City", name })),
+    // Le tournage se fait sur place dans le Grand Montréal ; le reste, à distance.
+    areaServed: /tournage-video-marketing|video-production/.test(input.path)
+      ? site.areaServed.map((name) => ({ "@type": "City", name }))
+      : zoneEnLigne,
     ...(toutes.length === 1 ? { offers: offre(toutes[0]) } : {}),
     ...(toutes.length > 1 ? { offers: toutes.map(offre) } : {}),
   };

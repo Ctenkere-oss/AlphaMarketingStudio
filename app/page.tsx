@@ -18,7 +18,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 export const metadata: Metadata = buildMetadata({
   title: "Publicités Meta à Montréal | Alpha Marketing Studio",
   description:
-    "Publicité Facebook et Instagram pour les entreprises du Grand Montréal, avec site web à 499 $, réseaux sociaux, tournage vidéo et agents IA. Sans intermédiaire.",
+    "Publicités Facebook et Instagram partout au Canada, avec sites web à 499 $, réseaux sociaux, tournage vidéo et agents IA. Sans intermédiaire.",
   path: "/",
 });
 

@@ -20,7 +20,7 @@ import {
 export const metadata: Metadata = buildMetadata({
   title: "Meta ads in Montréal | Alpha Marketing Studio",
   description:
-    "Facebook and Instagram ads for Greater Montréal businesses, plus $499 websites, social media, video production and AI agents. No middleman, ever.",
+    "Facebook and Instagram ads for businesses across Canada and beyond, plus $499 websites, social media, video production and AI agents. No middleman, ever.",
   path: "/en",
 });
 

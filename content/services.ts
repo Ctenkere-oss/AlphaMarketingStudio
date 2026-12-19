@@ -49,7 +49,7 @@ export const services: Service[] = [
     h1: "Gestion de publicités Meta à Montréal",
     metaTitle: "Publicité Facebook et Instagram à Montréal",
     metaDescription:
-      "Gestion de campagnes Facebook et Instagram dans le Grand Montréal : structure de compte, tests en continu, optimisation au coût d'acquisition réel.",
+      "Gestion de campagnes Facebook et Instagram partout au Canada : structure de compte, tests en continu, optimisation au coût d'acquisition réel.",
     promise:
       "Structurer le compte, tester sans arrêt, et juger chaque publicité sur le coût réel d'un client — pas sur le coût d'un clic.",
     forWhom:
@@ -72,7 +72,7 @@ export const services: Service[] = [
     ],
     price: tarifsMeta.carte,
     intro: [
-      "La publicité Meta est la seule ligne de notre offre où nous passons du temps tous les jours. Facebook et Instagram restent, pour une entreprise du Grand Montréal, la façon la moins chère d'atteindre des gens qui n'ont jamais entendu parler de vous et de les amener à poser un geste dans la même semaine.",
+      "La publicité Meta est la seule ligne de notre offre où nous passons du temps tous les jours. Facebook et Instagram restent, pour une entreprise, la façon la moins chère d'atteindre des gens qui n'ont jamais entendu parler de vous et de les amener à poser un geste dans la même semaine.",
       "Le problème n'est presque jamais la plateforme. Il est dans la façon dont le compte est monté et dans ce qu'on lui demande d'optimiser. Un compte qui court après des clics livrera des clics. Un compte configuré pour livrer des demandes de soumission livrera des demandes de soumission, souvent avec le même budget.",
     ],
     sections: [
@@ -215,7 +215,7 @@ export const services: Service[] = [
     h1: "Gestion de contenu Instagram et TikTok à Montréal",
     metaTitle: "Gestion de réseaux sociaux à Montréal : Instagram, TikTok",
     metaDescription:
-      "Ligne éditoriale, calendrier, publication et gestion de vos pages Instagram, Facebook et TikTok, à partir de 349 $ par mois, pour les entreprises du Grand Montréal.",
+      "Ligne éditoriale, calendrier, publication et gestion de vos pages Instagram, Facebook et TikTok, à partir de 349 $ par mois, partout au Canada.",
     promise:
       "Une ligne éditoriale tenue dans la durée, vos vidéos et vos photos publiées avec régularité, et une présence qui ne s'arrête pas au bout de trois semaines.",
     forWhom:
@@ -311,7 +311,7 @@ export const services: Service[] = [
     ],
     price: tarifsTournage.carte,
     intro: [
-      "Vous voulez présenter un service, montrer une réalisation ou obtenir des demandes de soumission ? Nous préparons le scénario avec vous. AC Productions filme sur place et réalise le montage. Selon votre forfait, nous publions les vidéos ou gérons leur diffusion dans vos campagnes Meta.",
+      "Vous voulez présenter un service, montrer une réalisation ou obtenir des demandes de soumission ? Nous préparons le scénario avec vous. AC Productions filme sur place, dans le Grand Montréal (Montréal, Laval, Rive-Nord et Rive-Sud), et réalise le montage. Selon votre forfait, nous publions les vidéos ou gérons leur diffusion dans vos campagnes Meta.",
     ],
     sections: [
       {
@@ -320,7 +320,7 @@ export const services: Service[] = [
         list: [
           { term: "Appel stratégique", text: "vos objectifs, vos clients et ce que vos vidéos doivent accomplir." },
           { term: "Planification du contenu", text: "les angles, les messages et les lieux de tournage." },
-          { term: "Tournage sur place", text: "vidéos et photos, dans votre commerce ou votre bureau." },
+          { term: "Tournage sur place", text: "vidéos et photos, dans votre commerce ou votre bureau du Grand Montréal." },
           { term: "Montage", text: "en format vertical, prêt pour Instagram, Facebook, TikTok et la publicité Meta." },
           {
             term: "Diffusion",
@@ -344,7 +344,7 @@ export const servicesPage = {
   h1: "La publicité Meta au centre, trois services autour",
   metaTitle: "Publicité Meta à Montréal — services d'Alpha Marketing",
   metaDescription:
-    "Publicités Meta pour les entreprises du Grand Montréal, trois services qui les rendent plus rentables, et deux agents IA : prospection B2B et réceptionniste 24/7.",
+    "Publicités Meta partout au Canada, trois services qui les rendent plus rentables, et deux agents IA : prospection B2B et réceptionniste 24/7.",
   intro:
     "Notre produit principal, c'est la gestion de campagnes de publicité Meta : c'est là que nous passons nos journées, et c'est ce qui produit des résultats en semaines plutôt qu'en mois. Autour, trois services qui se prennent seuls ou avec la publicité, et qui rendent chaque dollar investi plus rentable. À côté, le studio conçoit deux agents IA : l'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
   mainLabel: "Le produit principal",

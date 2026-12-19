@@ -61,6 +61,13 @@ export const faqs: Faq[] = [
       "Ici, il n'y a pas d'intermédiaire : le studio qui monte votre compte publicitaire est aussi celui qui répond à vos courriels et qui vous explique votre rapport. La contrepartie honnête : nous prenons un nombre limité de mandats à la fois, et il nous arrive de devoir refuser.",
     ],
   },
+  {
+    question: "Travaillez-vous avec des entreprises hors de Montréal ?",
+    answer: [
+      "Oui. Nous sommes basés à Montréal, mais la publicité Meta, la gestion des réseaux sociaux, les sites web et les agents IA se font entièrement en ligne : nous servons des entreprises partout au Canada et à l'international, avec des rencontres en visioconférence.",
+      "Seul le tournage vidéo se fait sur place, dans le Grand Montréal : Montréal, Laval, la Rive-Nord et la Rive-Sud.",
+    ],
+  },
 ];
 
 export const faqSection = {

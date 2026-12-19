@@ -52,6 +52,9 @@ export const site = {
   region: "QC",
   regionName: "Québec",
   country: "CA",
+  /** Zone de service : tout est offert à distance, sauf le tournage. */
+  zoneService: "Service en ligne partout au Canada et à l'international.",
+  /** Villes où le tournage se fait sur place (données Google du service Tournage). */
   areaServed: [
     "Montréal",
     "Laval",
