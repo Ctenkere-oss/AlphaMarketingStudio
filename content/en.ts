@@ -98,7 +98,7 @@ export const footerEn = {
     },
   ] as { title: string; items: NavItem[] }[],
   tagline: "Digital acquisition studio in Montréal",
-  area: "Montréal, Québec. Serving Montréal, Laval, Longueuil and the North Shore.",
+  area: "Based in Montréal, Québec. Online service across Canada and internationally.",
   rights: "All rights reserved.",
 };
 
@@ -109,7 +109,7 @@ export const footerEn = {
 export const heroEn = {
   h1: "Reach local customers with Facebook and Instagram ads.",
   lead:
-    "We help Greater Montréal businesses generate leads with Facebook and Instagram ads.",
+    "We help businesses across Canada generate leads with Facebook and Instagram ads.",
   ctaPrimary: { href: "/en/book", label: "Book a call" },
   ctaSecondary: { href: "/en/services", label: "See our services" },
   assurances: ["Reply within 2 business days", "No commitment", "Clear monthly report"],
@@ -312,6 +312,13 @@ export const faqsEn: { question: string; answer: string[] }[] = [
       "Here there's no middleman: the studio that builds your ad account is also the one answering your emails and walking you through your report. The honest trade-off: we take on a limited number of mandates at a time, and sometimes we have to say no.",
     ],
   },
+  {
+    question: "Do you work with businesses outside Montréal?",
+    answer: [
+      "Yes. We're based in Montréal, but Meta ads, social media management, websites and AI agents are all done online: we serve businesses across Canada and internationally, with meetings by video call.",
+      "Only video production happens on site, in Greater Montréal: Montréal, Laval, the North Shore and the South Shore.",
+    ],
+  },
 ];
 
 export const agentsEn = {
@@ -363,7 +370,7 @@ export const servicesEn: ServiceEn[] = [
     h1: "Meta ad management in Montréal",
     metaTitle: "Facebook and Instagram ads in Montréal",
     metaDescription:
-      "Facebook and Instagram campaign management for Greater Montréal businesses: account structure, constant testing, optimized for the real cost of a customer.",
+      "Facebook and Instagram campaign management for businesses across Canada: account structure, constant testing, optimized for the real cost of a customer.",
     promise:
       "Build the account properly, test constantly, and judge every ad on the real cost of a customer — not the cost of a click.",
     forWhom:
@@ -386,7 +393,7 @@ export const servicesEn: ServiceEn[] = [
     ],
     price: `From ${price(tarifsMeta.grille.lignes[0].prix[0])} a month for ongoing management, ad budget extra. Lead handling by our AI agent available as an option for lead campaigns.`,
     intro: [
-      "Meta advertising is the one part of our offer we spend time on every single day. For a business in Greater Montréal, Facebook and Instagram are still the cheapest way to reach people who have never heard of you and get them to take action within the same week.",
+      "Meta advertising is the one part of our offer we spend time on every single day. For a business, Facebook and Instagram are still the cheapest way to reach people who have never heard of you and get them to take action within the same week.",
       "The problem is almost never the platform. It's how the account is built and what it's asked to optimize for. An account chasing clicks will deliver clicks. An account set up to deliver quote requests will deliver quote requests, often with the same budget.",
     ],
     sections: [
@@ -529,7 +536,7 @@ export const servicesEn: ServiceEn[] = [
     nav: "Social media management",
     h1: "Instagram and TikTok content management in Montréal",
     metaTitle: "Social media management in Montréal: Instagram, TikTok",
-    metaDescription: `Editorial line, calendar, posting and management of your Instagram, Facebook and TikTok pages, from ${price(tarifsReseaux.grille.lignes[0].prix[0])} a month, for Greater Montréal businesses.`,
+    metaDescription: `Editorial line, calendar, posting and management of your Instagram, Facebook and TikTok pages, from ${price(tarifsReseaux.grille.lignes[0].prix[0])} a month, for businesses across Canada.`,
     promise:
       "An editorial line you keep up over time, your videos and photos posted regularly, and a presence that doesn't stop after three weeks.",
     forWhom:
@@ -625,7 +632,7 @@ export const servicesEn: ServiceEn[] = [
     ],
     price: `From ${price(tarifsTournage.grille.lignes[1].prix[0])}.`,
     intro: [
-      "Want to introduce a service, show a completed project or bring in quote requests? We plan the script with you. AC Productions handles filming and editing. Depending on your package, we publish the videos on your social channels or run them as Meta ads.",
+      "Want to introduce a service, show a completed project or bring in quote requests? We plan the script with you. AC Productions handles filming, on site in Greater Montréal (Montréal, Laval, the North Shore and the South Shore), and editing. Depending on your package, we publish the videos on your social channels or run them as Meta ads.",
     ],
     sections: [
       {
@@ -634,7 +641,7 @@ export const servicesEn: ServiceEn[] = [
         list: [
           { term: "Strategy call", text: "your goals, your customers and what your videos need to achieve." },
           { term: "Content planning", text: "angles, messages and shooting locations." },
-          { term: "On-site shoot", text: "videos and photos, in your shop or office." },
+          { term: "On-site shoot", text: "videos and photos, in your shop or office in Greater Montréal." },
           { term: "Editing", text: "in vertical format, ready for Instagram, Facebook, TikTok and Meta ads." },
           { term: "Distribution", text: "posting, page management or launching the campaign, depending on the package." },
           { term: "Follow-up and report", text: "published content, ad spend and campaign results." },
@@ -654,7 +661,7 @@ export const servicesPageEn = {
   h1: "Meta ads at the centre, three services around them",
   metaTitle: "Meta advertising in Montréal — Alpha Marketing services",
   metaDescription:
-    "Meta ads for Greater Montréal businesses, three services that make them more profitable, and two AI agents: B2B prospecting and a 24/7 receptionist.",
+    "Meta ads for businesses across Canada, three services that make them more profitable, and two AI agents: B2B prospecting and a 24/7 receptionist.",
   intro:
     "Our core service is managing Meta ad campaigns: that's where we spend our days, and it's what produces results in weeks rather than months. Around it, three services you can take alone or with advertising, each making every dollar invested more profitable. Alongside, the studio builds two AI agents: one finds new customers, the other answers the people who write to you or call you.",
   mainLabel: "Our core service",
@@ -910,7 +917,7 @@ export const bookingEn = {
 export const contactEn = {
   metaTitle: "Contact us — Alpha Marketing Studio, Montréal agency",
   metaDescription:
-    "Write, call or text us: Meta ads, a $499 website, social media, video or AI agents for Québec businesses. Reply within 2 business days, no commitment.",
+    "Write, call or text us: Meta ads, a $499 website, social media, video or AI agents for businesses across Canada. Reply within 2 business days, no commitment.",
   h1: "Let's talk about your business",
   lead:
     "Tell us in a few lines what you sell, to whom, and what you want to fix: advertising, website, social media, video or an AI agent. We reply within 2 business days, with specific questions or a call proposal.",
@@ -923,7 +930,7 @@ export const contactEn = {
   bookCta: "Book a consultation",
   whereTitle: "Where we are",
   where: "Montréal, Québec",
-  whereNote: "Serving Montréal, Laval, Longueuil and the North Shore. Meetings in person or by video call.",
+  whereNote: "Online service across Canada and internationally. Meetings by video call, or in person in Greater Montréal.",
   responseTitle: "Response time",
   response: "2 business days",
   hours: "Monday to Friday, 12 p.m. to 5 p.m. (ET)",

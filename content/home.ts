@@ -1,7 +1,7 @@
 export const hero = {
   h1: "Attirez des clients de votre région avec Facebook et Instagram.",
   lead:
-    "Nous aidons les entreprises du Grand Montréal à obtenir des demandes de soumission grâce à la publicité Meta.",
+    "Nous aidons les entreprises de partout au Canada à obtenir des demandes de soumission grâce à la publicité Meta.",
   ctaPrimary: { href: "/reservation", label: "Prendre un rendez-vous" },
   ctaSecondary: { href: "/services", label: "Voir les services" },
   assurances: [
@@ -30,7 +30,7 @@ export const hero = {
 
 export const credibility = {
   sectorsLabel: "Nous travaillons avec",
-  note: "Entreprises du Grand Montréal, de Laval à la Rive-Nord.",
+  note: "Basé à Montréal, au service des entreprises de partout au Canada et d'ailleurs.",
   sectors: [
     "Cabinets d'avocats",
     "Cliniques et santé",

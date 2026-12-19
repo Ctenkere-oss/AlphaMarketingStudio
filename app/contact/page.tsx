@@ -13,7 +13,7 @@ import { lireSujet, sujets } from "@/content/sujets";
 export const metadata: Metadata = buildMetadata({
   title: "Contact — Alpha Marketing Studio, agence à Montréal",
   description:
-    "Écrivez-nous : publicités Meta, site web à 499 $, réseaux sociaux, vidéo ou agents IA au Québec. Réponse sous 48 h ouvrables, sans engagement.",
+    "Écrivez-nous : publicités Meta, site web à 499 $, réseaux sociaux, vidéo ou agents IA, partout au Canada. Réponse sous 48 h ouvrables, sans engagement.",
   path: "/contact",
 });
 
@@ -117,8 +117,8 @@ export default async function ContactPage({ searchParams }: Props) {
                 <dd className="mt-1 text-mist">
                   {site.city}, {site.regionName}
                   <span className="mt-0.5 block text-micro text-mute">
-                    Dessert {site.areaServed.slice(0, 3).join(", ")} et la Rive-Nord. Rencontres sur
-                    place ou en visioconférence.
+                    {site.zoneService} Rencontres en visioconférence, ou sur place dans le Grand
+                    Montréal.
                   </span>
                 </dd>
               </div>
