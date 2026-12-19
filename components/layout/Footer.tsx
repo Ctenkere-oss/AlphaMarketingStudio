@@ -101,9 +101,9 @@ export function Footer() {
 
         {credit && (
           <p className="mt-10 text-small text-mist">
-            {credit}{" "}
+            {credit} AC Productions ·{" "}
             <TextLink href="https://www.ac-production.com/" standalone>
-              AC Productions
+              ac-production.com
               <span aria-hidden="true">&nbsp;↗</span>
               <span className="sr-only">{en ? " (opens in a new tab)" : " (s’ouvre dans un nouvel onglet)"}</span>
             </TextLink>
