@@ -16,7 +16,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // Page de remerciement et routes d'API : aucun intérêt en recherche.
-        disallow: ["/merci", "/api/"],
+        disallow: ["/merci", "/paiement-confirme/", "/api/"],
       },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),

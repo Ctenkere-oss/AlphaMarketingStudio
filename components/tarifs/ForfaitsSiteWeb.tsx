@@ -1,5 +1,7 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { BoutonOffre } from "@/components/site-web/BoutonOffre";
+import { BoutonPaiement, paiementActif } from "@/components/site-web/BoutonPaiement";
+import { paiement } from "@/content/paiements";
 import { forfaitsSiteWeb } from "@/content/forfaits-site-web";
 import { NOTE_TAXES, prix } from "@/content/tarifs";
 import { price, type Langue } from "@/lib/langue";
@@ -58,6 +60,23 @@ export function ForfaitsSiteWeb({ langue = "fr" }: { langue?: Langue }) {
                 </li>
               ))}
             </ul>
+            {paiementActif(i === 0 ? "site-web" : "site-web-google") ? (
+              <div className="mt-6 space-y-3">
+                <BoutonPaiement
+                  offre={i === 0 ? "site-web" : "site-web-google"}
+                  langue={langue}
+                  montant={montant(f.montant)}
+                  className="w-full"
+                />
+                {i === 0 && langue === "fr" ? (
+                  <BoutonOffre size="md" variant="secondary" className="w-full" libelle="Voir une première version d'abord" />
+                ) : (
+                  <ButtonLink href={rendezVous} size="md" variant="secondary" className="w-full">
+                    {t.boutonGoogle}
+                  </ButtonLink>
+                )}
+              </div>
+            ) : (
             <div className="mt-6">
               {i === 0 && langue === "fr" ? (
                 <BoutonOffre size="md" variant="secondary" className="w-full" />
@@ -72,10 +91,16 @@ export function ForfaitsSiteWeb({ langue = "fr" }: { langue?: Langue }) {
                 </ButtonLink>
               )}
             </div>
+            )}
           </li>
         ))}
       </ul>
 
+      {paiementActif("site-web") ? (
+        <p className="mt-6 max-w-read text-small text-mist">
+          {paiement[langue].securite} {paiement[langue].siteWebApres}
+        </p>
+      ) : null}
       <p className="mt-6 max-w-read text-small text-mist">{t.note}</p>
       <p className="mt-3 text-micro text-mute">{NOTE_TAXES}</p>
     </section>

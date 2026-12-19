@@ -30,11 +30,7 @@ export type Forfait = {
   badge?: string;
   resume: string;
   inclus: string[];
-  /**
-   * TODO Stripe — lien Stripe Checkout de ce forfait, quand il existera.
-   * Vide : le bouton mène au formulaire de contact, forfait pré-rempli.
-   */
-  checkoutUrl: string;
+  /* Lien de paiement Stripe : voir content/paiements.ts. */
 };
 
 // ---------------------------------------------------------------------------
@@ -166,7 +162,6 @@ export const alfa = {
         "Rapports quotidiens, hebdomadaires et mensuels",
         "Liste interne de numéros à ne pas appeler",
       ],
-      checkoutUrl: "",
     },
     {
       cle: "alfa-croissance",
@@ -183,7 +178,6 @@ export const alfa = {
         "Bilan de performance mensuel de 30 minutes",
         "Soutien prioritaire",
       ],
-      checkoutUrl: "",
     },
   ] satisfies Forfait[],
   forfaitsConditions: [
