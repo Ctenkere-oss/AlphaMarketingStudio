@@ -1,6 +1,6 @@
 ---
 title: "Combien coûte vraiment une campagne Meta Ads pour une entreprise au Québec ?"
-metaTitle: "Combien coûte une campagne Meta Ads pour une entreprise au Québec"
+metaTitle: "Coût d'une campagne Meta Ads au Québec : le vrai calcul"
 description: "Budget média, honoraires, production du contenu : les trois montants qu'on confond. Le calcul pour savoir ce qu'une campagne Facebook coûte à une entreprise."
 published: "2026-02-11"
 updated: "2026-12-14"

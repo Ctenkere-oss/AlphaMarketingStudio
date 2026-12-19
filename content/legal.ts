@@ -38,7 +38,7 @@ export const privacy: LegalDoc = {
       heading: "Responsable de la protection des renseignements personnels",
       paragraphs: [
         `La Loi 25 exige qu'une personne soit désignée responsable de la protection des renseignements personnels. Chez ${site.legalName}, il s'agit de ${site.founder.name}.`,
-        `Toute demande relative à vos renseignements personnels peut lui être adressée à ${site.email}, ou par la poste au ${site.postalAddress}.`,
+        `Toute demande relative à vos renseignements personnels peut lui être adressée par courriel à ${site.email}.`,
       ],
     },
     {

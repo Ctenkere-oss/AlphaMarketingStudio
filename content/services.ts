@@ -346,11 +346,8 @@ export const servicesPage = {
   metaDescription:
     "Publicités Meta partout au Canada, trois services qui les rendent plus rentables, et deux agents IA : prospection B2B et réceptionniste 24/7.",
   intro:
-    "Notre produit principal, c'est la gestion de campagnes de publicité Meta : c'est là que nous passons nos journées, et c'est ce qui produit des résultats en semaines plutôt qu'en mois. Autour, trois services qui se prennent seuls ou avec la publicité, et qui rendent chaque dollar investi plus rentable. À côté, le studio conçoit deux agents IA : l'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
-  mainLabel: "Le produit principal",
-  supportLabel: "Les services complémentaires",
-  supportIntro:
-    "Chacun se prend seul ou avec la publicité, et chacun règle un problème qui fait monter votre coût par client : une page d'arrivée qui ne convertit pas, un profil social endormi que le prospect consulte avant d'appeler, un manque de vidéos pour alimenter vos publicités, une absence en recherche locale qui vous rend dépendant du budget publicitaire.",
+    "La publicité Meta est notre produit principal. Trois services la rendent plus rentable, et deux agents IA trouvent vos clients et leur répondent.",
+  grilleLabel: "Services et agents IA",
   pricingNote:
     `${mentionPrix} Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.`,
 } as const;

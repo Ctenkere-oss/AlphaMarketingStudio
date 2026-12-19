@@ -1,4 +1,5 @@
 import { ServiceMark } from "@/components/sections/ServiceBlock";
+import { SectionsLisibles } from "@/components/sections/SectionsLisibles";
 import { Showcase, Steps } from "@/components/sections/Showcase";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -9,7 +10,6 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
-import { slugify } from "@/lib/slug";
 import { barryAvocat } from "@/content/realisations";
 import { caseStudyEn, servicesEn, servicesEnBySlug } from "@/content/en";
 import { tarifsEnParService } from "@/components/en/Blocs";
@@ -63,44 +63,7 @@ export default async function ServicePageEn({ params }: Props) {
 
       <Container className="grid gap-14 py-14 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16 lg:py-20">
         <div>
-          <div className="prose-ams max-w-read">
-            {service.intro.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-
-            {service.sections.map((section) => (
-              <section key={section.heading}>
-                <h2 id={slugify(section.heading)}>{section.heading}</h2>
-                {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                {section.list && section.ordered ? (
-                  <ol>
-                    {section.list.map((item) => (
-                      <li key={item.text}>
-                        {item.term ? <strong>{item.term}: </strong> : null}
-                        {item.text}
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
-                {section.list && !section.ordered ? (
-                  <ul>
-                    {section.list.map((item) => (
-                      <li key={item.text}>
-                        {item.term ? <strong>{item.term} — </strong> : null}
-                        {item.text}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {section.link ? (
-                  <p>
-                    {section.link.before ? <>{section.link.before} </> : null}
-                    <Link href={section.link.href}>{section.link.label}</Link>
-                  </p>
-                ) : null}
-              </section>
-            ))}
-          </div>
+          <SectionsLisibles intro={service.intro} sections={service.sections} langue="en" />
 
           {service.slug === "meta-ads" && <Steps en />}
           {service.slug === "meta-ads" ? (
