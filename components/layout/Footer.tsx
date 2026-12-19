@@ -27,7 +27,21 @@ export function Footer() {
   const year = new Date().getFullYear();
   // Version anglaise : l'infolettre (en français) laisse la place à un
   // appel à réserver, et les liens mènent aux pages de /en.
-  const en = estAnglais(usePathname());
+  const path = usePathname().replace(/\/$/, "") || "/";
+  const en = estAnglais(path);
+  const credits: Record<string, string> = {
+    "/": "Certaines vidéos réalisées par",
+    "/en": "Some videos produced by",
+    "/portfolio": "Plusieurs vidéos de ce portfolio ont été réalisées par",
+    "/en/portfolio": "Several videos in this portfolio were produced by",
+    "/services/tournage-video-marketing": "Vidéos réalisées par",
+    "/en/services/video-production": "Videos produced by",
+    "/services/publicite-meta": "Notre partenaire en production vidéo",
+    "/en/services/meta-ads": "Our video production partner",
+    "/services/gestion-reseaux-sociaux": "Notre partenaire en production vidéo",
+    "/en/services/social-media-management": "Our video production partner",
+  };
+  const credit = credits[path];
   const groupes = en ? footerEn.groups : footerNav;
 
   return (
@@ -85,6 +99,16 @@ export function Footer() {
           </div>
         </div>
 
+        {credit && (
+          <p className="mt-10 text-small text-mist">
+            {credit}{" "}
+            <TextLink href="https://www.ac-production.com/" standalone>
+              AC Productions
+              <span aria-hidden="true">&nbsp;↗</span>
+              <span className="sr-only">{en ? " (opens in a new tab)" : " (s’ouvre dans un nouvel onglet)"}</span>
+            </TextLink>
+          </p>
+        )}
         <div className="mt-shelf flex flex-col gap-6 border-t border-line pt-8 text-micro text-mute md:flex-row md:items-end md:justify-between">
           <div className="space-y-2">
             <p className="text-mist">

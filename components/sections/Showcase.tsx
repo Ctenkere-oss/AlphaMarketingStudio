@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ordreAvecDebut } from "@/lib/ordre-videos";
-import { TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ServiceMark } from "./ServiceBlock";
 
@@ -34,7 +33,6 @@ const galleries: Record<number, number[]> = {
 // Portfolio : Adrian, Rama, Adrian, Rama, Me Barry, puis le reste mélangé (voir lib/ordre-videos).
 // La version sous-titrée d'Entrée express (10) remplace l'ancienne (0).
 const restePortfolio = [5, 6, 12, 7, 4, 14, 3, 9, 15, 2, 1];
-const siteAcProductions = "https://www.ac-production.com/";
 
 // Légende très courte sous chaque vidéo du portfolio : type · secteur.
 const capsule: [string, string] = ["Capsule · Immigration", "Short video · Immigration"];
@@ -165,15 +163,6 @@ export function Showcase({ en = false, slot }: { en?: boolean; slot?: number }) 
       {slot === undefined && id !== undefined && legendes[id] ? (
         <p className="mt-3 text-small text-mist">{legendes[id][en ? 1 : 0]}</p>
       ) : null}
-      {slot === 3 && (
-        <p className="mt-4">
-          <TextLink href={siteAcProductions} standalone>
-            {en ? "Visit the AC Productions website" : "Visiter le site d’AC Productions"}
-            <span aria-hidden="true">&nbsp;↗</span>
-            <span className="sr-only">{en ? " (opens in a new tab)" : " (s’ouvre dans un nouvel onglet)"}</span>
-          </TextLink>
-        </p>
-      )}
     </Container>
   );
 }
