@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { AgentFaq, AgentHero, Cartes, Etapes, FinAgent, Puces } from "@/components/agents/Blocs";
+import { AgentFaq, AgentHero, Cartes, DeuxFacons, Etapes, FinAgent, Puces } from "@/components/agents/Blocs";
 import { suffixeTaxes } from "@/content/site";
 import { jess } from "@/content/jess";
 
@@ -81,11 +81,8 @@ export default function JessPage() {
                 </span>
                 <span className="text-small text-mist">/ mois{suffixeTaxes}</span>
               </p>
-              <p className="mt-3 text-small text-mist">
-                Installation offerte avec 3 mois d&apos;engagement, ou {forfait.installation.toLocaleString("fr-CA")} $ sans
-                engagement.
-              </p>
               <p className="mt-3 text-small text-mist">{forfait.resume}</p>
+              <DeuxFacons prix={forfait.prix} installation={forfait.installation} className="mt-4" />
               <ul className="mt-6 space-y-3 border-t border-line pt-6">
                 {forfait.inclus.map((item, i) => (
                   <li key={`${item}-${i}`} className="relative pl-6 text-small text-mist">

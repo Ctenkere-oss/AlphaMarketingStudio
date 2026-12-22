@@ -185,6 +185,33 @@ export function Puces({
 
 const montant = (n: number) => `${n.toLocaleString("fr-CA")} $`;
 
+/**
+ * Les deux façons de commencer un abonnement (ALFA, JESS). Le prix mensuel
+ * est le même : seule l'installation change, gratuite avec 3 mois
+ * d'engagement, payée une fois sans engagement.
+ */
+export function DeuxFacons({
+  prix,
+  installation,
+  className,
+}: {
+  prix: number;
+  installation: number;
+  className?: string;
+}) {
+  return (
+    <dl className={cn("rounded-md border border-line bg-white/3 p-4 text-small text-mist", className)}>
+      <dt className="font-semibold text-bone">Avec 3 mois d&apos;engagement</dt>
+      <dd className="mt-0.5">Installation gratuite, puis {montant(prix)} par mois.</dd>
+      <dt className="mt-3 font-semibold text-bone">Sans engagement</dt>
+      <dd className="mt-0.5">
+        {montant(installation)} d&apos;installation, payés une seule fois, puis {montant(prix)} par mois. Vous
+        arrêtez quand vous voulez.
+      </dd>
+    </dl>
+  );
+}
+
 /** Carte d'abonnement. */
 export function CarteForfait({
   forfait,
@@ -238,9 +265,7 @@ export function CarteForfait({
         </span>
         <span className="text-small text-mist">/ mois{suffixeTaxes}</span>
       </p>
-      <p className="relative mt-3 text-small text-mist">
-        Installation offerte avec 3 mois d&apos;engagement, ou {montant(forfait.installation)} sans engagement.
-      </p>
+      <DeuxFacons prix={forfait.prix} installation={forfait.installation} className="relative mt-4" />
 
       <Puces items={forfait.inclus} className="relative mt-7 flex-1 border-t border-line pt-7" />
 

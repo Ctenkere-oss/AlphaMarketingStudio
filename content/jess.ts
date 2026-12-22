@@ -150,8 +150,10 @@ export const jess = {
     },
   ] satisfies ForfaitJess[],
   forfaitsConditions: [
-    "Avec un engagement de 3 mois : l'installation est offerte, puis l'abonnement continue de mois en mois.",
-    "Sans engagement : des frais d'installation uniques (249 $, 349 $ ou 749 $ selon le forfait), et vous annulez quand vous voulez.",
+    "Le prix par mois est le même avec ou sans engagement. Seule l'installation change.",
+    "Avec un engagement de 3 mois, l'installation est gratuite : vous payez l'abonnement pendant au moins 3 mois, puis de mois en mois.",
+    "Sans engagement, vous payez l'installation une seule fois (249 $, 349 $ ou 749 $ selon le forfait), puis le même abonnement. Vous arrêtez quand vous voulez.",
+    "Exemple : JESS Pro sans engagement, c'est 349 $ au départ, puis 549 $ par mois.",
   ],
 
   faq: [

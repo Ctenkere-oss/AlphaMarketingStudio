@@ -186,8 +186,10 @@ export const alfa = {
     },
   ] satisfies Forfait[],
   forfaitsConditions: [
-    "Avec un engagement de 3 mois : l'installation est offerte, puis l'abonnement continue de mois en mois.",
-    "Sans engagement : des frais d'installation uniques de 349 $ (Essentiel) ou 499 $ (Croissance), et vous annulez quand vous voulez.",
+    "Le prix par mois est le même avec ou sans engagement. Seule l'installation change.",
+    "Avec un engagement de 3 mois, l'installation est gratuite : vous payez l'abonnement pendant au moins 3 mois, puis de mois en mois.",
+    "Sans engagement, vous payez l'installation une seule fois (349 $ pour Essentiel, 499 $ pour Croissance), puis le même abonnement. Vous arrêtez quand vous voulez.",
+    "Exemple : Essentiel sans engagement, c'est 349 $ au départ, puis 649 $ par mois.",
     "Dans les deux cas, la mise en place se fait pendant l'appel d'accueil.",
   ],
   boutonForfait: "Commencer",
