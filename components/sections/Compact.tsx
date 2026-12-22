@@ -14,7 +14,9 @@ export function GrilleServices({ langue = "fr" }: { langue?: Langue }) {
   return (
     <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {t.services.map((s) => (
-        <li key={s.href} data-reveal>
+        // Le produit principal occupe toute la largeur : les autres cartes
+        // remplissent ensuite les rangées sans case vide.
+        <li key={s.href} data-reveal className={"badge" in s && s.badge ? "sm:col-span-2 lg:col-span-3" : undefined}>
           <Link
             href={s.href}
             className={cn(

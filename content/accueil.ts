@@ -32,6 +32,7 @@ export const accueil = {
       { href: "/services/tournage-video-marketing", mark: "video", nom: "Tournage vidéo + marketing", ligne: "Des vidéos tournées sur place pour vos publicités.", prix: `Dès ${prix(1999)}` },
       { href: "/services/alfa-prospection-b2b", mark: "alfa", nom: "ALFA, prospection B2B", ligne: "Un agent IA qui trouve et note vos prochains clients.", prix: `Dès ${prix(649)} par mois` },
       { href: "/services/flair-receptionniste-ia", mark: "flair", nom: "FLAIR, réceptionniste IA", ligne: "Un agent IA qui répond à vos clients, jour et nuit.", prix: `Dès ${prix(949)}` },
+      { href: "/services/jess-secretaire-ia", mark: "jess", nom: "JESS, secrétaire IA", ligne: "Une secrétaire IA pour vos courriels, votre agenda et vos suivis.", prix: `Dès ${prix(249)} par mois` },
     ] satisfies CarteService[],
     sansIntermediaire: [
       { icone: "personne", texte: "Un seul interlocuteur : le studio qui connaît votre dossier." },
@@ -51,6 +52,7 @@ export const accueil = {
       { href: "/en/services/video-production", mark: "video", nom: "Video production + marketing", ligne: "Videos shot on site to feed your ads.", prix: `From ${price(1999)}` },
       { href: "/services/alfa-prospection-b2b", mark: "alfa", nom: "ALFA, B2B prospecting", ligne: "An AI agent that finds and scores your next customers.", prix: `From ${price(649)} a month` },
       { href: "/services/flair-receptionniste-ia", mark: "flair", nom: "FLAIR, AI receptionist", ligne: "An AI agent that answers your customers, day and night.", prix: `From ${price(949)}` },
+      { href: "/services/jess-secretaire-ia", mark: "jess", nom: "JESS, AI secretary", ligne: "An AI secretary for your email, calendar and follow-ups.", prix: `From ${price(249)} a month` },
     ] satisfies CarteService[],
     sansIntermediaire: [
       { icone: "personne", texte: "One point of contact: the studio that knows your file." },
