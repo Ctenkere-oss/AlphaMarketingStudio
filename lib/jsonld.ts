@@ -60,7 +60,7 @@ export function personSchema() {
       "Facebook Ads",
       "Instagram Ads",
       "Marketing de contenu",
-      "SEO local",
+      "Référencement de sites web",
       "Agents d'intelligence artificielle",
       "Automatisation du service à la clientèle",
       "Prospection B2B",
