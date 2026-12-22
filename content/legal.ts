@@ -195,6 +195,7 @@ export const terms: LegalDoc = {
         "Site web, après la mise en ligne : le forfait n'est plus remboursable. Les corrections sont couvertes par la ronde de révision incluse.",
         "ALFA avec engagement : l'engagement minimal est de trois mois. Après ces trois mois, vous pouvez annuler en tout temps ; l'annulation prend effet à la fin de la période mensuelle en cours, et aucun autre prélèvement n'est fait. Une annulation demandée pendant les trois premiers mois prend effet à la fin du troisième mois. Le mois entamé n'est pas remboursé.",
         "ALFA sans engagement : vous pouvez annuler en tout temps ; l'annulation prend effet à la fin de la période mensuelle en cours, et aucun autre prélèvement n'est fait. Le mois entamé n'est pas remboursé. Les frais d'installation ne sont pas remboursables une fois l'appel d'accueil tenu.",
+        "JESS : les mêmes règles qu'ALFA s'appliquent, selon que vous avez choisi l'engagement de trois mois ou l'option sans engagement.",
         "Erreur de facturation ou paiement en double : remboursé en entier, dès qu'il est constaté.",
         "Autres services (publicités Meta, réseaux sociaux, tournage vidéo, assistant FLAIR, entretien de site) : selon l'entente écrite du mandat et la section Résiliation ci-dessous.",
       ],
