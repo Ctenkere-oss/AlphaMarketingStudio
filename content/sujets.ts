@@ -26,6 +26,30 @@ export const sujets = {
     message:
       "Bonjour, je souhaite démarrer avec le forfait ALFA Croissance. Nos secteurs et villes cibles : ",
   },
+  "jess-essentiel": {
+    libelle: "JESS Essentiel",
+    titre: "Démarrer avec JESS Essentiel",
+    intro:
+      "Laissez vos coordonnées : nous vous répondons sous 48 h ouvrables pour préparer l'installation de JESS.",
+    message:
+      "Bonjour, je souhaite démarrer avec le forfait JESS Essentiel. Notre entreprise et la boîte courriel à brancher : ",
+  },
+  "jess-pro": {
+    libelle: "JESS Pro",
+    titre: "Démarrer avec JESS Pro",
+    intro:
+      "Laissez vos coordonnées : nous vous répondons sous 48 h ouvrables pour préparer l'installation de JESS.",
+    message:
+      "Bonjour, je souhaite démarrer avec le forfait JESS Pro. Notre entreprise et les boîtes courriel et l'agenda à brancher : ",
+  },
+  "jess-premium": {
+    libelle: "JESS Premium",
+    titre: "Démarrer avec JESS Premium",
+    intro:
+      "Laissez vos coordonnées : nous vous répondons sous 48 h ouvrables pour préparer l'installation de JESS.",
+    message:
+      "Bonjour, je souhaite démarrer avec le forfait JESS Premium. Notre entreprise et nos outils, nos procédures et ce que JESS devrait prendre en charge : ",
+  },
   "flair-reseaux-sociaux": {
     libelle: "Pilote FLAIR Réseaux sociaux",
     titre: "Démarrer mon pilote FLAIR Réseaux sociaux",

@@ -7,7 +7,8 @@
  * l'offre garde son parcours habituel (formulaire, rendez-vous, contact).
  *
  * Dans Stripe, chaque lien redirige après paiement vers sa page de
- * confirmation : /paiement-confirme/site-web ou /paiement-confirme/alfa,
+ * confirmation : /paiement-confirme/site-web, /paiement-confirme/alfa ou
+ * /paiement-confirme/jess,
  * sur le domaine en ligne (à mettre à jour le jour du lancement).
  */
 export type OffrePayable =
@@ -17,7 +18,12 @@ export type OffrePayable =
   | "alfa-croissance"
   // ALFA sans engagement : abonnement mensuel + frais d'installation au premier paiement.
   | "alfa-essentiel-sans-engagement"
-  | "alfa-croissance-sans-engagement";
+  | "alfa-croissance-sans-engagement"
+  // JESS : Essentiel et Pro seulement. Premium passe par un rendez-vous.
+  | "jess-essentiel"
+  | "jess-pro"
+  | "jess-essentiel-sans-engagement"
+  | "jess-pro-sans-engagement";
 
 // Liens du compte Stripe RÉEL (https://buy.stripe.com/…), à coller ici après
 // l'activation du compte. Jamais de lien de test (buy.stripe.com/test_…) en production.
@@ -28,6 +34,10 @@ export const liensPaiement: Record<OffrePayable, string> = {
   "alfa-croissance": "",
   "alfa-essentiel-sans-engagement": "",
   "alfa-croissance-sans-engagement": "",
+  "jess-essentiel": "",
+  "jess-pro": "",
+  "jess-essentiel-sans-engagement": "",
+  "jess-pro-sans-engagement": "",
 };
 
 export const lienRemboursement = "/conditions-utilisation#remboursement-et-annulation";

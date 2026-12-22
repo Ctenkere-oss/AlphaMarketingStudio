@@ -3,6 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { AgentFaq, AgentHero, Cartes, DeuxFacons, Etapes, FinAgent, Puces } from "@/components/agents/Blocs";
 import { suffixeTaxes } from "@/content/site";
+import { ButtonLink } from "@/components/ui/Button";
 import { jess } from "@/content/jess";
 
 /**
@@ -83,7 +84,7 @@ export default function JessPage() {
               </p>
               <p className="mt-3 text-small text-mist">{forfait.resume}</p>
               <DeuxFacons prix={forfait.prix} installation={forfait.installation} className="mt-4" />
-              <ul className="mt-6 space-y-3 border-t border-line pt-6">
+              <ul className="mt-6 flex-1 space-y-3 border-t border-line pt-6">
                 {forfait.inclus.map((item, i) => (
                   <li key={`${item}-${i}`} className="relative pl-6 text-small text-mist">
                     <span aria-hidden="true" className="absolute top-[0.6em] left-0 size-1.5 rounded-full bg-accent" />
@@ -91,6 +92,23 @@ export default function JessPage() {
                   </li>
                 ))}
               </ul>
+              {/* Essentiel et Pro : questionnaire puis paiement par carte. Premium : questionnaire puis rendez-vous. */}
+              <div className="mt-8">
+                <ButtonLink
+                  href={`/demarrer-jess?forfait=${forfait.cle}`}
+                  size="lg"
+                  variant={forfait.cle === "jess-pro" ? "primary" : "secondary"}
+                  className="w-full"
+                >
+                  {forfait.cle === "jess-premium" ? jess.premiumRendezVous : "Commencer"}
+                  <span className="sr-only"> — {forfait.nom}</span>
+                </ButtonLink>
+                <p className="mt-3 text-center text-micro text-mute">
+                  {forfait.cle === "jess-premium"
+                    ? jess.premiumNote
+                    : "Quelques questions pour préparer JESS, puis l'activation de votre abonnement."}
+                </p>
+              </div>
             </li>
           ))}
         </ul>

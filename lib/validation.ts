@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { formulaire1 } from "@/content/site-web";
+import { FORFAITS_JESS, questionsPour } from "@/content/jess-demarrage";
 
 /**
  * Schémas partagés par le navigateur et le serveur.
@@ -168,3 +169,56 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
   }
   return out;
 }
+
+/** Réponses du questionnaire JESS à corriger, par question (navigateur et serveur). */
+export function erreursReponses(
+  forfait: (typeof FORFAITS_JESS)[number],
+  reponses: Record<string, string | string[] | undefined>,
+): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const section of questionsPour(forfait)) {
+    for (const q of section.questions) {
+      const v = reponses[q.id];
+      const vide = v === undefined || (Array.isArray(v) ? v.length === 0 : v.trim() === "");
+      if (vide) {
+        if (q.requisPour?.includes(forfait)) out[q.id] = "Cette réponse nous aide à préparer JESS.";
+        continue;
+      }
+      const max = q.type === "long" ? 2000 : 200;
+      if (typeof v === "string" && v.length > max) out[q.id] = `Ce texte dépasse ${max} caractères.`;
+      else if (q.options && !(Array.isArray(v) ? v : [v]).every((x) => q.options?.includes(x))) {
+        out[q.id] = "Choisissez une des réponses proposées.";
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Questionnaire de démarrage de JESS (/demarrer-jess). Les questions
+ * viennent de content/jess-demarrage.ts : seules celles du forfait choisi
+ * sont gardées, et les obligatoires sont vérifiées ici, côté serveur aussi.
+ */
+export const jessSchema = z
+  .object({
+    forfait: z.enum(FORFAITS_JESS, { error: "Choisissez un forfait." }),
+    nom: contactSchema.shape.nom,
+    courriel: contactSchema.shape.courriel,
+    telephone: contactSchema.shape.telephone,
+    reponses: z.record(z.string().max(40), z.union([z.string().trim().max(2000), z.array(z.string().max(120)).max(10)])),
+    consentement: z.literal(true, { error: "Cochez cette case pour que nous puissions utiliser vos réponses." }),
+    site_web_secondaire: z.string().max(500).optional().default(""),
+    turnstileToken: z.string().optional(),
+  })
+  .superRefine((d, ctx) => {
+    for (const [champ, message] of Object.entries(erreursReponses(d.forfait, d.reponses))) {
+      ctx.addIssue({ code: "custom", path: [champ], message });
+    }
+  })
+  // Ne garde que les réponses aux questions du forfait choisi.
+  .transform((d) => {
+    const ids = new Set(questionsPour(d.forfait).flatMap((s) => s.questions.map((q) => q.id)));
+    return { ...d, reponses: Object.fromEntries(Object.entries(d.reponses).filter(([k]) => ids.has(k))) };
+  });
+
+export type JessInput = z.infer<typeof jessSchema>;
