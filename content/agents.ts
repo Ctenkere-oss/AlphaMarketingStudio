@@ -1,6 +1,6 @@
 /**
- * Les deux agents IA du studio : ALFA (prospection B2B) et FLAIR
- * (réception des appels et des messages).
+ * Les agents IA du studio : ALFA (prospection B2B), FLAIR
+ * (réception des appels et des messages) et JESS (secrétaire, voir jess.ts).
  *
  * Source des faits : la description fournie par le studio en décembre
  * 2026. Rien ici n'est un résultat : les nombres sont des réglages de
@@ -10,6 +10,7 @@
  */
 
 import { mentionPrix, site } from "./site";
+import { jess } from "./jess";
 
 /** Coordonnées affichées sur les pages des agents : celles du site. */
 export const agentsContact = {
@@ -26,6 +27,8 @@ export type Forfait = {
   cle: "alfa-essentiel" | "alfa-croissance";
   nom: string;
   prix: number;
+  /** Frais d'installation uniques, payés seulement sans engagement (CAD). */
+  installation: number;
   /** Badge facultatif sur la carte. */
   badge?: string;
   resume: string;
@@ -144,13 +147,14 @@ export const alfa = {
     },
   ],
 
-  forfaitsTitre: "Deux forfaits, sans frais d'installation",
+  forfaitsTitre: "Deux forfaits, avec ou sans engagement",
   forfaitsIntro: mentionPrix,
   forfaits: [
     {
       cle: "alfa-essentiel",
       nom: "ALFA Essentiel",
       prix: 649,
+      installation: 349,
       resume: "Pour démarrer une prospection régulière sur un marché ciblé.",
       inclus: [
         "Jusqu'à 5 courriels personnalisés par jour ouvrable (environ 100 par mois), envoyés automatiquement",
@@ -167,6 +171,7 @@ export const alfa = {
       cle: "alfa-croissance",
       nom: "ALFA Croissance",
       prix: 949,
+      installation: 499,
       badge: "Recommandé",
       resume: "Pour couvrir plus de secteurs et de villes, avec un suivi mensuel.",
       inclus: [
@@ -181,8 +186,11 @@ export const alfa = {
     },
   ] satisfies Forfait[],
   forfaitsConditions: [
-    "Engagement minimal de 3 mois, puis de mois en mois.",
-    "Aucuns frais d'installation : la mise en place est incluse, pendant l'appel d'accueil.",
+    "Le prix par mois est le même avec ou sans engagement. Seule l'installation change.",
+    "Avec un engagement de 3 mois, l'installation est gratuite : vous payez l'abonnement pendant au moins 3 mois, puis de mois en mois.",
+    "Sans engagement, vous payez l'installation une seule fois (349 $ pour Essentiel, 499 $ pour Croissance), puis le même abonnement. Vous arrêtez quand vous voulez.",
+    "Exemple : Essentiel sans engagement, c'est 349 $ au départ, puis 649 $ par mois.",
+    "Dans les deux cas, la mise en place se fait pendant l'appel d'accueil.",
   ],
   boutonForfait: "Commencer",
 
@@ -228,7 +236,9 @@ export const alfa = {
     },
     {
       question: "Puis-je annuler ?",
-      reponse: ["Oui, en tout temps après l'engagement minimal de 3 mois : l'abonnement est ensuite de mois en mois."],
+      reponse: [
+        "Oui. Sans engagement, vous annulez quand vous voulez. Avec l'engagement de 3 mois, qui vous évite les frais d'installation, vous annulez en tout temps une fois ces 3 mois passés.",
+      ],
     },
     {
       question: "Est-ce que vous appelez les prospects pour moi ?",
@@ -709,6 +719,6 @@ export const flair = {
 export const agentsApercu = {
   label: "Les agents IA",
   intro:
-    "Le studio conçoit, personnalise et installe des agents IA sur mesure. L'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
-  agents: [alfa, flair],
+    "Le studio conçoit, personnalise et installe des agents IA sur mesure. L'un trouve de nouveaux clients, un autre répond à ceux qui vous écrivent ou vous appellent, et JESS s'occupe de vos courriels, de votre agenda et de vos suivis.",
+  agents: [alfa, flair, jess],
 } as const;

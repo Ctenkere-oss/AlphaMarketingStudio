@@ -11,6 +11,7 @@ import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
 import { navEn } from "@/content/en";
 import { autreLangue, estAnglais } from "@/lib/langue";
+import { Recherche } from "@/components/layout/Recherche";
 
 const libellesFr = {
   allServices: "Voir tous les services et les prix",
@@ -252,25 +253,28 @@ export function Header() {
           )}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <Bascule chemin={pathname} />
-          <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
-        </div>
+        <div className="flex items-center gap-2 lg:gap-3">
+          <Recherche en={en} />
+          <div className="hidden items-center gap-3 lg:flex">
+            <Bascule chemin={pathname} />
+            <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
+          </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
-          <Bascule chemin={pathname} />
-          <button
-            ref={triggerRef}
-            type="button"
-            onClick={() => setOpenedOn((current) => (current === pathname ? null : pathname))}
-            aria-expanded={open}
-            aria-controls="menu-mobile"
-            className="grid size-11 place-items-center rounded-control border border-line-strong
-                       text-bone transition-colors hover:bg-white/6"
-          >
-            <span className="sr-only">{open ? t.closeMenu : t.openMenu}</span>
-            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <Bascule chemin={pathname} />
+            <button
+              ref={triggerRef}
+              type="button"
+              onClick={() => setOpenedOn((current) => (current === pathname ? null : pathname))}
+              aria-expanded={open}
+              aria-controls="menu-mobile"
+              className="grid size-11 place-items-center rounded-control border border-line-strong
+                         text-bone transition-colors hover:bg-white/6"
+            >
+              <span className="sr-only">{open ? t.closeMenu : t.openMenu}</span>
+              {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            </button>
+          </div>
         </div>
       </Container>
 

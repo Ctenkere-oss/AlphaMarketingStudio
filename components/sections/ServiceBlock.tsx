@@ -122,10 +122,11 @@ const marks = {
   local: "M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12z M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
   alfa: "M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12l9-9m-4 0v4h4",
   flair: "M3 14v-3a9 9 0 0 1 18 0v5q0 5-8 5 M3 11h4v7H3z M17 11h4v7h-4z",
+  jess: "M3 5h18v12H3z M3 5l9 7 9-7 M17 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M17 16.5V18h1.2",
 };
 
 export function ServiceMark({ name }: { name: string }) {
-  const key = /alfa/i.test(name) ? "alfa" : /flair/i.test(name) ? "flair"
+  const key = /alfa/i.test(name) ? "alfa" : /flair/i.test(name) ? "flair" : /jess/i.test(name) ? "jess"
     : /seo|local/i.test(name) ? "local" : /site|web/i.test(name) ? "web"
     : /video|vidéo|tournage/i.test(name) ? "video" : /social|reseaux|réseaux/i.test(name) ? "social" : "meta";
   return (

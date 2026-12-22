@@ -53,6 +53,7 @@ export const navEn = {
       items: [
         { href: "/services/alfa-prospection-b2b", label: "ALFA — B2B prospecting (FR)" },
         { href: "/services/flair-receptionniste-ia", label: "FLAIR — AI receptionist (FR)" },
+        { href: "/services/jess-secretaire-ia", label: "JESS — AI secretary (FR)" },
       ],
     },
   ] as { title: string; items: NavItem[] }[],
@@ -325,7 +326,7 @@ export const faqsEn: { question: string; answer: string[] }[] = [
 export const agentsEn = {
   label: "AI agents",
   intro:
-    "The studio designs, customizes and installs custom AI agents. One finds new customers, the other answers the people who write to you or call you.",
+    "The studio designs, customizes and installs custom AI agents. One finds new customers, another answers the people who write to you or call you, and JESS handles your email, calendar and follow-ups.",
   pageInFrench: "Full page in French",
   agents: [
     {
@@ -343,6 +344,14 @@ export const agentsEn = {
       carte:
         "A custom AI assistant that answers 24/7 by phone, text, WhatsApp, email, Instagram and Messenger, in English and French. 30-day pilot, and the assistant belongs to you.",
       prix: `From ${price(949)}`,
+    },
+    {
+      nom: "JESS",
+      acronyme: "Just an Epic Super Secretary",
+      href: "/services/jess-secretaire-ia",
+      carte:
+        "An AI secretary that handles your email, your calendar and your follow-ups: replies sent from your own inbox, reminders, a morning summary, and instructions by voice message.",
+      prix: `From ${price(249)} / month`,
     },
   ],
 };

@@ -26,6 +26,7 @@ export const servicesMenu: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/services/alfa-prospection-b2b", label: "ALFA — prospection B2B" },
       { href: "/services/flair-receptionniste-ia", label: "FLAIR — réceptionniste IA" },
+      { href: "/services/jess-secretaire-ia", label: "JESS — secrétaire IA" },
     ],
   },
 ];
@@ -40,6 +41,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { href: "/services/tournage-video-marketing", label: "Tournage vidéo + marketing" },
       { href: "/services/alfa-prospection-b2b", label: "ALFA — prospection B2B" },
       { href: "/services/flair-receptionniste-ia", label: "FLAIR — réceptionniste IA" },
+      { href: "/services/jess-secretaire-ia", label: "JESS — secrétaire IA" },
     ],
   },
   {

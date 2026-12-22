@@ -16,7 +16,7 @@ export type LegalDoc = {
 };
 
 /** Date de dernière révision affichée sur les deux documents. */
-const UPDATED = "2026-12-19";
+const UPDATED = "2026-12-21";
 
 /** Statut fiscal, repris dans les conditions d'utilisation. */
 const clauseTaxes = site.taxes.inscrit
@@ -161,7 +161,7 @@ export const terms: LegalDoc = {
     {
       heading: "Nature des services",
       paragraphs: [
-        "Alpha Marketing Studio offre des services de gestion de publicités Meta, de gestion des réseaux sociaux, de tournage vidéo avec notre vidéaste partenaire et de création de sites web, avec ou sans fiche d'établissement Google et référencement, ainsi que deux agents d'intelligence artificielle : ALFA, pour la prospection entre entreprises, et FLAIR, pour la réception des appels et des messages. Ces services sont offerts à distance aux entreprises de partout au Canada et à l'international, à l'exception du tournage vidéo, qui se fait sur place dans le Grand Montréal.",
+        "Alpha Marketing Studio offre des services de gestion de publicités Meta, de gestion des réseaux sociaux, de tournage vidéo avec notre vidéaste partenaire et de création de sites web, avec ou sans fiche d'établissement Google et référencement, ainsi que trois agents d'intelligence artificielle : ALFA, pour la prospection entre entreprises, FLAIR, pour la réception des appels et des messages, et JESS, une secrétaire pour les courriels, l'agenda et les suivis. Ces services sont offerts à distance aux entreprises de partout au Canada et à l'international, à l'exception du tournage vidéo, qui se fait sur place dans le Grand Montréal.",
         "Le contenu du site est informatif. Il ne constitue ni une offre contractuelle, ni un conseil juridique, comptable ou fiscal.",
       ],
     },
@@ -171,8 +171,9 @@ export const terms: LegalDoc = {
         `Le forfait de création de site web est affiché à ${site.pricing.website.label} ; il couvre la conception, la rédaction, la mise en place du site et la configuration de l'hébergement. Le forfait Site web + Google, affiché à ${site.pricing.websiteGoogle.label}, comprend en plus la création ou la reprise de la fiche d'établissement Google et le référencement du site. Les frais d'hébergement, de nom de domaine et de tout service propre au site sont à la charge du client. L'entretien mensuel est facultatif, à partir de ${site.pricing.maintenance.label} par mois (${site.pricing.maintenance.variable}) : il peut augmenter selon la taille de l'entreprise, le volume de trafic vers le site, le nombre de pages et la fréquence des modifications demandées, et son montant exact est confirmé par écrit avant l'engagement. Ces montants sont en dollars canadiens. ${clauseTaxes}`,
         "Ces prix couvrent exactement la portée décrite sur la page du service. Tout élément hors de cette portée fait l'objet d'une soumission écrite distincte, acceptée avant le début des travaux.",
         "Les frais de gestion des publicités Meta, les forfaits de gestion des réseaux sociaux et les forfaits de tournage vidéo sont affichés sur la page de chaque service, en dollars canadiens. Le budget publicitaire versé aux plateformes est payé directement par le client et ne fait pas partie des honoraires. Les mandats de tournage continus sur plusieurs mois et les structures publicitaires sur mesure sont établis sur soumission.",
-        "Les forfaits de l'agent ALFA sont des abonnements mensuels, avec un engagement minimal de trois mois, puis de mois en mois ; ils ne comportent pas de frais d'installation. Ces montants sont en dollars canadiens.",
+        "Les forfaits de l'agent ALFA sont des abonnements mensuels, offerts de deux façons : avec un engagement minimal de trois mois, puis de mois en mois, sans frais d'installation ; ou sans engagement, avec des frais d'installation uniques facturés au premier paiement et affichés sur la page du service. Le prix mensuel est le même dans les deux cas. Ces montants sont en dollars canadiens.",
         "Les forfaits de l'assistant FLAIR comportent des frais d'installation, affichés « à partir de », payables en deux versements de 50 % : le premier au démarrage, pour la conception et l'installation ; le second à la fin d'un pilote de 30 jours, seulement si le client décide de conserver la solution. Si le client ne poursuit pas, le premier versement demeure acquis pour le travail réalisé, la solution est désactivée et les workflows ne lui sont pas transférés. Après le paiement intégral, l'assistant, ses configurations et ses workflows sont remis au client selon les modalités du contrat ; les licences, logiciels et services de fournisseurs tiers demeurent soumis à leurs propres conditions. La maintenance mensuelle est facultative. Les frais d'utilisation des services technologiques tiers (téléphonie, SMS, plateformes d'automatisation, hébergement, modèles d'intelligence artificielle) sont distincts et varient selon la consommation. Ces montants sont en dollars canadiens.",
+        "Les forfaits de la secrétaire JESS sont des abonnements mensuels, offerts de deux façons : avec un engagement minimal de trois mois, puis de mois en mois, sans frais d'installation ; ou sans engagement, avec des frais d'installation uniques facturés au premier paiement et affichés sur la page du service. Le prix mensuel est le même dans les deux cas. Ces montants sont en dollars canadiens.",
         "Les tarifs peuvent être modifiés en tout temps pour les nouveaux mandats. Un mandat en cours conserve les conditions acceptées au moment de sa signature.",
       ],
     },
@@ -192,7 +193,9 @@ export const terms: LegalDoc = {
         "Site web, avant le début des travaux : si vous annulez avant d'avoir répondu au questionnaire, nous vous remboursons en entier.",
         "Site web, à la première version : si vous avez payé avant de voir votre première version et qu'elle ne vous convient pas, avisez-nous dans les 7 jours suivant sa réception. Nous vous remboursons en entier et le site n'est pas mis en ligne.",
         "Site web, après la mise en ligne : le forfait n'est plus remboursable. Les corrections sont couvertes par la ronde de révision incluse.",
-        "ALFA : l'engagement minimal est de trois mois. Après ces trois mois, vous pouvez annuler en tout temps ; l'annulation prend effet à la fin de la période mensuelle en cours, et aucun autre prélèvement n'est fait. Une annulation demandée pendant les trois premiers mois prend effet à la fin du troisième mois. Le mois entamé n'est pas remboursé.",
+        "ALFA avec engagement : l'engagement minimal est de trois mois. Après ces trois mois, vous pouvez annuler en tout temps ; l'annulation prend effet à la fin de la période mensuelle en cours, et aucun autre prélèvement n'est fait. Une annulation demandée pendant les trois premiers mois prend effet à la fin du troisième mois. Le mois entamé n'est pas remboursé.",
+        "ALFA sans engagement : vous pouvez annuler en tout temps ; l'annulation prend effet à la fin de la période mensuelle en cours, et aucun autre prélèvement n'est fait. Le mois entamé n'est pas remboursé. Les frais d'installation ne sont pas remboursables une fois l'appel d'accueil tenu.",
+        "JESS : les mêmes règles qu'ALFA s'appliquent, selon que vous avez choisi l'engagement de trois mois ou l'option sans engagement.",
         "Erreur de facturation ou paiement en double : remboursé en entier, dès qu'il est constaté.",
         "Autres services (publicités Meta, réseaux sociaux, tournage vidéo, assistant FLAIR, entretien de site) : selon l'entente écrite du mandat et la section Résiliation ci-dessous.",
       ],

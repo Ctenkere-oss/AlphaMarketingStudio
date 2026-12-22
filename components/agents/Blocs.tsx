@@ -185,6 +185,33 @@ export function Puces({
 
 const montant = (n: number) => `${n.toLocaleString("fr-CA")} $`;
 
+/**
+ * Les deux façons de commencer un abonnement (ALFA, JESS). Le prix mensuel
+ * est le même : seule l'installation change, gratuite avec 3 mois
+ * d'engagement, payée une fois sans engagement.
+ */
+export function DeuxFacons({
+  prix,
+  installation,
+  className,
+}: {
+  prix: number;
+  installation: number;
+  className?: string;
+}) {
+  return (
+    <dl className={cn("rounded-md border border-line bg-white/3 p-4 text-small text-mist", className)}>
+      <dt className="font-semibold text-bone">Avec 3 mois d&apos;engagement</dt>
+      <dd className="mt-0.5">Installation gratuite, puis {montant(prix)} par mois.</dd>
+      <dt className="mt-3 font-semibold text-bone">Sans engagement</dt>
+      <dd className="mt-0.5">
+        {montant(installation)} d&apos;installation, payés une seule fois, puis {montant(prix)} par mois. Vous
+        arrêtez quand vous voulez.
+      </dd>
+    </dl>
+  );
+}
+
 /** Carte d'abonnement. */
 export function CarteForfait({
   forfait,
@@ -196,6 +223,7 @@ export function CarteForfait({
   // Lien Stripe rempli (content/paiements.ts) : paiement par carte en premier,
   // l'appel en second. Vide : le bouton mène au formulaire de contact pré-rempli.
   const lienStripe = liensPaiement[forfait.cle];
+  const lienSansEngagement = liensPaiement[`${forfait.cle}-sans-engagement`];
   const contact = `/contact?plan=${forfait.cle}`;
   const misEnAvant = Boolean(forfait.badge);
 
@@ -237,6 +265,7 @@ export function CarteForfait({
         </span>
         <span className="text-small text-mist">/ mois{suffixeTaxes}</span>
       </p>
+      <DeuxFacons prix={forfait.prix} installation={forfait.installation} className="relative mt-4" />
 
       <Puces items={forfait.inclus} className="relative mt-7 flex-1 border-t border-line pt-7" />
 
@@ -247,6 +276,12 @@ export function CarteForfait({
             {paiement.fr.bouton}
             <span className="sr-only"> — {forfait.nom}</span>
           </ButtonLink>
+          {lienSansEngagement ? (
+            <ButtonLink href={lienSansEngagement} memeOnglet size="md" variant="secondary" className="mt-3 w-full">
+              {paiement.fr.sansEngagement} · + {montant(forfait.installation)} d&apos;installation
+              <span className="sr-only"> — {forfait.nom}</span>
+            </ButtonLink>
+          ) : null}
           <p className="mt-3 text-center text-small text-mist">
             {paiement.fr.alfaApres}{" "}
             <Link href={contact} className="font-semibold text-link underline underline-offset-4">

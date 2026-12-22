@@ -344,9 +344,9 @@ export const servicesPage = {
   h1: "La publicité Meta au centre, trois services autour",
   metaTitle: "Publicité Meta à Montréal — services d'Alpha Marketing",
   metaDescription:
-    "Publicités Meta partout au Canada, trois services qui les rendent plus rentables, et deux agents IA : prospection B2B et réceptionniste 24/7.",
+    "Publicités Meta partout au Canada, trois services qui les rendent plus rentables, et trois agents IA : prospection, réceptionniste et secrétaire.",
   intro:
-    "La publicité Meta est notre produit principal. Trois services la rendent plus rentable, et deux agents IA trouvent vos clients et leur répondent.",
+    "La publicité Meta est notre produit principal. Trois services la rendent plus rentable, et trois agents IA trouvent vos clients, leur répondent et s'occupent de votre suivi.",
   grilleLabel: "Services et agents IA",
   pricingNote:
     `${mentionPrix} Le budget publicitaire n'est jamais inclus : vous le payez directement à Meta. Les mandats sur mesure font l'objet d'une soumission écrite avant tout engagement.`,
