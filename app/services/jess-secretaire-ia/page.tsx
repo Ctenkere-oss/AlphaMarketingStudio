@@ -21,7 +21,6 @@ export const metadata: Metadata = buildMetadata({
   title: jess.metaTitle,
   description: jess.metaDescription,
   path: PATH,
-  noIndex: true,
 });
 
 export default function JessPage() {

@@ -1,8 +1,8 @@
 /**
  * JESS — Just an Epic Super Secretary. Page en préparation (décembre 2026).
  *
- * La page existe à /services/jess-secretaire-ia mais reste cachée : absente
- * du menu, de la page Services, du sitemap, et non indexée (noIndex).
+ * Page publique depuis le 21 déc. 2026 : menu Services, grille des services,
+ * sitemap et recherche.
  * Prix proposés le 21 déc. 2026 (249 / 549 / 1 149 $ par mois), avec
  * installation offerte sur engagement de 3 mois, ou payée sans engagement.
  * Les capacités décrites sont celles de la version en construction
@@ -27,9 +27,13 @@ export const jess = {
   slug: "jess-secretaire-ia",
   nom: "JESS",
   acronyme: "Just an Epic Super Secretary",
-  metaTitle: "JESS : secrétaire IA pour entrepreneurs | Alpha Marketing Studio",
+  metaTitle: "JESS, secrétaire IA | Alpha Marketing Studio",
   metaDescription:
     "JESS envoie vos courriels depuis votre propre boîte, vous rappelle vos rendez-vous et vos tâches, et vous prépare chaque matin le résumé de votre journée.",
+
+  carte:
+    "Une secrétaire IA pour vos courriels, votre agenda et vos suivis : réponses envoyées depuis votre boîte, rappels, résumé du matin et consignes par message vocal.",
+  prixCarte: "À partir de 249 $ / mois",
 
   h1: "Une secrétaire IA qui s'occupe du suivi à votre place",
   promesse:

@@ -1,6 +1,6 @@
 /**
- * Les deux agents IA du studio : ALFA (prospection B2B) et FLAIR
- * (réception des appels et des messages).
+ * Les agents IA du studio : ALFA (prospection B2B), FLAIR
+ * (réception des appels et des messages) et JESS (secrétaire, voir jess.ts).
  *
  * Source des faits : la description fournie par le studio en décembre
  * 2026. Rien ici n'est un résultat : les nombres sont des réglages de
@@ -10,6 +10,7 @@
  */
 
 import { mentionPrix, site } from "./site";
+import { jess } from "./jess";
 
 /** Coordonnées affichées sur les pages des agents : celles du site. */
 export const agentsContact = {
@@ -709,6 +710,6 @@ export const flair = {
 export const agentsApercu = {
   label: "Les agents IA",
   intro:
-    "Le studio conçoit, personnalise et installe des agents IA sur mesure. L'un trouve de nouveaux clients, l'autre répond à ceux qui vous écrivent ou vous appellent.",
-  agents: [alfa, flair],
+    "Le studio conçoit, personnalise et installe des agents IA sur mesure. L'un trouve de nouveaux clients, un autre répond à ceux qui vous écrivent ou vous appellent, et JESS s'occupe de vos courriels, de votre agenda et de vos suivis.",
+  agents: [alfa, flair, jess],
 } as const;
