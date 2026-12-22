@@ -133,11 +133,10 @@ export const jess = {
       inclus: [
         "Tout le forfait Pro",
         "Notre modèle d'IA le plus avancé, avec la mémoire complète de votre entreprise : historique, procédures, projets en cours",
-        "Les fonctions de FLAIR : réponses à vos clients 24 h/24 au téléphone, par texto, WhatsApp, courriel, Instagram et Messenger",
         "Les fonctions d'ALFA : prospects trouvés et notés dans vos niches, premiers courriels envoyés depuis votre boîte, dans le respect de la LCAP",
         "Workflows sur mesure branchés sur vos outils",
         "Boîtes courriel et outils branchés selon vos besoins",
-        "Bilan mensuel avec notre équipe et soutien prioritaire",
+        "Bilan mensuel avec notre équipe",
       ],
     },
   ] satisfies ForfaitJess[],
@@ -154,9 +153,9 @@ export const jess = {
       ],
     },
     {
-      question: "Quelle différence entre JESS Premium et ALFA ou FLAIR ?",
+      question: "Quelle différence entre JESS Premium et ALFA ?",
       reponse: [
-        "ALFA et FLAIR font chacun une seule chose : trouver des prospects ou répondre à vos clients. JESS Premium réunit leurs fonctions dans une même secrétaire, avec tout le travail de courriel, d'agenda et de suivi.",
+        "ALFA fait une seule chose : trouver des prospects et leur écrire. JESS Premium intègre ses fonctions dans une même secrétaire, avec tout le travail de courriel, d'agenda et de suivi.",
       ],
     },
     {
