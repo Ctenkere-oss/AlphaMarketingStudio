@@ -43,7 +43,7 @@ export default function AlfaPage() {
               name: f.nom,
               price: f.prix,
               currency: "CAD",
-              description: `Par mois${suffixeTaxes}. Engagement minimal de 3 mois, puis de mois en mois.`,
+              description: `Par mois${suffixeTaxes}. Installation offerte avec un engagement de 3 mois, ou ${f.installation} $ sans engagement.`,
             })),
           }),
           breadcrumbSchema(TRAIL),
