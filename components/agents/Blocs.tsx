@@ -196,6 +196,7 @@ export function CarteForfait({
   // Lien Stripe rempli (content/paiements.ts) : paiement par carte en premier,
   // l'appel en second. Vide : le bouton mène au formulaire de contact pré-rempli.
   const lienStripe = liensPaiement[forfait.cle];
+  const lienSansEngagement = liensPaiement[`${forfait.cle}-sans-engagement`];
   const contact = `/contact?plan=${forfait.cle}`;
   const misEnAvant = Boolean(forfait.badge);
 
@@ -237,6 +238,9 @@ export function CarteForfait({
         </span>
         <span className="text-small text-mist">/ mois{suffixeTaxes}</span>
       </p>
+      <p className="relative mt-3 text-small text-mist">
+        Installation offerte avec 3 mois d&apos;engagement, ou {montant(forfait.installation)} sans engagement.
+      </p>
 
       <Puces items={forfait.inclus} className="relative mt-7 flex-1 border-t border-line pt-7" />
 
@@ -247,6 +251,12 @@ export function CarteForfait({
             {paiement.fr.bouton}
             <span className="sr-only"> — {forfait.nom}</span>
           </ButtonLink>
+          {lienSansEngagement ? (
+            <ButtonLink href={lienSansEngagement} memeOnglet size="md" variant="secondary" className="mt-3 w-full">
+              {paiement.fr.sansEngagement} · + {montant(forfait.installation)} d&apos;installation
+              <span className="sr-only"> — {forfait.nom}</span>
+            </ButtonLink>
+          ) : null}
           <p className="mt-3 text-center text-small text-mist">
             {paiement.fr.alfaApres}{" "}
             <Link href={contact} className="font-semibold text-link underline underline-offset-4">

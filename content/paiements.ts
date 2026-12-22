@@ -10,7 +10,14 @@
  * confirmation : /paiement-confirme/site-web ou /paiement-confirme/alfa,
  * sur le domaine en ligne (à mettre à jour le jour du lancement).
  */
-export type OffrePayable = "site-web" | "site-web-google" | "alfa-essentiel" | "alfa-croissance";
+export type OffrePayable =
+  | "site-web"
+  | "site-web-google"
+  | "alfa-essentiel"
+  | "alfa-croissance"
+  // ALFA sans engagement : abonnement mensuel + frais d'installation au premier paiement.
+  | "alfa-essentiel-sans-engagement"
+  | "alfa-croissance-sans-engagement";
 
 // Liens du compte Stripe RÉEL (https://buy.stripe.com/…), à coller ici après
 // l'activation du compte. Jamais de lien de test (buy.stripe.com/test_…) en production.
@@ -19,6 +26,8 @@ export const liensPaiement: Record<OffrePayable, string> = {
   "site-web-google": "",
   "alfa-essentiel": "",
   "alfa-croissance": "",
+  "alfa-essentiel-sans-engagement": "",
+  "alfa-croissance-sans-engagement": "",
 };
 
 export const lienRemboursement = "/conditions-utilisation#remboursement-et-annulation";
@@ -28,7 +37,8 @@ export const paiement = {
     bouton: "Payer par carte",
     securite: "Paiement sécurisé par Stripe : Visa, Mastercard, American Express, Apple Pay et Google Pay.",
     siteWebApres: "Livré en 5 jours ouvrables après vos réponses. Vous préférez voir une première version avant de payer ? C'est possible aussi.",
-    alfaApres: "Abonnement mensuel, engagement minimal de 3 mois. Vous préférez en parler d'abord ?",
+    alfaApres: "Engagement de 3 mois, installation offerte. Vous préférez en parler d'abord ?",
+    sansEngagement: "Sans engagement",
     alfaAutre: "Réserver un appel",
     remboursement: "Politique de remboursement",
   },
@@ -36,7 +46,8 @@ export const paiement = {
     bouton: "Pay by card",
     securite: "Secure payment by Stripe: Visa, Mastercard, American Express, Apple Pay and Google Pay.",
     siteWebApres: "Delivered within 5 business days of your answers. Prefer to see a first version before paying? You can do that too.",
-    alfaApres: "Monthly subscription, 3-month minimum. Prefer to talk first?",
+    alfaApres: "3-month commitment, setup included. Prefer to talk first?",
+    sansEngagement: "No commitment",
     alfaAutre: "Book a call",
     remboursement: "Refund policy (FR)",
   },

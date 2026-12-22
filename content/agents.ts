@@ -26,6 +26,8 @@ export type Forfait = {
   cle: "alfa-essentiel" | "alfa-croissance";
   nom: string;
   prix: number;
+  /** Frais d'installation uniques, payés seulement sans engagement (CAD). */
+  installation: number;
   /** Badge facultatif sur la carte. */
   badge?: string;
   resume: string;
@@ -144,13 +146,14 @@ export const alfa = {
     },
   ],
 
-  forfaitsTitre: "Deux forfaits, sans frais d'installation",
+  forfaitsTitre: "Deux forfaits, avec ou sans engagement",
   forfaitsIntro: mentionPrix,
   forfaits: [
     {
       cle: "alfa-essentiel",
       nom: "ALFA Essentiel",
       prix: 649,
+      installation: 349,
       resume: "Pour démarrer une prospection régulière sur un marché ciblé.",
       inclus: [
         "Jusqu'à 5 courriels personnalisés par jour ouvrable (environ 100 par mois), envoyés automatiquement",
@@ -167,6 +170,7 @@ export const alfa = {
       cle: "alfa-croissance",
       nom: "ALFA Croissance",
       prix: 949,
+      installation: 499,
       badge: "Recommandé",
       resume: "Pour couvrir plus de secteurs et de villes, avec un suivi mensuel.",
       inclus: [
@@ -181,8 +185,9 @@ export const alfa = {
     },
   ] satisfies Forfait[],
   forfaitsConditions: [
-    "Engagement minimal de 3 mois, puis de mois en mois.",
-    "Aucuns frais d'installation : la mise en place est incluse, pendant l'appel d'accueil.",
+    "Avec un engagement de 3 mois : l'installation est offerte, puis l'abonnement continue de mois en mois.",
+    "Sans engagement : des frais d'installation uniques de 349 $ (Essentiel) ou 499 $ (Croissance), et vous annulez quand vous voulez.",
+    "Dans les deux cas, la mise en place se fait pendant l'appel d'accueil.",
   ],
   boutonForfait: "Commencer",
 
@@ -228,7 +233,9 @@ export const alfa = {
     },
     {
       question: "Puis-je annuler ?",
-      reponse: ["Oui, en tout temps après l'engagement minimal de 3 mois : l'abonnement est ensuite de mois en mois."],
+      reponse: [
+        "Oui. Sans engagement, vous annulez quand vous voulez. Avec l'engagement de 3 mois, qui vous évite les frais d'installation, vous annulez en tout temps une fois ces 3 mois passés.",
+      ],
     },
     {
       question: "Est-ce que vous appelez les prospects pour moi ?",
