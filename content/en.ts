@@ -339,7 +339,7 @@ export const agentsEn = {
     },
     {
       nom: "FLAIR",
-      acronyme: "Five Levels Artificial Intelligence Robot",
+      acronyme: "Four Level Artificial Intelligence Robot",
       href: "/services/flair-receptionniste-ia",
       carte:
         "A custom AI assistant that answers 24/7 by phone, text, WhatsApp, email, Instagram and Messenger, in English and French. 30-day pilot, and the assistant belongs to you.",

@@ -253,7 +253,7 @@ export const alfa = {
 } as const;
 
 // ---------------------------------------------------------------------------
-// FLAIR — Five Levels Artificial Intelligence Robot
+// FLAIR — Four Level Artificial Intelligence Robot
 // ---------------------------------------------------------------------------
 
 /**
@@ -420,8 +420,8 @@ export const flair = {
   slug: "flair-receptionniste-ia",
   nom: "FLAIR",
   nav: "FLAIR — réceptionniste IA",
-  acronyme: "Five Levels Artificial Intelligence Robot",
-  acronymeFr: "robot d'intelligence artificielle à cinq niveaux",
+  acronyme: "Four Level Artificial Intelligence Robot",
+  acronymeFr: "robot d'intelligence artificielle à quatre niveaux",
   metaTitle: "FLAIR : assistant IA sur mesure pour vos appels et messages",
   metaDescription:
     "Assistant IA bilingue qui répond 24/7 aux appels, textos, WhatsApp, courriels, Instagram et Messenger. Pilote de 30 jours, et l'assistant vous appartient.",
