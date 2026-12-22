@@ -14,6 +14,8 @@ import type { Etape, Qa } from "./agents";
 
 export type ForfaitJess = {
   nom: string;
+  /** Clé du forfait : lien Stripe (Essentiel, Pro) et sujet du formulaire de contact. */
+  cle: "jess-essentiel" | "jess-pro" | "jess-premium";
   /** Prix par mois (CAD). */
   prix: number;
   /** Frais d'installation uniques, payés seulement sans engagement (CAD). */
@@ -105,6 +107,7 @@ export const jess = {
   forfaits: [
     {
       nom: "JESS Essentiel",
+      cle: "jess-essentiel",
       prix: 249,
       installation: 249,
       resume: "Une assistante pour votre boîte courriel et vos contacts.",
@@ -118,6 +121,7 @@ export const jess = {
     },
     {
       nom: "JESS Pro",
+      cle: "jess-pro",
       prix: 549,
       installation: 349,
       badge: "Recommandé",
@@ -135,6 +139,7 @@ export const jess = {
     },
     {
       nom: "JESS Premium",
+      cle: "jess-premium",
       prix: 1149,
       installation: 749,
       badge: "La super secrétaire",
@@ -149,6 +154,9 @@ export const jess = {
       ],
     },
   ] satisfies ForfaitJess[],
+  premiumRendezVous: "Prendre rendez-vous",
+  premiumNote:
+    "Une installation sur mesure demande de bien connaître votre entreprise : on commence par un appel de 30 minutes.",
   forfaitsConditions: [
     "Le prix par mois est le même avec ou sans engagement. Seule l'installation change.",
     "Avec un engagement de 3 mois, l'installation est gratuite : vous payez l'abonnement pendant au moins 3 mois, puis de mois en mois.",
