@@ -16,7 +16,7 @@ export type LegalDoc = {
 };
 
 /** Date de dernière révision affichée sur les deux documents. */
-const UPDATED = "2026-12-21";
+const UPDATED = "2026-12-22";
 
 /** Statut fiscal, repris dans les conditions d'utilisation. */
 const clauseTaxes = site.taxes.inscrit
@@ -50,6 +50,7 @@ export const privacy: LegalDoc = {
         "Formulaire de contact : votre nom, votre adresse courriel, votre numéro de téléphone et le contenu de votre message, ainsi que le forfait choisi lorsque vous arrivez depuis une page de service.",
         "Demande de site web : le nom de votre entreprise, votre nom, votre adresse courriel, votre numéro de téléphone et vos réponses aux questions sur votre projet — activité, site actuel et liens vers vos réseaux sociaux s'il y a lieu, logo si vous le transmettez, couleurs, style, objectif et langue du site, ainsi que vos disponibilités si vous demandez un appel.",
         "Assistant FLAIR (fenêtre de clavardage) : les messages que vous écrivez et les réponses de l'assistant, la page et la langue d'où vous écrivez, et un identifiant de conversation aléatoire. Si vous demandez à être rappelé et que vous l'acceptez explicitement : votre nom, votre adresse courriel ou votre numéro de téléphone, le nom de votre entreprise et votre besoin.",
+        "Questionnaire de démarrage de JESS : vos coordonnées, le forfait choisi et vos réponses sur votre entreprise et vos outils (boîtes courriel, agenda, façon de suivre vos clients). Aucun mot de passe n'est demandé.",
         "Paiement en ligne : votre nom, votre adresse courriel, votre numéro de téléphone, le nom de votre entreprise et l'offre achetée. Les données de votre carte sont saisies directement chez Stripe : nous n'y avons jamais accès.",
         "Infolettre : votre adresse courriel, la date de votre inscription, la confirmation de votre consentement et le point du site depuis lequel vous vous êtes inscrit.",
         "Mesure d'audience : uniquement si vous avez accepté les témoins, des données d'utilisation agrégées (pages consultées, provenance, type d'appareil) recueillies par Google Analytics 4 et le pixel Meta.",
@@ -62,6 +63,7 @@ export const privacy: LegalDoc = {
         "Vous répondre lorsque vous nous écrivez, et préparer une proposition adaptée à votre situation.",
         "Préparer la première version de votre site web lorsque vous en faites la demande, vous envoyer le lien vers le second formulaire et, si vous l'avez demandé, vous proposer un appel.",
         "Répondre à vos questions dans la fenêtre de clavardage de l'assistant FLAIR et, si vous l'acceptez, transmettre votre demande de rappel à Ibrahima Sory Barry. Les conversations servent aussi à vérifier et à améliorer les réponses de l'assistant.",
+        "Configurer JESS pour votre entreprise à partir de vos réponses au questionnaire de démarrage, et vous contacter pour son installation.",
         "Traiter votre paiement ou votre abonnement, vous envoyer vos reçus et démarrer le service acheté.",
         "Vous envoyer l'infolettre à laquelle vous vous êtes inscrit, et uniquement s'il y a eu inscription confirmée.",
         "Comprendre quelles pages du site sont utiles, si et seulement si vous avez consenti à la mesure d'audience.",
@@ -86,6 +88,7 @@ export const privacy: LegalDoc = {
         "Contacts de l'infolettre : jusqu'à votre désabonnement, puis suppression dans les douze mois qui suivent. Une inscription jamais confirmée est supprimée au bout de trente jours.",
         "Conversations avec l'assistant FLAIR : douze mois après le dernier message, puis suppression. Demandes de rappel faites dans la fenêtre de clavardage : trois ans après le dernier échange, puis suppression.",
         "Données de mesure d'audience : quatorze mois, la durée maximale configurée dans Google Analytics 4.",
+        "Réponses au questionnaire de démarrage de JESS : si vous ne vous abonnez pas, suppression trente jours après le dernier échange. Si vous vous abonnez, conservation pendant l'abonnement, puis trois ans après le dernier échange.",
         "Journaux techniques de protection des formulaires : moins de vingt-quatre heures.",
         "Documents liés à un mandat en cours ou terminé (soumissions, contrats, factures et reçus de paiement) : six ans après la fin de l'année d'imposition à laquelle ils se rapportent, comme l'exigent Revenu Québec et l'Agence du revenu du Canada, puis suppression.",
       ],
@@ -97,7 +100,7 @@ export const privacy: LegalDoc = {
       ],
       list: [
         "Netlify — hébergement du site (États-Unis et réseau mondial).",
-        "Microsoft (Microsoft 365) — acheminement des messages du formulaire de contact, envoi de l'infolettre et conservation de sa liste de contacts, dans la région de données du compte Microsoft 365 d'Alpha Marketing Studio.",
+        "Microsoft (Microsoft 365) — acheminement des messages du formulaire de contact et du questionnaire de démarrage de JESS, envoi de l'infolettre et conservation de sa liste de contacts, dans la région de données du compte Microsoft 365 d'Alpha Marketing Studio.",
         "n8n (n8n GmbH, Allemagne) — réception et traitement des demandes de site web et des messages de la fenêtre de clavardage FLAIR, sur le compte infonuagique d'Alpha Marketing Studio (serveurs hors du Québec).",
         "Anthropic (États-Unis) — modèle d'intelligence artificielle Claude, qui rédige les réponses de l'assistant FLAIR à partir des messages de la conversation.",
         "Neon (serveurs hors du Québec) — base de données où sont conservés les conversations avec l'assistant FLAIR et les demandes de rappel qui y sont faites.",
