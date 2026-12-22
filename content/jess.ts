@@ -3,8 +3,9 @@
  *
  * La page existe à /services/jess-secretaire-ia mais reste cachée : absente
  * du menu, de la page Services, du sitemap, et non indexée (noIndex).
- * Les prix des forfaits sont volontairement vides : à fixer quand JESS sera
- * terminée. Les capacités décrites sont celles de la version en construction
+ * Prix proposés le 21 déc. 2026 (249 / 549 / 1 149 $ par mois), avec
+ * installation offerte sur engagement de 3 mois, ou payée sans engagement.
+ * Les capacités décrites sont celles de la version en construction
  * (courriels, rappels, briefing du matin, notes vocales) : à valider avant
  * la mise en ligne.
  */
@@ -13,8 +14,10 @@ import type { Etape, Qa } from "./agents";
 
 export type ForfaitJess = {
   nom: string;
-  /** Vide tant que le prix n'est pas fixé : la carte affiche « Prix à venir ». */
-  prix: string;
+  /** Prix par mois (CAD). */
+  prix: number;
+  /** Frais d'installation uniques, payés seulement sans engagement (CAD). */
+  installation: number;
   resume: string;
   inclus: string[];
   badge?: string;
@@ -94,12 +97,12 @@ export const jess = {
 
   forfaitsTitre: "Trois forfaits, de l'assistante à la super secrétaire",
   forfaitsIntro:
-    "Commencez par l'essentiel du courriel et du suivi client, ou confiez tout à JESS. Les prix seront annoncés au lancement.",
-  prixAVenir: "Prix à venir",
+    "Commencez par l'essentiel du courriel et du suivi client, ou confiez tout à JESS. Prix en dollars canadiens.",
   forfaits: [
     {
       nom: "JESS Essentiel",
-      prix: "",
+      prix: 249,
+      installation: 249,
       resume: "Une assistante pour votre boîte courriel et vos contacts.",
       inclus: [
         "Réception et tri de vos courriels, par priorité",
@@ -111,7 +114,8 @@ export const jess = {
     },
     {
       nom: "JESS Pro",
-      prix: "",
+      prix: 549,
+      installation: 349,
       badge: "Recommandé",
       resume: "Une adjointe qui organise vos journées et fait vos suivis.",
       inclus: [
@@ -127,7 +131,8 @@ export const jess = {
     },
     {
       nom: "JESS Premium",
-      prix: "",
+      prix: 1149,
+      installation: 749,
       badge: "La super secrétaire",
       resume: "Notre version la plus avancée de JESS, qui peut tout faire.",
       inclus: [
@@ -140,6 +145,10 @@ export const jess = {
       ],
     },
   ] satisfies ForfaitJess[],
+  forfaitsConditions: [
+    "Avec un engagement de 3 mois : l'installation est offerte, puis l'abonnement continue de mois en mois.",
+    "Sans engagement : des frais d'installation uniques (249 $, 349 $ ou 749 $ selon le forfait), et vous annulez quand vous voulez.",
+  ],
 
   faq: [
     {
@@ -156,6 +165,12 @@ export const jess = {
       question: "Quelle différence entre JESS Premium et ALFA ?",
       reponse: [
         "ALFA fait une seule chose : trouver des prospects et leur écrire. JESS Premium intègre ses fonctions dans une même secrétaire, avec tout le travail de courriel, d'agenda et de suivi.",
+      ],
+    },
+    {
+      question: "Puis-je annuler ?",
+      reponse: [
+        "Oui. Sans engagement, vous annulez quand vous voulez. Avec l'engagement de 3 mois, qui vous évite les frais d'installation, vous annulez en tout temps une fois ces 3 mois passés.",
       ],
     },
     {

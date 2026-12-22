@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { AgentFaq, AgentHero, Cartes, Etapes, FinAgent } from "@/components/agents/Blocs";
+import { AgentFaq, AgentHero, Cartes, Etapes, FinAgent, Puces } from "@/components/agents/Blocs";
+import { suffixeTaxes } from "@/content/site";
 import { jess } from "@/content/jess";
 
 /**
@@ -75,8 +76,15 @@ export default function JessPage() {
                   </span>
                 ) : null}
               </div>
-              <p className="mt-5 font-display text-display-3 font-bold text-bone">
-                {forfait.prix || jess.prixAVenir}
+              <p className="mt-5 flex items-baseline gap-2">
+                <span className="text-gradient font-display text-display-3 leading-none font-bold">
+                  {forfait.prix.toLocaleString("fr-CA")} $
+                </span>
+                <span className="text-small text-mist">/ mois{suffixeTaxes}</span>
+              </p>
+              <p className="mt-3 text-small text-mist">
+                Installation offerte avec 3 mois d&apos;engagement, ou {forfait.installation.toLocaleString("fr-CA")} $ sans
+                engagement.
               </p>
               <p className="mt-3 text-small text-mist">{forfait.resume}</p>
               <ul className="mt-6 space-y-3 border-t border-line pt-6">
@@ -90,6 +98,9 @@ export default function JessPage() {
             </li>
           ))}
         </ul>
+        <div className="mt-10 border-t border-line pt-8">
+          <Puces items={jess.forfaitsConditions} />
+        </div>
       </Section>
 
       <AgentFaq titre="Questions fréquentes sur JESS" items={jess.faq} />
