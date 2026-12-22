@@ -59,12 +59,12 @@ export default function JessPage() {
 
       <Section id="forfaits" tone="sunken">
         <SectionHeading label="Forfaits" title={jess.forfaitsTitre} intro={jess.forfaitsIntro} />
-        <ul className="mt-shelf grid gap-6 lg:grid-cols-2">
+        <ul className="mt-shelf grid gap-6 lg:grid-cols-3">
           {jess.forfaits.map((forfait) => (
             <li
               key={forfait.nom}
               data-reveal
-              className="relative flex flex-col rounded-frame border border-line bg-ink-raised p-8"
+              className={`relative flex flex-col rounded-frame border bg-ink-raised p-8 ${"badge" in forfait && forfait.badge === "La super secrétaire" ? "border-indigo/50" : "border-line"}`}
             >
               <span aria-hidden="true" className="absolute inset-x-8 top-0 h-px bg-accent/60" />
               <div className="flex items-center justify-between gap-4">

@@ -83,8 +83,8 @@ export const jess = {
   controleTitre: "Vous gardez le contrôle",
   controle: [
     {
-      titre: "Seulement ce que vous demandez",
-      texte: "JESS envoie les courriels que vous lui demandez, depuis la boîte que vous choisissez.",
+      titre: "Vos règles, pas les siennes",
+      texte: "Vous décidez ce que JESS envoie seule, comme une confirmation de rendez-vous, et ce qu'elle vous soumet d'abord.",
     },
     {
       titre: "Seulement les outils choisis",
@@ -92,22 +92,53 @@ export const jess = {
     },
   ],
 
-  forfaitsTitre: "Forfaits",
-  forfaitsIntro: "Les forfaits et leurs prix seront annoncés au lancement de JESS.",
+  forfaitsTitre: "Trois forfaits, de l'assistante à la super secrétaire",
+  forfaitsIntro:
+    "Commencez par l'essentiel du courriel et du suivi client, ou confiez tout à JESS. Les prix seront annoncés au lancement.",
   prixAVenir: "Prix à venir",
   forfaits: [
     {
       nom: "JESS Essentiel",
       prix: "",
-      resume: "À définir.",
-      inclus: ["À définir", "À définir", "À définir"],
+      resume: "Une assistante pour votre boîte courriel et vos contacts.",
+      inclus: [
+        "Réception et tri de vos courriels, par priorité",
+        "Réponses rédigées et envoyées depuis votre boîte, à votre demande",
+        "Suivi de vos clients dans un CRM : fiche, historique, prochaine étape",
+        "Rappels de vos rendez-vous et de vos tâches",
+        "Une boîte courriel branchée",
+      ],
     },
     {
       nom: "JESS Pro",
       prix: "",
       badge: "Recommandé",
-      resume: "À définir.",
-      inclus: ["À définir", "À définir", "À définir"],
+      resume: "Une adjointe qui organise vos journées et fait vos suivis.",
+      inclus: [
+        "Tout le forfait Essentiel",
+        "Gestion de votre agenda : créneaux proposés, rendez-vous confirmés, rappels envoyés à vos clients",
+        "Relances des clients et des soumissions restées sans réponse, selon vos règles",
+        "Résumé de votre journée chaque matin et bilan de la semaine",
+        "Consignes par message vocal",
+        "Connaissance de votre entreprise : services, prix, procédures",
+        "Documents préparés : soumissions, courriels types, comptes rendus",
+        "Jusqu'à trois boîtes courriel branchées",
+      ],
+    },
+    {
+      nom: "JESS Premium",
+      prix: "",
+      badge: "La super secrétaire",
+      resume: "Notre version la plus avancée de JESS, qui peut tout faire.",
+      inclus: [
+        "Tout le forfait Pro",
+        "Notre modèle d'IA le plus avancé, avec la mémoire complète de votre entreprise : historique, procédures, projets en cours",
+        "Les fonctions de FLAIR : réponses à vos clients 24 h/24 au téléphone, par texto, WhatsApp, courriel, Instagram et Messenger",
+        "Les fonctions d'ALFA : prospects trouvés et notés dans vos niches, premiers courriels envoyés depuis votre boîte, dans le respect de la LCAP",
+        "Workflows sur mesure branchés sur vos outils",
+        "Boîtes courriel et outils branchés selon vos besoins",
+        "Bilan mensuel avec notre équipe et soutien prioritaire",
+      ],
     },
   ] satisfies ForfaitJess[],
 
@@ -118,7 +149,15 @@ export const jess = {
     },
     {
       question: "Est-ce que JESS envoie des courriels sans me le demander ?",
-      reponse: ["Non. Elle envoie les courriels que vous lui demandez."],
+      reponse: [
+        "Seulement si vous l'autorisez. À l'installation, vous choisissez ce qu'elle peut envoyer seule et ce qu'elle doit vous soumettre avant l'envoi.",
+      ],
+    },
+    {
+      question: "Quelle différence entre JESS Premium et ALFA ou FLAIR ?",
+      reponse: [
+        "ALFA et FLAIR font chacun une seule chose : trouver des prospects ou répondre à vos clients. JESS Premium réunit leurs fonctions dans une même secrétaire, avec tout le travail de courriel, d'agenda et de suivi.",
+      ],
     },
     {
       question: "Quand JESS sera-t-elle disponible ?",
